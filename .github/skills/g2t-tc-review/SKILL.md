@@ -37,7 +37,7 @@ description: G2T Embedded 테스트케이스(Jira Xray)의 SRS(AGSRS) 연결 여
 
 ## 산출물
 - `latest/YYYYMMDD_G2T_Embedded_TC_검토결과.xlsx` — 요약/분류별 시트/축약어, Jira 하이퍼링크, 불일치 태그 빨간색
-  - `요약` 시트: 핵심 지표 카드(전체 TestCase = 검토 대상 + 작성 중 / 검토 대상 TestCase(Ready) / SRS 정상 매칭 / 검토 필요 / 전일 대비), 분류별 현황(건수·비율·전일 대비 증감·시트/Jira 링크), 검사 기준, 참고
+  - `요약` 시트: 핵심 지표 카드(전체 TestCase = 검토 대상 + 작성 중 / 검토 대상 TestCase(Ready) / SRS 정상 매칭 / 검토 필요 / 전일 대비), 분류별 현황(코드·구분·내용·건수·비율·전일 대비; 숫자는 숫자 서식으로 저장), 검사 기준, 참고
   - 모든 셀은 줄바꿈 없이 한 줄 표시 (열 너비를 내용 길이에 맞춰 자동 조정)
   - `4. 현재 작성중인 TestCase` 시트: `config.json` `wip_jql`(같은 조건 + 상태 ≠ TC_READY FOR EXECUTION, 유형 = Xray Test) 목록. 검사 대상 아님 (No. / G2T No. / 제목 / 상태 / 담당자 / 최근 수정일)
   - 마지막 `축약어` 시트: `feature_alias` 목록(정식 명칭 / 축약어 / 해당 TC 수). 축약어 추가 요청 시 `config.json`만 갱신

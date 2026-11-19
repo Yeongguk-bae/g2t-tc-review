@@ -306,10 +306,13 @@ def summary_sheet(S, items, by, n_problem, notes, run_at, diff, last, wip=()):
     C, L = Alignment(horizontal="center", vertical="center"), Alignment(vertical="center")
     LF = Font(color="0563C1", underline="single")
     S.sheet_view.showGridLines = False
-    widths = [2, 8, 18, 46, 10, 10, 12, 18, 16]  # A는 여백
-    for j, w in enumerate(widths, 1):
-        S.column_dimensions[get_column_letter(j)].width = w
-    last_col = len(widths)
+    # A는 여백, B~K 10열을 같은 너비로 두고 카드(2열씩)와 표(병합)를 이 격자에 맞춘다
+    S.column_dimensions["A"].width = 2
+    for j in range(2, 12):
+        S.column_dimensions[get_column_letter(j)].width = 13
+    last_col = 11
+    TABLE = [(2, 2), (3, 4), (5, 8), (9, 9), (10, 10), (11, 11)]  # 코드/구분/내용/건수/비율/전일 대비
+    PCT = "0.0%"
 
     def put(r, c, v, font=None, fill_=None, align=None, border=None, link=None):
         cell = S.cell(r, c, v)
@@ -319,6 +322,19 @@ def summary_sheet(S, items, by, n_problem, notes, run_at, diff, last, wip=()):
         if border: cell.border = border
         if link: cell.hyperlink, cell.font = link, LF
         return cell
+
+    def trow(r, values, font=None, fill_=None, height=20):
+        for (c1, c2), v in zip(TABLE, values):
+            if c2 > c1:
+                S.merge_cells(start_row=r, start_column=c1, end_row=r, end_column=c2)
+            for c in range(c1, c2 + 1):
+                S.cell(r, c).border = BD
+                if fill_:
+                    S.cell(r, c).fill = fill_
+            cell = put(r, c1, v, font, None, L if (c1, c2) in ((3, 4), (5, 8)) else C)
+            if isinstance(v, float):
+                cell.number_format = PCT
+        S.row_dimensions[r].height = height
 
     def band(r, text, size=11, color=NAVY, fg="FFFFFF", height=22):
         S.merge_cells(start_row=r, start_column=2, end_row=r, end_column=last_col)
@@ -330,12 +346,13 @@ def summary_sheet(S, items, by, n_problem, notes, run_at, diff, last, wip=()):
     wd = "월화수목금토일"[run_at.weekday()]
     put(3, 2, f"기준 일시  {run_at:%Y-%m-%d}({wd}) {run_at:%H:%M} KST   ·   대상  AC Gen2 Embedded, TC_READY FOR EXECUTION",
         Font(size=10, color=GRAY), align=Alignment(vertical="center", indent=1))
-    put(3, 9, "Jira 원본 목록 열기 ↗", align=Alignment(horizontal="right", vertical="center"),
+    put(3, last_col, "Jira 원본 목록 열기 ↗", align=Alignment(horizontal="right", vertical="center"),
         link=f"{CONFIG['browse_base_url'].rstrip('/')}/issues/?jql=" + urllib.parse.quote(CONFIG["jql"]))
 
     # 핵심 지표 카드
     total, ok = len(items), len(by["OK"])
     pct = lambda n: f"{n / total:.1%}" if total else "-"
+    ratio = lambda n: n / total if total else 0.0
     prev = (last or {}).get("counts", {})
     ccol = GRAY
     if not last:
@@ -347,12 +364,12 @@ def summary_sheet(S, items, by, n_problem, notes, run_at, diff, last, wip=()):
         change = ("±0" if not d else f"{'▲' if d > 0 else '▼'} {abs(d)}",
                   f"{last['date'][5:]} 대비 · 변경 TC {diff.split('변경 ')[-1]}")
         ccol = GRAY if not d else ("C00000" if d > 0 else "375623")
-    cards = [("전체 TestCase", f"{total + len(wip)}", f"검토 대상 {total} + 작성 중 {len(wip)}", NAVY, "DEEAF6"),
-             ("검토 대상 TestCase", f"{total}", "TC_READY FOR EXECUTION 상태", "2F5597", "EDF2F9"),
-             ("SRS 정상 매칭", f"{ok}", f"검토 대상의 {pct(ok)}", "375623", "E2EFDA"),
-             ("검토 필요", f"{n_problem}", f"검토 대상의 {pct(n_problem)} · 중복 제외", "C00000", "FCE4D6"),
+    cards = [("전체 TestCase", total + len(wip), f"검토 대상 {total} + 작성 중 {len(wip)}", NAVY, "DEEAF6"),
+             ("검토 대상 TestCase", total, "TC_READY FOR EXECUTION 상태", "2F5597", "EDF2F9"),
+             ("SRS 정상 매칭", ok, f"검토 대상의 {pct(ok)}", "375623", "E2EFDA"),
+             ("검토 필요", n_problem, f"검토 대상의 {pct(n_problem)} · 중복 제외", "C00000", "FCE4D6"),
              ("전일 대비 (검토 필요)", *change, ccol, LIGHT)]
-    spans = [(2, 3), (4, 4), (5, 6), (7, 8), (9, 9)]
+    spans = [(2, 3), (4, 5), (6, 7), (8, 9), (10, 11)]
     for (lab, val, sub, fg, bg), (c1, c2) in zip(cards, spans):
         for r, v, f in ((5, lab, Font(size=10, bold=True, color=GRAY)), (6, val, Font(size=22, bold=True, color=fg)),
                         (7, sub, Font(size=9, color=GRAY))):
@@ -365,42 +382,29 @@ def summary_sheet(S, items, by, n_problem, notes, run_at, diff, last, wip=()):
 
     # 분류별 현황
     band(9, "분류별 현황", height=20)
-    heads = ["코드", "구분", "내용", "건수", "비율", "전일 대비", "상세 시트", "Jira 일괄 보기"]
-    for j, h in enumerate(heads, 2):
-        put(10, j, h, Font(bold=True, color=NAVY), fill("D9E1F2"), C, BD)
+    trow(10, ["코드", "구분", "내용", "건수", "비율", "전일 대비"], Font(bold=True, color=NAVY), fill("D9E1F2"))
+    for c1, _ in TABLE:
+        S.cell(10, c1).alignment = C
     r = 10
     for code in [c for c in CATS if c != "X"]:  # 예외(X)는 표 대신 맨 아래 한 줄로 표시
         code_s, name, desc = SUMMARY[code]
-        keys = [i["k"] for i in by[code]]
-        n, r = len(keys), r + 1
-        sh = CATS[code][1]
+        n, r = len(by[code]), r + 1
         is_prob = CATS[code][2]
         muted = Font(color="A6A6A6") if (n == 0 and is_prob) else None
         d = n - prev[code] if code in prev else None
         delta = "-" if d is None else ("±0" if d == 0 else f"{'▲' if d > 0 else '▼'} {abs(d)}")
         dcol = "A6A6A6" if not d else (("C00000" if d > 0 else "375623") if is_prob else ("375623" if d > 0 else "C00000"))
-        row = [code_s, name, desc, n, pct(n), delta, None, None]
-        for j, v in enumerate(row, 2):
-            put(r, j, v, muted, None, L if j in (3, 4) else C, BD)
+        code_v = int(code_s) if code_s.isdigit() else code_s  # 숫자 코드는 숫자로 저장 (텍스트 숫자 경고 방지)
+        trow(r, [code_v, name, desc, n, ratio(n), delta], muted, None if is_prob else fill("F3F9EE"))
         S.cell(r, 3).font = Font(bold=True, color=muted.color if muted else ("375623" if code == "OK" else "000000"))
-        S.cell(r, 7).font = Font(bold=True, color=dcol)
-        if sh:
-            put(r, 8, sh, link=f"#'{sh}'!A1")
-        if keys and len(keys) <= 150:
-            put(r, 9, "열기 ↗", link=jql_link(keys))
-        if not is_prob:
-            for j in range(2, last_col + 1):
-                S.cell(r, j).fill = fill("F3F9EE")
-        S.row_dimensions[r].height = 20
+        S.cell(r, 11).font = Font(bold=True, color=dcol)
     first, r = 11, r + 1
-    S.conditional_formatting.add(f"E{first}:E{r - 1}", DataBarRule(start_type="num", start_value=0, end_type="num",
+    S.conditional_formatting.add(f"I{first}:I{r - 1}", DataBarRule(start_type="num", start_value=0, end_type="num",
                                                                      end_value=total, color="9BC2E6"))
     d = n_problem - prev["problem_tcs"] if "problem_tcs" in prev else None
-    row = ["", "검토 필요 합계", "중복 제외 (한 TC에 여러 오류가 있어도 1건)", n_problem, pct(n_problem),
-           "-" if d is None else ("±0" if d == 0 else f"{'▲' if d > 0 else '▼'} {abs(d)}"), "", ""]
-    for j, v in enumerate(row, 2):
-        put(r, j, v, Font(bold=True), fill(LIGHT), L if j in (3, 4) else C, BD)
-    S.cell(r, 7).font = Font(bold=True, color="A6A6A6" if not d else ("C00000" if d > 0 else "375623"))
+    trow(r, [None, "검토 필요 합계", "중복 제외 (한 TC에 여러 오류가 있어도 1건)", n_problem, ratio(n_problem),
+             "-" if d is None else ("±0" if d == 0 else f"{'▲' if d > 0 else '▼'} {abs(d)}")], Font(bold=True), fill(LIGHT))
+    S.cell(r, 11).font = Font(bold=True, color="A6A6A6" if not d else ("C00000" if d > 0 else "375623"))
     total_row = r
 
     # 검사 기준
@@ -434,11 +438,9 @@ def summary_sheet(S, items, by, n_problem, notes, run_at, diff, last, wip=()):
             align=Alignment(indent=1), link=jql_link(exempt) if len(exempt) <= 150 else None)
         S.cell(r, 2).font = Font(size=10, color="0563C1", underline="single")
 
-    for j in range(2, last_col + 1):  # 표(10행~합계) 기준으로 한 줄에 들어가게 너비 조정
-        col = get_column_letter(j)
-        need = max(text_width(S.cell(i, j).value) for i in range(10, total_row + 1))
-        S.column_dimensions[col].width = max(S.column_dimensions[col].width, need + 3)
-    S.column_dimensions["I"].width = max(S.column_dimensions["I"].width, 24)  # 전일 대비 카드
+    need = max(text_width(S.cell(i, 5).value) for i in range(10, total_row + 1))  # 내용(E~H)이 한 줄에 들어가게
+    if need + 3 > 13 * 4:
+        S.column_dimensions["H"].width = 13 + need + 3 - 13 * 4
 
     r += 1 if exempt else 2
     put(r, 2, f"※ 작성 중인 TestCase {len(wip)}건(TC_READY FOR EXECUTION 이전 상태)은 검토 대상에서 제외 "
