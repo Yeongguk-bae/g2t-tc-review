@@ -189,20 +189,22 @@ def evaluate(title, key, srs):
     full_f = r["F"]
     r["F"] = alias.get(norm(full_f), full_f)  # 약칭 규칙: 제목에는 약칭을 써야 함
 
-    cats, t1, t2 = [], None, None
+    cats, t1, t2, body = [], None, None, title
     if m := TITLE2.match(title):
-        t1, t2 = m.group(1), m.group(2)
+        t1, t2, body = m.groups()
     elif m := TITLE1.match(title):
         cats.append("D")
-        t1 = m.group(1)
+        t1, body = m.groups()
     else:
         cats.append("C")
         if m := LOOSE2.match(title):
-            t1, t2 = m.group(1), m.group(2)
+            t1, t2, body = m.groups()
         elif m := LOOSE1.match(title):
-            t1 = m.group(1)
+            t1, body = m.groups()
     t1, t2 = (t1 or "").strip(), (t2 or "").strip()
     r.update(t1=t1, t2=t2)
+    if ep and fe:  # 규칙대로 고친 제목
+        r["rec"] = f"[AC Gen2][{r['F']}][{r['E']}] {re.sub(r'\s+', ' ', body or '').strip()}"
 
     if t1:
         if not (ep and fe):
@@ -349,7 +351,19 @@ def write_xlsx(items, notes, path, run_at):
     H2 = ["No", "G2T", "제목", "연결 AGSRS", "제목 대분류", "기대 대분류 (Feature)", "Feature", "제목 중분류",
           "기대 중분류 (Epic)", "Epic", "불일치", "다른 오류"]
     W2 = [6, 12, 70, 12, 24, 30, 12, 32, 38, 12, 12, 14]
-    for code in ["A", "B", "C", "D", "F", "E"]:
+    ws = sheet(CATS["B"][1], ["No.", "G2T No.", "현재 제목", "추천 제목", "현재 제목 대분류", "현재 제목 중분류",
+                              "연결 AGSRS"], [6, 12, 70, 70, 30, 38, 12])
+    for n, i in enumerate(by["B"], 1):
+        ws.append([n, None, i["title"], i.get("rec", ""), i["t1"], i["t2"], None])
+        r = ws.max_row
+        link(ws.cell(r, 2), i["k"])
+        link(ws.cell(r, 7), i["srs"])
+        for col, cur, exp in ((5, i["t1"], i["F"]), (6, i["t2"], i["E"])):
+            if cur != exp:  # 틀린 분류만 색상 표시
+                ws.cell(r, col).fill = RED
+    finish(ws)
+
+    for code in ["A", "C", "D", "F", "E"]:
         ws = sheet(CATS[code][1], H2, W2)
         for n, i in enumerate(by[code], 1):
             ws.append([n, None, i["title"], None, i["t1"], i["F"], None, i["t2"], i["E"], None, i["bad"],
@@ -384,6 +398,7 @@ def write_xlsx(items, notes, path, run_at):
         elif {"B", "C", "D"} & set(i["cats"]):
             ws.cell(r, 5).fill = YEL
     finish(ws)
+    wb.move_sheet(CATS["B"][1], offset=1)  # 2A 다음에 오도록
     wb.save(path)
 
 
