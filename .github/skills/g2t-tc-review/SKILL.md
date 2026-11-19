@@ -38,6 +38,7 @@ description: G2T Embedded 테스트케이스(Jira Xray)의 SRS(AGSRS) 연결 여
 ## 산출물
 - `latest/YYYYMMDD_G2T_Embedded_TC_검토결과.xlsx` — 요약/분류별 시트/축약어, Jira 하이퍼링크, 불일치 태그 빨간색
   - `요약` 시트: 핵심 지표 카드(전체/정상/문제 TC/전일 대비), 분류별 현황(건수·비율·전일 대비 증감·시트/Jira 링크), 검사 기준, 참고
+  - 모든 셀은 줄바꿈 없이 한 줄 표시 (열 너비를 내용 길이에 맞춰 자동 조정)
   - 마지막 `축약어` 시트: `feature_alias` 목록(정식 명칭 / 축약어 / 해당 TC 수). 축약어 추가 요청 시 `config.json`만 갱신
   - 2A~2F 시트 열: No. / G2T No. / 현재 제목 / 추천 제목(`[AC Gen2][Feature][Epic] Summary`, 약칭 적용) / 현재 제목 대분류 / 현재 제목 중분류 (기대값과 다를 때만 빨간색) / 연결 AGSRS
 - `latest/YYYYMMDD_G2T_검토결과.csv`

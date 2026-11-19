@@ -273,6 +273,11 @@ def write_csv(items, path):
                         i.get("t2", ""), i.get("E", ""), i.get("bad") or i.get("sub", "")])
 
 
+def text_width(v):  # 엑셀 열 너비 단위 근사 (한글 등 전각 문자는 2칸)
+    import unicodedata
+    return sum(2 if unicodedata.east_asian_width(ch) in "WF" else 1 for ch in str(v or ""))
+
+
 SUMMARY = {  # code: (표시 코드, 이름, 설명)
     "1": ("1", "SRS 미연결", "AGSRS 링크 없음"),
     "A": ("2-A", "분류 오류", "대분류/중분류가 다른 Feature/Epic을 가리킴"),
@@ -296,7 +301,7 @@ def summary_sheet(S, items, by, n_problem, notes, run_at, diff, last):
     fill = lambda c: PatternFill("solid", fgColor=c)
     thin = Side(style="thin", color="D9D9D9")
     BD = Border(left=thin, right=thin, top=thin, bottom=thin)
-    C, L = Alignment(horizontal="center", vertical="center", wrap_text=True), Alignment(vertical="center", wrap_text=True)
+    C, L = Alignment(horizontal="center", vertical="center"), Alignment(vertical="center")
     LF = Font(color="0563C1", underline="single")
     S.sheet_view.showGridLines = False
     widths = [2, 8, 18, 46, 10, 10, 12, 18, 16]  # A는 여백
@@ -321,7 +326,6 @@ def summary_sheet(S, items, by, n_problem, notes, run_at, diff, last):
     # 제목
     band(2, "G2T Embedded TC 검토 리포트", 16, height=34)
     wd = "월화수목금토일"[run_at.weekday()]
-    S.merge_cells(start_row=3, start_column=2, end_row=3, end_column=7)
     put(3, 2, f"기준 일시  {run_at:%Y-%m-%d}({wd}) {run_at:%H:%M} KST   ·   대상  AC Gen2 Embedded, TC_READY FOR EXECUTION",
         Font(size=10, color=GRAY), align=Alignment(vertical="center", indent=1))
     put(3, 9, "Jira 원본 목록 열기 ↗", align=Alignment(horizontal="right", vertical="center"),
@@ -394,6 +398,7 @@ def summary_sheet(S, items, by, n_problem, notes, run_at, diff, last):
     for j, v in enumerate(row, 2):
         put(r, j, v, Font(bold=True), fill(LIGHT), L if j in (3, 4) else C, BD)
     S.cell(r, 7).font = Font(bold=True, color="A6A6A6" if not d else ("C00000" if d > 0 else "375623"))
+    total_row = r
 
     # 검사 기준
     r += 2
@@ -408,8 +413,7 @@ def summary_sheet(S, items, by, n_problem, notes, run_at, diff, last):
     ]
     for t in rules:
         r += 1
-        S.merge_cells(start_row=r, start_column=2, end_row=r, end_column=last_col)
-        put(r, 2, f"•  {t}", Font(size=10), align=Alignment(vertical="center", wrap_text=True, indent=1))
+        put(r, 2, f"•  {t}", Font(size=10), align=Alignment(vertical="center", indent=1))
         S.row_dimensions[r].height = 18
 
     if notes:
@@ -417,17 +421,20 @@ def summary_sheet(S, items, by, n_problem, notes, run_at, diff, last):
         band(r, "참고 (링크 유형 등)", height=20)
         for k, t in notes:
             r += 1
-            S.merge_cells(start_row=r, start_column=2, end_row=r, end_column=last_col)
             put(r, 2, f"•  {k}: {t}", align=Alignment(indent=1), link=browse(k))
 
     exempt = [i["k"] for i in by["X"]]
     if exempt:
         r += 2
-        S.merge_cells(start_row=r, start_column=2, end_row=r, end_column=last_col)
         put(r, 2, f"※ SRS 연결 예외: 중분류 {', '.join(f'[{e}]' for e in CONFIG.get('srs_exempt_epics', []))} "
                   f"TC {len(exempt)}건은 SRS 미연결 집계에서 제외 (Jira에서 보기 ↗)",
             align=Alignment(indent=1), link=jql_link(exempt) if len(exempt) <= 150 else None)
         S.cell(r, 2).font = Font(size=10, color="0563C1", underline="single")
+
+    for j in range(2, last_col + 1):  # 표(10행~합계) 기준으로 한 줄에 들어가게 너비 조정
+        col = get_column_letter(j)
+        need = max(text_width(S.cell(i, j).value) for i in range(10, total_row + 1))
+        S.column_dimensions[col].width = max(S.column_dimensions[col].width, need + 3)
 
     S.page_setup.orientation = "landscape"
     S.page_setup.fitToWidth, S.page_setup.fitToHeight = 1, 0
@@ -448,7 +455,7 @@ def write_xlsx(items, notes, path, run_at, diff="", last=None):
     RED, YEL = PatternFill("solid", fgColor="F8CBAD"), PatternFill("solid", fgColor="FFF2CC")
     thin = Side(style="thin", color="BFBFBF")
     BD = Border(left=thin, right=thin, top=thin, bottom=thin)
-    WRAP = Alignment(vertical="center", wrap_text=True)
+    ONE = Alignment(vertical="center")
 
     def link(c, k):
         if k:
@@ -461,7 +468,7 @@ def write_xlsx(items, notes, path, run_at, diff="", last=None):
             ws.column_dimensions[get_column_letter(j)].width = w
             c = ws.cell(1, j)
             c.font, c.fill = HF, HFILL
-            c.alignment = Alignment(horizontal="center", vertical="center", wrap_text=True)
+            c.alignment = Alignment(horizontal="center", vertical="center")
         ws.freeze_panes = "A2"
         return ws
 
@@ -471,7 +478,9 @@ def write_xlsx(items, notes, path, run_at, diff="", last=None):
             for c in row:
                 c.border = BD
                 if c.row > 1:
-                    c.alignment = WRAP
+                    c.alignment = ONE
+        for col in ws.iter_cols():  # 모든 셀이 한 줄에 보이도록 내용 길이에 맞춰 열 너비 조정
+            ws.column_dimensions[col[0].column_letter].width = max(6, max(text_width(c.value) for c in col) + 3)
 
     by = {c: [i for i in items if c in i["cats"]] for c in CATS}
     n_problem = sum(1 for i in items if PROBLEM & set(i["cats"]))
