@@ -1,17 +1,16 @@
 {
  "date": "2026-11-19",
- "generated_at": "2026-11-19T14:11:16.518348+09:00",
+ "generated_at": "2026-11-19T14:14:54.213767+09:00",
  "counts": {
   "1": 54,
-  "A": 16,
-  "B": 10,
+  "A": 9,
+  "B": 80,
   "C": 0,
   "D": 0,
   "F": 0,
   "M": 0,
-  "E": 124,
-  "OK": 201,
-  "problem_tcs": 80,
+  "OK": 262,
+  "problem_tcs": 143,
   "total": 405
  },
  "items": {
@@ -23,9 +22,9 @@
    "title": "[AC GEN2][Unified Edge Platform][Host Service] LED 제어"
   },
   "G2T-3": {
-   "cat": "E",
+   "cat": "OK",
    "cats": [
-    "E"
+    "OK"
    ],
    "title": "[AC GEN2][Unified Edge Platform][Flexible Connectivity] 주기적인 Read Data 처리"
   },
@@ -58,9 +57,9 @@
    "title": "[AC GEN2][Unified Edge Platform][Edge Runtime] Configuration 기반 Project Application 실행"
   },
   "G2T-20": {
-   "cat": "E",
+   "cat": "OK",
    "cats": [
-    "E"
+    "OK"
    ],
    "title": "[AC GEN2][Unified Edge Platform][Local Communication] MQTT 연결 관리"
   },
@@ -93,9 +92,9 @@
    "title": "[AC GEN2][Unified Edge Platform][Edge Runtime] Ready 알림 대기 타임아웃 처리"
   },
   "G2T-25": {
-   "cat": "E",
+   "cat": "OK",
    "cats": [
-    "E"
+    "OK"
    ],
    "title": "[AC GEN2][Unified Edge Platform][Local Communication] MQTT Disconnect 처리"
   },
@@ -135,9 +134,9 @@
    "title": "[AC GEN2][Unified Edge Platform][Web Interface] MQTT Disconnect 시 Error Response 처리 (N/A)"
   },
   "G2T-31": {
-   "cat": "E",
+   "cat": "OK",
    "cats": [
-    "E"
+    "OK"
    ],
    "title": "[AC GEN2][External Interface][PCS Configuration/Control/Monitoring] PCS에 대한 설정/제어 값을 전달"
   },
@@ -226,23 +225,23 @@
    "title": "[AC GEN2][Unified Edge Platform][Web Interface] Injection 공격 방지"
   },
   "G2T-44": {
-   "cat": "E",
+   "cat": "OK",
    "cats": [
-    "E"
+    "OK"
    ],
    "title": "[AC GEN2][Unified Edge Platform][Azure Communication] Azure IoT Hub 연결"
   },
   "G2T-45": {
-   "cat": "E",
+   "cat": "OK",
    "cats": [
-    "E"
+    "OK"
    ],
    "title": "[AC GEN2][Unified Edge Platform][Azure Communication] X.509 인증서를 통한 연결 및 관리"
   },
   "G2T-46": {
-   "cat": "E",
+   "cat": "OK",
    "cats": [
-    "E"
+    "OK"
    ],
    "title": "[AC GEN2][Unified Edge Platform][Azure Communication] 연결 상태 모니터링"
   },
@@ -261,16 +260,16 @@
    "title": "[AC GEN2][Unified Edge Platform][Azure communication] 서버로 메시지 전송"
   },
   "G2T-49": {
-   "cat": "E",
+   "cat": "OK",
    "cats": [
-    "E"
+    "OK"
    ],
    "title": "[AC GEN2][Unified Edge Platform][Azure Communication] 서버 메시지 수신"
   },
   "G2T-50": {
-   "cat": "E",
+   "cat": "OK",
    "cats": [
-    "E"
+    "OK"
    ],
    "title": "[AC GEN2][Unified Edge Platform][Azure Communication] Message Queueing Logic"
   },
@@ -289,23 +288,23 @@
    "title": "[AC GEN2][Cloud and Mobile Communication][Update the data from Cloud] ACR 인증 정보 수신 및 업데이트 데이터 전달"
   },
   "G2T-53": {
-   "cat": "E",
+   "cat": "OK",
    "cats": [
-    "E"
+    "OK"
    ],
    "title": "[AC GEN2][Unified Edge Platform][Azure Communication] EST 서버 x.509 인증서 요청"
   },
   "G2T-54": {
-   "cat": "E",
+   "cat": "OK",
    "cats": [
-    "E"
+    "OK"
    ],
    "title": "[AC GEN2][Unified Edge Platform][Azure Communication] Device Provisioning 요청"
   },
   "G2T-55": {
-   "cat": "E",
+   "cat": "OK",
    "cats": [
-    "E"
+    "OK"
    ],
    "title": "[AC GEN2][Unified Edge Platform][Azure Communication] TLS 1.2 이상 지원"
   },
@@ -422,16 +421,16 @@
    "title": "[AC GEN2][Unified Edge Platform][Telemetry Foundation] Report 항목 필터링"
   },
   "G2T-72": {
-   "cat": "E",
+   "cat": "OK",
    "cats": [
-    "E"
+    "OK"
    ],
    "title": "[AC GEN2][Unified Edge Platform][Flexible Connectivity] JSON 기반 정보 Load"
   },
   "G2T-73": {
-   "cat": "E",
+   "cat": "OK",
    "cats": [
-    "E"
+    "OK"
    ],
    "title": "[AC GEN2][Unified Edge Platform][Flexible Connectivity] 코드 수정 없이 구성 변경 지원 검증"
   },
@@ -786,9 +785,9 @@
    "title": "[AC GEN2][External Interface][MCU configuration/control/monitoring] MCU Initialize Sequence"
   },
   "G2T-154": {
-   "cat": "E",
+   "cat": "OK",
    "cats": [
-    "E"
+    "OK"
    ],
    "title": "[AC GEN2][External Interface][PCS Configuration/Control/Monitoring] Add ESS monitoring Data to register map json"
   },
@@ -1269,23 +1268,23 @@
    "title": "[AC GEN2][Security][Secure Boot] Secure Boot Support"
   },
   "G2T-1418": {
-   "cat": "E",
+   "cat": "B",
    "cats": [
-    "E"
+    "B"
    ],
    "title": "[AC GEN2][Web HMI][Error Display] Error Display"
   },
   "G2T-1419": {
-   "cat": "E",
+   "cat": "OK",
    "cats": [
-    "E"
+    "OK"
    ],
    "title": "[AC GEN2][Unified Edge Platform][Flexible Connectivity] Device 정보 파악"
   },
   "G2T-1420": {
-   "cat": "E",
+   "cat": "OK",
    "cats": [
-    "E"
+    "OK"
    ],
    "title": "[AC GEN2][Unified Edge Platform][Flexible Connectivity] Configuration 기반 Device 연결"
   },
@@ -1297,51 +1296,51 @@
    "title": "[AC GEN2][Unified Edge Platform][Flexible connectivity] Modbus 프로토콜 (N/A)"
   },
   "G2T-1422": {
-   "cat": "E",
+   "cat": "OK",
    "cats": [
-    "E"
+    "OK"
    ],
    "title": "[AC GEN2][Unified Edge Platform][Flexible Connectivity] CAN 프로토콜"
   },
   "G2T-1443": {
-   "cat": "E",
+   "cat": "OK",
    "cats": [
-    "E"
+    "OK"
    ],
    "title": "[AC GEN2][Unified Edge Platform][Flexible Connectivity] On-Demand Read 처리"
   },
   "G2T-1444": {
-   "cat": "E",
+   "cat": "OK",
    "cats": [
-    "E"
+    "OK"
    ],
    "title": "[AC GEN2][Unified Edge Platform][Flexible Connectivity] On-Demand Write 처리"
   },
   "G2T-1445": {
-   "cat": "E",
+   "cat": "B",
    "cats": [
-    "E"
+    "B"
    ],
    "title": "[AC GEN2][Web HMI][Grid Profile Management] Grid profile Default 확인"
   },
   "G2T-1446": {
-   "cat": "E",
+   "cat": "B",
    "cats": [
-    "E"
+    "B"
    ],
    "title": "[AC GEN2][Web HMI][Grid Profile Management] Grid Profile 값 변경"
   },
   "G2T-1447": {
-   "cat": "E",
+   "cat": "OK",
    "cats": [
-    "E"
+    "OK"
    ],
    "title": "[AC GEN2][Log][Upload With Data Traffic Calculation] 1일 root 폴더 업로드 제한"
   },
   "G2T-1448": {
-   "cat": "E",
+   "cat": "OK",
    "cats": [
-    "E"
+    "OK"
    ],
    "title": "[AC GEN2][Log][Handling Network Disruption] 네트워크 복구 시 업로드 재개"
   },
@@ -1353,16 +1352,16 @@
    "title": "[AC GEN2][Log][Mass Production Feature] EOL 로그 생성"
   },
   "G2T-1451": {
-   "cat": "E",
+   "cat": "OK",
    "cats": [
-    "E"
+    "OK"
    ],
    "title": "[AC GEN2][Log][System Monitoring & Reporting] 웹 강제 업로드"
   },
   "G2T-1455": {
-   "cat": "E",
+   "cat": "OK",
    "cats": [
-    "E"
+    "OK"
    ],
    "title": "[AC GEN2][CMC][Setting From Cloud] 서버 간 Configuration & RegisterMap 송/수신 처리"
   },
@@ -1479,9 +1478,9 @@
    "title": "[AC GEN2][System][Wireless Service] WiFi AP Service"
   },
   "G2T-1957": {
-   "cat": "E",
+   "cat": "OK",
    "cats": [
-    "E"
+    "OK"
    ],
    "title": "[AC GEN2][External Interface][PCS Configuration/Control/Monitoring] 외부 LED 기능 지원"
   },
@@ -1500,65 +1499,65 @@
    "title": "[AC GEN2][CMC][Site Control From Cloud] Engineer Mode 수동 제어 명령 처리"
   },
   "G2T-1960": {
-   "cat": "E",
+   "cat": "OK",
    "cats": [
-    "E"
+    "OK"
    ],
    "title": "[AC GEN2][External Interface][BMS Configuration/Monitoring] BMS에 대한 설정/제어 값을 전달"
   },
   "G2T-1961": {
-   "cat": "E",
+   "cat": "OK",
    "cats": [
-    "E"
+    "OK"
    ],
    "title": "[AC GEN2][External Interface][Microinverter Configuration/Control/Monitoring] MI에 대한 설정/제어 값을 전달"
   },
   "G2T-1962": {
-   "cat": "E",
+   "cat": "OK",
    "cats": [
-    "E"
+    "OK"
    ],
    "title": "[AC GEN2][Unified Edge Platform][Flexible Connectivity] MQTT Report"
   },
   "G2T-1963": {
-   "cat": "E",
+   "cat": "OK",
    "cats": [
-    "E"
+    "OK"
    ],
    "title": "[AC GEN2][Unified Edge Platform][Flexible Connectivity] Connection status Report"
   },
   "G2T-1964": {
-   "cat": "E",
+   "cat": "OK",
    "cats": [
-    "E"
+    "OK"
    ],
    "title": "[AC GEN2][CMC][Device Information Synchronization With Server] Device Info 서버 동기화"
   },
   "G2T-1965": {
-   "cat": "E",
+   "cat": "OK",
    "cats": [
-    "E"
+    "OK"
    ],
    "title": "[AC GEN2][CMC][Periodic Telemetry Data Upload to Server] Telemetry feature for Azure"
   },
   "G2T-1966": {
-   "cat": "E",
+   "cat": "B",
    "cats": [
-    "E"
+    "B"
    ],
    "title": "[AC GEN2][Web HMI][Real-time Device Monitoring] MCU Monitoring 확인"
   },
   "G2T-1967": {
-   "cat": "E",
+   "cat": "B",
    "cats": [
-    "E"
+    "B"
    ],
    "title": "[AC GEN2][Web HMI][Configuration-Basic Power Control] Engineer Control Mode Interlock  확인"
   },
   "G2T-1968": {
-   "cat": "E",
+   "cat": "B",
    "cats": [
-    "E"
+    "B"
    ],
    "title": "[AC GEN2][Web HMI][Basic Installation & Settings] Basic Setting 확인"
   },
@@ -1661,9 +1660,9 @@
    "title": "[AC GEN2][Unified Edge Platform][DB Manager] Device info 시작 시점 정보 전달"
   },
   "G2T-2319": {
-   "cat": "E",
+   "cat": "OK",
    "cats": [
-    "E"
+    "OK"
    ],
    "title": "[AC GEN2][Log][External Device Log Data Collection] 로그 데이터 필드 정확성"
   },
@@ -1710,51 +1709,51 @@
    "title": "[AC GEN2][Software Update Lifecycle, Recovery & Audit Management][Remote Update Download, Resume & Install Policy] Remote Artifact Integrity & TLS Security Verification"
   },
   "G2T-2359": {
-   "cat": "E",
+   "cat": "OK",
    "cats": [
-    "E"
+    "OK"
    ],
    "title": "[AC GEN2][Performance And Stability][User Interface Responsiveness] Monitoring(WebHMI) page responsiveness"
   },
   "G2T-2360": {
-   "cat": "E",
+   "cat": "OK",
    "cats": [
-    "E"
+    "OK"
    ],
    "title": "[AC GEN2][Performance And Stability][User Interface Responsiveness] User Interface Responsiveness"
   },
   "G2T-2362": {
-   "cat": "E",
+   "cat": "OK",
    "cats": [
-    "E"
+    "OK"
    ],
    "title": "[AC GEN2][Log][Upload With Data Traffic Calculation] 재부팅 후 업로드 설정 파일 유지"
   },
   "G2T-2364": {
-   "cat": "E",
+   "cat": "OK",
    "cats": [
-    "E"
+    "OK"
    ],
    "title": "[AC GEN2][Log][Upload With Data Traffic Calculation] 1일별 archieve 폴더 업로드 제한"
   },
   "G2T-2366": {
-   "cat": "E",
+   "cat": "OK",
    "cats": [
-    "E"
+    "OK"
    ],
    "title": "[AC GEN2][Log][Upload With Data Traffic Calculation] 자정에 로컬 파일 업로드 재시도"
   },
   "G2T-2368": {
-   "cat": "E",
+   "cat": "OK",
    "cats": [
-    "E"
+    "OK"
    ],
    "title": "[AC GEN2][Log][File Creation & Naming] 로그 생성 주기 정확성"
   },
   "G2T-2369": {
-   "cat": "E",
+   "cat": "OK",
    "cats": [
-    "E"
+    "OK"
    ],
    "title": "[AC GEN2][Log][File Creation & Naming] 파일명 중복 확인"
   },
@@ -1773,9 +1772,9 @@
    "title": "[AC GEN2][Log][Mass Production Feature] EOL 로그 추출"
   },
   "G2T-2373": {
-   "cat": "E",
+   "cat": "OK",
    "cats": [
-    "E"
+    "OK"
    ],
    "title": "[AC GEN2][Log][Cloud Upload and Deletion] 네트워크 끊김 시 미업로드"
   },
@@ -1787,9 +1786,9 @@
    "title": "[AC Gen2][Software Update Lifecycle, Recovery & Audit Management][Firmware Backup, Recovery & Rollback Policy] Manual Rollback API & Scope"
   },
   "G2T-2379": {
-   "cat": "E",
+   "cat": "OK",
    "cats": [
-    "E"
+    "OK"
    ],
    "title": "[AC GEN2][Log][Upload With Data Traffic Calculation] 한 달 후 로그 카운트 초기화"
   },
@@ -1801,51 +1800,51 @@
    "title": "[AC GEN2][CMC][Site Control From Cloud] 서버 및 엔지니어 원격 Engineer Page 접속 기능"
   },
   "G2T-2381": {
-   "cat": "E",
+   "cat": "OK",
    "cats": [
-    "E"
+    "OK"
    ],
    "title": "[AC GEN2][Performance And Stability][Data Collection Performance] Device Data Collection Performance"
   },
   "G2T-2382": {
-   "cat": "E",
+   "cat": "OK",
    "cats": [
-    "E"
+    "OK"
    ],
    "title": "[AC GEN2][Log][Handling Network Disruption] 네트워크 중단 시 업로드 동작"
   },
   "G2T-2383": {
-   "cat": "E",
+   "cat": "OK",
    "cats": [
-    "E"
+    "OK"
    ],
    "title": "[AC GEN2][Log][Handling Network Disruption] 재부팅 후 업로드 재개"
   },
   "G2T-2386": {
-   "cat": "E",
+   "cat": "OK",
    "cats": [
-    "E"
+    "OK"
    ],
    "title": "[AC GEN2][Log][External Device Log Data Collection] 모든 로그 타입 수집"
   },
   "G2T-2387": {
-   "cat": "E",
+   "cat": "OK",
    "cats": [
-    "E"
+    "OK"
    ],
    "title": "[AC GEN2][Log][Automatic File Deletion] 파일 개수 초과 시 삭제"
   },
   "G2T-2388": {
-   "cat": "E",
+   "cat": "B",
    "cats": [
-    "E"
+    "B"
    ],
    "title": "[AC GEN2][Web HMI][Advanced Monitoring & Dashboard] Advanced monitoring & dashboard"
   },
   "G2T-2389": {
-   "cat": "E",
+   "cat": "OK",
    "cats": [
-    "E"
+    "OK"
    ],
    "title": "[AC GEN2][Log][Automatic File Deletion] 보관 정책 초과 시 삭제"
   },
@@ -1857,9 +1856,9 @@
    "title": "[AC GEN2][CMC][Site Control From Cloud] Reverse SSH 기반 EMS 원격 접속 기능"
   },
   "G2T-2391": {
-   "cat": "E",
+   "cat": "OK",
    "cats": [
-    "E"
+    "OK"
    ],
    "title": "[AC GEN2][Log][File Creation & Naming] 재부팅 후 로깅 재개"
   },
@@ -1878,9 +1877,9 @@
    "title": "[AC GEN2][Unified Edge Platform][DB Manager] Device info 테이블 생성"
   },
   "G2T-2394": {
-   "cat": "E",
+   "cat": "OK",
    "cats": [
-    "E"
+    "OK"
    ],
    "title": "[AC GEN2][CMC][Update The Data from Cloud] UTC / Timezone 처리"
   },
@@ -1913,9 +1912,9 @@
    "title": "[AC Gen2][Software Update Lifecycle, Recovery & Audit Management][Firmware Backup, Recovery & Rollback Policy] Next-boot Recovery Dispatch"
   },
   "G2T-2399": {
-   "cat": "E",
+   "cat": "OK",
    "cats": [
-    "E"
+    "OK"
    ],
    "title": "[AC GEN2][Log][Handling Network Disruption] 로컬 파일 업로드 재시도"
   },
@@ -1927,9 +1926,9 @@
    "title": "[AC Gen2][Software Update Lifecycle, Recovery & Audit Management][Firmware Backup, Recovery & Rollback Policy]  Recovery Flag Directory & Atomic State"
   },
   "G2T-2401": {
-   "cat": "E",
+   "cat": "OK",
    "cats": [
-    "E"
+    "OK"
    ],
    "title": "[AC GEN2][Log][External Device Log Data Collection] 디바이스 데이터 자동 수집 및 로그 생성"
   },
@@ -1962,9 +1961,9 @@
    "title": "[AC GEN2][WebHMI][SW Update feature] Web-HMI Software Update Progress & Result Display"
   },
   "G2T-2406": {
-   "cat": "E",
+   "cat": "OK",
    "cats": [
-    "E"
+    "OK"
    ],
    "title": "[AC GEN2][Log][Automatic File Deletion] 2.5GB 상한 시의 system log file 생성 가드"
   },
@@ -1990,9 +1989,9 @@
    "title": "[AC GEN2][Energy Control][Storm Protect Operation Handling] Storm Protect Start/End Time Gating 기능 추가"
   },
   "G2T-2410": {
-   "cat": "E",
+   "cat": "B",
    "cats": [
-    "E"
+    "B"
    ],
    "title": "[AC GEN2][Web HMI][System Management] PCS Reboot 이후 Opertaion Mode 유지 기능 추가"
   },
@@ -2060,51 +2059,51 @@
    "title": "[AC GEN2][Unified Edge Platform][Web Interface] SHUTDOWN APPLICATION 중에 API 호출 거절 확인"
   },
   "G2T-2423": {
-   "cat": "E",
+   "cat": "B",
    "cats": [
-    "E"
+    "B"
    ],
    "title": "[AC GEN2][Web HMI][Real-time Device Monitoring] System Health 확인"
   },
   "G2T-2424": {
-   "cat": "E",
+   "cat": "B",
    "cats": [
-    "E"
+    "B"
    ],
    "title": "[AC GEN2][Web HMI][System Management] WebHMI DB records page에 Configuration / Register Map export 기능 확인"
   },
   "G2T-2425": {
-   "cat": "E",
+   "cat": "B",
    "cats": [
-    "E"
+    "B"
    ],
    "title": "[AC GEN2][Web HMI][System Management]  CBOX S/N Write, Relay동작, Calibration UI 확인"
   },
   "G2T-2426": {
-   "cat": "E",
+   "cat": "B",
    "cats": [
-    "E"
+    "B"
    ],
    "title": "[AC GEN2][Web HMI][Real-time Device Monitoring] MPU Monitoring 확인"
   },
   "G2T-2427": {
-   "cat": "E",
+   "cat": "B",
    "cats": [
-    "E"
+    "B"
    ],
    "title": "[AC GEN2][Web HMI][System Management] Configuration 정보 History 추가 확인"
   },
   "G2T-2428": {
-   "cat": "E",
+   "cat": "B",
    "cats": [
-    "E"
+    "B"
    ],
    "title": "[AC GEN2][Web HMI][System Management] Product Serial Number 변경 시 Reboot 요청 팝업 확인"
   },
   "G2T-2429": {
-   "cat": "E",
+   "cat": "B",
    "cats": [
-    "E"
+    "B"
    ],
    "title": "[AC GEN2][Web HMI][System Management] SSH Enable/Disable 기능"
   },
@@ -2137,289 +2136,289 @@
    "title": "[AC GEN2][Energy Control][Integration Of Energy Schedule in DB] Integration of Energy Schedule in DB_VPP"
   },
   "G2T-2513": {
-   "cat": "E",
+   "cat": "OK",
    "cats": [
-    "E"
+    "OK"
    ],
    "title": "[AC GEN2][Log][Automatic File Deletion] device_log 로그 용량 3.5 GiB 상한 확인"
   },
   "G2T-2517": {
-   "cat": "E",
+   "cat": "B",
    "cats": [
-    "E"
+    "B"
    ],
    "title": "[AC GEN2][Web HMI][Advanced Monitoring & Dashboard] Protocol Version Info 확인"
   },
   "G2T-2540": {
-   "cat": "E",
+   "cat": "B",
    "cats": [
-    "E"
+    "B"
    ],
    "title": "[AC GEN2][Web HMI][System Management] SPI Read 동작 및 Metric 값 조회 확인"
   },
   "G2T-2541": {
-   "cat": "E",
+   "cat": "B",
    "cats": [
-    "E"
+    "B"
    ],
    "title": "[AC GEN2][Web HMI][System Management] SPI Write 동작 및 쓰기 값 반영 확인"
   },
   "G2T-2542": {
-   "cat": "E",
+   "cat": "B",
    "cats": [
-    "E"
+    "B"
    ],
    "title": "[AC GEN2][Web HMI][System Management] CAN Read Metric 조회"
   },
   "G2T-2543": {
-   "cat": "E",
+   "cat": "B",
    "cats": [
-    "E"
+    "B"
    ],
    "title": "[AC GEN2][Web HMI][System Management] CAN Write 명령 수행 및 쓰기 결과 확인"
   },
   "G2T-2548": {
-   "cat": "E",
+   "cat": "B",
    "cats": [
-    "E"
+    "B"
    ],
    "title": "[AC GEN2][Web HMI][System Management] MCU Memory에 정상 주소 쓰기 확인"
   },
   "G2T-2549": {
-   "cat": "E",
+   "cat": "B",
    "cats": [
-    "E"
+    "B"
    ],
    "title": "[AC GEN2][Web HMI][System Management] MI Scan & Multi & Monitoring"
   },
   "G2T-2551": {
-   "cat": "E",
+   "cat": "B",
    "cats": [
-    "E"
+    "B"
    ],
    "title": "[AC GEN2][Web HMI][System Management] Error code bit 확인"
   },
   "G2T-2552": {
-   "cat": "E",
+   "cat": "B",
    "cats": [
-    "E"
+    "B"
    ],
    "title": "[AC GEN2][Web HMI][System Management] TEST Mode OFF test"
   },
   "G2T-2556": {
-   "cat": "E",
+   "cat": "B",
    "cats": [
-    "E"
+    "B"
    ],
    "title": "[AC GEN2][Web HMI][System Management] Product SN 및 Cbox SN 입력값 유효성 검증"
   },
   "G2T-2557": {
-   "cat": "E",
+   "cat": "B",
    "cats": [
-    "E"
+    "B"
    ],
    "title": "[AC GEN2][Web HMI][System Management] 정상 SN 및 PCS 수 설정 저장·조회 검증"
   },
   "G2T-2558": {
-   "cat": "E",
+   "cat": "B",
    "cats": [
-    "E"
+    "B"
    ],
    "title": "[AC GEN2][Web HMI][System Management] PCS 탭과 Battery Pack 탭 확인"
   },
   "G2T-2559": {
-   "cat": "E",
+   "cat": "B",
    "cats": [
-    "E"
+    "B"
    ],
    "title": "[AC GEN2][Web HMI][System Management] 모듈별 로그 레벨 설정 변경 및 저장 검증"
   },
   "G2T-2560": {
-   "cat": "E",
+   "cat": "B",
    "cats": [
-    "E"
+    "B"
    ],
    "title": "[AC GEN2][Web HMI][System Management] Fault Release 취소 및 해제 동작 검증"
   },
   "G2T-2561": {
-   "cat": "E",
+   "cat": "B",
    "cats": [
-    "E"
+    "B"
    ],
    "title": "[AC GEN2][Web HMI][System Management] Static IP 입력값 유효성 검증"
   },
   "G2T-2562": {
-   "cat": "E",
+   "cat": "B",
    "cats": [
-    "E"
+    "B"
    ],
    "title": "[AC GEN2][Web HMI][System Management] Static IP 및 DHCP 네트워크 설정 전환 검증"
   },
   "G2T-2563": {
-   "cat": "E",
+   "cat": "B",
    "cats": [
-    "E"
+    "B"
    ],
    "title": "[AC GEN2][Web HMI][System Management] Wi-Fi 비밀번호 유무에 따른 연결 및 해제 검증"
   },
   "G2T-2564": {
-   "cat": "E",
+   "cat": "B",
    "cats": [
-    "E"
+    "B"
    ],
    "title": "[AC GEN2][Web HMI][System Management] Network  - Cellular 탭 확인"
   },
   "G2T-2565": {
-   "cat": "E",
+   "cat": "B",
    "cats": [
-    "E"
+    "B"
    ],
    "title": "[AC GEN2][Web HMI][System Management] Servicve -NTP 비활성화 상태에서 Date Time 및 Time Zone 설정 저장 검증"
   },
   "G2T-2566": {
-   "cat": "E",
+   "cat": "B",
    "cats": [
-    "E"
+    "B"
    ],
    "title": "[AC GEN2][Web HMI][System Management] Force Update 토글 버튼 확인"
   },
   "G2T-2567": {
-   "cat": "E",
+   "cat": "B",
    "cats": [
-    "E"
+    "B"
    ],
    "title": "[AC GEN2][Web HMI][System Management] Export System Log 동작 확인"
   },
   "G2T-2568": {
-   "cat": "E",
+   "cat": "B",
    "cats": [
-    "E"
+    "B"
    ],
    "title": "[AC GEN2][Web HMI][System Management] Simulation Mode 범위값 초과 테스트"
   },
   "G2T-2569": {
-   "cat": "E",
+   "cat": "B",
    "cats": [
-    "E"
+    "B"
    ],
    "title": "[AC GEN2][Web HMI][System Management] SSH Access 동작 확인"
   },
   "G2T-2570": {
-   "cat": "E",
+   "cat": "B",
    "cats": [
-    "E"
+    "B"
    ],
    "title": "[AC GEN2][Web HMI][System Management] Command - MPU Rebooting CMD"
   },
   "G2T-2571": {
-   "cat": "E",
+   "cat": "B",
    "cats": [
-    "E"
+    "B"
    ],
    "title": "[AC GEN2][Web HMI][System Management] Command - MCU Rebooting CMD"
   },
   "G2T-2572": {
-   "cat": "E",
+   "cat": "B",
    "cats": [
-    "E"
+    "B"
    ],
    "title": "[AC GEN2][Web HMI][System Management] Command - EMS (MPU + MCU) Rebooting CMD"
   },
   "G2T-2573": {
-   "cat": "E",
+   "cat": "B",
    "cats": [
-    "E"
+    "B"
    ],
    "title": "[AC GEN2][Web HMI][System Management] Command - All PCS Rebooting CMD"
   },
   "G2T-2574": {
-   "cat": "E",
+   "cat": "B",
    "cats": [
-    "E"
+    "B"
    ],
    "title": "[AC GEN2][Web HMI][System Management] Command - BPU Rebooting CMD"
   },
   "G2T-2575": {
-   "cat": "E",
+   "cat": "B",
    "cats": [
-    "E"
+    "B"
    ],
    "title": "[AC GEN2][Web HMI][System Management] DB Records - All Records 메뉴 값 변경 확인"
   },
   "G2T-2576": {
-   "cat": "E",
+   "cat": "B",
    "cats": [
-    "E"
+    "B"
    ],
    "title": "[AC GEN2][Web HMI][System Management] Configuration JSON 편집 및 변경사항 적용 검증"
   },
   "G2T-2577": {
-   "cat": "E",
+   "cat": "B",
    "cats": [
-    "E"
+    "B"
    ],
    "title": "[AC GEN2][Web HMI][System Management]  DB Records Export & Export Schema 실행"
   },
   "G2T-2578": {
-   "cat": "E",
+   "cat": "B",
    "cats": [
-    "E"
+    "B"
    ],
    "title": "[AC GEN2][Web HMI][System Management] Configuration History 동작 확인"
   },
   "G2T-2579": {
-   "cat": "E",
+   "cat": "B",
    "cats": [
-    "E"
+    "B"
    ],
    "title": "[AC GEN2][Web HMI][Login] 로그인 화면 및 비밀번호 마스킹 검증"
   },
   "G2T-2580": {
-   "cat": "E",
+   "cat": "B",
    "cats": [
-    "E"
+    "B"
    ],
    "title": "[AC GEN2][Web HMI][Login] 로그인 입력값 유효성 및 공백 처리 검증"
   },
   "G2T-2581": {
-   "cat": "E",
+   "cat": "B",
    "cats": [
-    "E"
+    "B"
    ],
    "title": "[AC GEN2][Web HMI][Login] 로그인 요청 시 비밀번호 암호화 전송 검증"
   },
   "G2T-2582": {
-   "cat": "E",
+   "cat": "B",
    "cats": [
-    "E"
+    "B"
    ],
    "title": "[AC GEN2][Web HMI][Login] 정상 로그인 후 메인 화면 및 API 접근 검증"
   },
   "G2T-2583": {
-   "cat": "E",
+   "cat": "B",
    "cats": [
-    "E"
+    "B"
    ],
    "title": "[AC GEN2][Web HMI][Login] 로그인 실패 조건별 오류 메시지 검증"
   },
   "G2T-2584": {
-   "cat": "E",
+   "cat": "B",
    "cats": [
-    "E"
+    "B"
    ],
    "title": "[AC GEN2][Web HMI][Login] 로그인 실패 횟수 기반 계정 잠금 및 잠금 해제 정책 검증"
   },
   "G2T-2585": {
-   "cat": "E",
+   "cat": "B",
    "cats": [
-    "E"
+    "B"
    ],
    "title": "[AC GEN2][Web HMI][Login] 로그인 세션 유지 및 만료 정책 검증"
   },
   "G2T-2586": {
-   "cat": "E",
+   "cat": "B",
    "cats": [
-    "E"
+    "B"
    ],
    "title": "[AC GEN2][Web HMI][Login] 로그아웃 및 로그아웃 확인 동작 검증"
   },
@@ -2459,9 +2458,9 @@
    "title": "[AC GEN2][Energy Control][Power Control] MANUAL(Battery)] Manual 방전 (PV > Battery)"
   },
   "G2T-2597": {
-   "cat": "E",
+   "cat": "B",
    "cats": [
-    "E"
+    "B"
    ],
    "title": "[AC GEN2][Web HMI][System Management] Installer Reset 동작 확인"
   },
@@ -2494,44 +2493,44 @@
    "title": "[AC Gen2][Software Update Lifecycle, Recovery & Audit Management][EMS/MPU Software, Container & Boot Update] SWUpdate-Based MPU Update Error"
   },
   "G2T-2609": {
-   "cat": "E",
+   "cat": "B",
    "cats": [
-    "E"
+    "B"
    ],
    "title": "[AC GEN2][Web HMI][Real-time Device Monitoring] MicroInverter Monitoring 확인"
   },
   "G2T-2610": {
-   "cat": "E",
+   "cat": "B",
    "cats": [
-    "E"
+    "B"
    ],
    "title": "[AC GEN2][Web HMI][Real-time Device Monitoring] PCS Monitoring 확인"
   },
   "G2T-2611": {
-   "cat": "E",
+   "cat": "B",
    "cats": [
-    "E"
+    "B"
    ],
    "title": "[AC GEN2][Web HMI][Real-time Device Monitoring] JF2S   BMS Monitoring 확인"
   },
   "G2T-2613": {
-   "cat": "E",
+   "cat": "B",
    "cats": [
-    "E"
+    "B"
    ],
    "title": "[AC GEN2][Web HMI][Real-time Device Monitoring] MPU Info 확인"
   },
   "G2T-2614": {
-   "cat": "E",
+   "cat": "B",
    "cats": [
-    "E"
+    "B"
    ],
    "title": "[AC GEN2][Web HMI][Real-time Device Monitoring] MCU Info 확인"
   },
   "G2T-2630": {
-   "cat": "E",
+   "cat": "B",
    "cats": [
-    "E"
+    "B"
    ],
    "title": "[AC GEN2][Web HMI][Real-time Device Monitoring] Protocol Compatibility 확인"
   },
@@ -2578,9 +2577,9 @@
    "title": "[AC GEN2][Energy Control][Power Control] Operation CHARGE_FROM_SOLAR_AND_GRID 동작 확인"
   },
   "G2T-2637": {
-   "cat": "E",
+   "cat": "B",
    "cats": [
-    "E"
+    "B"
    ],
    "title": "[AC GEN2][Web HMI][Real-time Device Monitoring] Device Versions 확인"
   },
@@ -2606,53 +2605,53 @@
    "title": "[AC GEN2][Log][External device log data collection] BMS Monitoring 로그 관리 정책 확인"
   },
   "G2T-2641": {
-   "cat": "A",
+   "cat": "OK",
    "cats": [
-    "A"
+    "OK"
    ],
-   "title": "[AC GEN2][Log][Log Policy] BMS Lifecycle 로그 관리 정책 확인"
+   "title": "[AC GEN2][Log][External device log data collection] BMS Lifecycle 로그 관리 정책 확인"
   },
   "G2T-2642": {
-   "cat": "A",
+   "cat": "OK",
    "cats": [
-    "A"
+    "OK"
    ],
-   "title": "[AC GEN2][Log][Log Policy] PCS CAN Monitoring 로그 관리 정책 확인"
+   "title": "[AC GEN2][Log][External device log data collection] PCS CAN Monitoring 로그 관리 정책 확인"
   },
   "G2T-2643": {
-   "cat": "A",
+   "cat": "OK",
    "cats": [
-    "A"
+    "OK"
    ],
-   "title": "[AC GEN2][Log][Log Policy] PCS Fault 로그 관리 정책 확인"
+   "title": "[AC GEN2][Log][External device log data collection] PCS Fault 로그 관리 정책 확인"
   },
   "G2T-2644": {
-   "cat": "A",
+   "cat": "OK",
    "cats": [
-    "A"
+    "OK"
    ],
-   "title": "[AC GEN2][Log][Log Policy] PMU Monitoring 로그 관리 정책 확인"
+   "title": "[AC GEN2][Log][External device log data collection] PMU Monitoring 로그 관리 정책 확인"
   },
   "G2T-2645": {
-   "cat": "A",
+   "cat": "OK",
    "cats": [
-    "A"
+    "OK"
    ],
-   "title": "[AC GEN2][Log][Log Policy] PMU Fault 로그 관리 정책 확인"
+   "title": "[AC GEN2][Log][External device log data collection] PMU Fault 로그 관리 정책 확인"
   },
   "G2T-2646": {
-   "cat": "A",
+   "cat": "OK",
    "cats": [
-    "A"
+    "OK"
    ],
-   "title": "[AC GEN2][Log][Log Policy] Meter 로그 관리 정책 확인"
+   "title": "[AC GEN2][Log][External device log data collection] Meter 로그 관리 정책 확인"
   },
   "G2T-2647": {
-   "cat": "A",
+   "cat": "OK",
    "cats": [
-    "A"
+    "OK"
    ],
-   "title": "[AC GEN2][Log][Log Policy] MI Monitoring 로그 관리 정책 확인"
+   "title": "[AC GEN2][Log][External device log data collection] MI Monitoring 로그 관리 정책 확인"
   },
   "G2T-2648": {
    "cat": "A",
@@ -2690,51 +2689,51 @@
    "title": "[AC GEN2][Log][Log Policy] C Box Monitoring 로그 관리 정책 확인"
   },
   "G2T-2653": {
-   "cat": "E",
+   "cat": "B",
    "cats": [
-    "E"
+    "B"
    ],
    "title": "[AC GEN2][Web HMI][Configuration-Basic Power Control] Power Control 설정"
   },
   "G2T-2654": {
-   "cat": "E",
+   "cat": "B",
    "cats": [
-    "E"
+    "B"
    ],
    "title": "[AC GEN2][Web HMI][Basic Installation & Settings] Nameplate 설정 확인"
   },
   "G2T-2655": {
-   "cat": "E",
+   "cat": "B",
    "cats": [
-    "E"
+    "B"
    ],
    "title": "[AC GEN2][Web HMI][Basic Installation & Settings] System Setting 확인"
   },
   "G2T-2656": {
-   "cat": "E",
+   "cat": "B",
    "cats": [
-    "E"
+    "B"
    ],
    "title": "[AC GEN2][Web HMI][Basic Installation & Settings] External Connection 확인"
   },
   "G2T-2657": {
-   "cat": "E",
+   "cat": "B",
    "cats": [
-    "E"
+    "B"
    ],
    "title": "[AC GEN2][Web HMI][Basic Installation & Settings] ESS 설정 확인"
   },
   "G2T-2658": {
-   "cat": "E",
+   "cat": "B",
    "cats": [
-    "E"
+    "B"
    ],
    "title": "[AC GEN2][Web HMI][Basic Installation & Settings] SEP2 Controller 설정 확인"
   },
   "G2T-2659": {
-   "cat": "E",
+   "cat": "B",
    "cats": [
-    "E"
+    "B"
    ],
    "title": "[AC GEN2][Web HMI][Basic Installation & Settings] 입력 값 검증"
   },
@@ -2767,9 +2766,9 @@
    "title": "[AC GEN2][System][LTE Support] Cellular 기본 동작 확인"
   },
   "G2T-2701": {
-   "cat": "E",
+   "cat": "OK",
    "cats": [
-    "E"
+    "OK"
    ],
    "title": "[AC GEN2][Interface][Wireless Interface] LTE Modem Driver"
   },
