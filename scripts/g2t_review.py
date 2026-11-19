@@ -291,7 +291,7 @@ _ASCII_W = dict(zip(  # Calibri 11 글자 폭 (엑셀 열 너비 단위, 실제 
 
 def text_width(v):  # 엑셀 열 너비 단위 근사: 영문은 Calibri 글자 폭, 한글 등 전각 문자는 1.95칸
     import unicodedata
-    return sum(_ASCII_W.get(ch) or (1.95 if unicodedata.east_asian_width(ch) in "WF" else 1.0) for ch in str(v or ""))
+    return sum(_ASCII_W[ch] * 1.03 if ch in _ASCII_W else (1.95 if unicodedata.east_asian_width(ch) in "WF" else 1.0) for ch in str(v or ""))
 
 
 def exempt_desc(md=False):  # "대분류 [Performance And Stability], 중분류 [Sanity Check]"
@@ -376,10 +376,10 @@ def summary_sheet(S, items, by, n_problem, notes, run_at, diff, last, wip=(), in
     if not last:
         change = ("-", "비교 기준 없음 (최초 실행)")
     elif diff.endswith("변경 없음"):
-        change = ("변경 없음", f"{last['date'][5:]} 대비")
+        change = ("-", f"{last['date'][5:]} 대비 변경 없음")
     else:
         d = n_problem - prev.get("problem_tcs", n_problem)
-        change = ("±0" if not d else f"{'▲' if d > 0 else '▼'} {abs(d)}",
+        change = ("-" if not d else f"{'▲' if d > 0 else '▼'} {abs(d)}",
                   f"{last['date'][5:]} 대비 · 변경 TC {diff.split('변경 ')[-1]}")
         ccol = GRAY if not d else ("C00000" if d > 0 else "375623")
     cards = [("전체 TestCase", total + len(wip) + len(integ), f"검토 대상 {total} + 작성 중 {len(wip)} + 통합 {len(integ)}",
