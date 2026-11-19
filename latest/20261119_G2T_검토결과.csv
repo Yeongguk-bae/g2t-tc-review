@@ -1,4 +1,4 @@
-﻿구분,G2T,제목,연결 SRS,제목 대분류,기대 대분류(Feature),제목 중분류,기대 중분류(Epic),불일치/비고
+﻿구분,G2T No.,제목,연결 SRS,제목 대분류,기대 대분류(Feature),제목 중분류,기대 중분류(Epic),불일치/비고
 정상 매칭,G2T-2,[AC GEN2][Unified Edge Platform][Host Service] LED 제어,AGSRS-304,Unified Edge Platform,Unified Edge Platform,Host Service,Host Service,
 정상 매칭,G2T-3,[AC GEN2][Unified Edge Platform][Flexible Connectivity] 주기적인 Read Data 처리,AGSRS-270,Unified Edge Platform,Unified Edge Platform,Flexible Connectivity,Flexible connectivity,
 정상 매칭,G2T-4,[AC GEN2][Unified Edge Platform][Host Service] LED 상태 시나리오 확인,AGSRS-304,Unified Edge Platform,Unified Edge Platform,Host Service,Host Service,
