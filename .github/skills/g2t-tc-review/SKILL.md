@@ -1,10 +1,12 @@
 ---
 name: g2t-tc-review
-description: G2T Embedded 테스트케이스(Jira Xray)의 SRS(AGSRS) 연결 여부와 제목 [AC Gen2][대분류][중분류] 규칙 준수 여부를 검사하고 엑셀/주간 리포트로 정리한다. G2T TC 검토, SRS 미연결 TC, 제목 분류 오류 확인 요청 시 사용.
+description: G2T Embedded 테스트케이스(Jira Xray)의 SRS 연결 여부와 제목 [AC Gen2][대분류][중분류] 규칙 준수 여부를 검사하고 엑셀/주간 리포트로 정리한다. G2T TC 검토, SRS 미연결 TC, 제목 분류 오류 확인 요청 시 사용.
 ---
 
 # G2T Embedded TestCase 검토 규칙
 
+> SRS = `config.json`의 `srs_project` 프로젝트 이슈 (현재 `AGSRS`). 프로젝트가 바뀌면 이 값만 수정.
+>
 > 규칙·예외 수정 시 **6. 규칙 수정 방법**의 `config.json` 항목만 바꾸면 다음 실행부터 반영됩니다.
 
 ## 1. 검토 대상
@@ -23,8 +25,8 @@ description: G2T Embedded 테스트케이스(Jira Xray)의 SRS(AGSRS) 연결 여
 ## 2. 검토 규칙
 
 ### 규칙 ① SRS 연결
-- TC 1개는 **AGSRS 1개에만** 연결 (AGSRS 1개에 여러 TC 연결은 허용)
-- 연결된 AGSRS는 상위 **Epic → Feature** 계층이 있어야 함
+- TC 1개는 **SRS 1개에만** 연결 (SRS 1개에 여러 TC 연결은 허용)
+- 연결된 SRS는 상위 **Epic → Feature** 계층이 있어야 함
 
 ### 규칙 ② 제목 형식
 ```
@@ -32,8 +34,8 @@ description: G2T Embedded 테스트케이스(Jira Xray)의 SRS(AGSRS) 연결 여
 ```
 | 항목 | 기준 |
 |---|---|
-| 대분류 | 연결 AGSRS의 상위 **Feature** 제목 |
-| 중분류 | 연결 AGSRS의 상위 **Epic** 제목 |
+| 대분류 | 연결 SRS의 상위 **Feature** 제목 |
+| 중분류 | 연결 SRS의 상위 **Epic** 제목 |
 | 비교 방법 | 대소문자만 무시. 띄어쓰기·문자·기호는 정확히 일치해야 함 (`Web HMI` ≠ `WebHMI`) |
 | SRS 접두 태그 | Feature/Epic 제목 앞의 `[SysRS][SIDxxxx]` 등은 제거 후 비교 |
 | 축약어 | 축약어가 정해진 Feature는 **축약어만** 사용 (대소문자까지 일치). 예: `Cloud and Mobile Communication` → `CMC` |
@@ -46,8 +48,8 @@ description: G2T Embedded 테스트케이스(Jira Xray)의 SRS(AGSRS) 연결 여
 | 2-A | 분류 오류 | TestCase와 SRS 미스매치 — 대분류·중분류가 **다른** Feature/Epic을 가리킴 | `[Remote Update]` → 기대 `[UniEP Update Adapter & Installed-Criteria Handling]` |
 | 2-B | 명칭 불일치 | 같은 항목이지만 띄어쓰기·약어·오타 등 표기 차이, 축약어 미사용 | `[Web HMI]` → `[WebHMI]`, `[Cloud and Mobile Communication]` → `[CMC]` |
 | 2-C | 형식 오류 | 제목 형식이 룰과 다른 경우 (대괄호 구조 깨짐, 분류 태그 1개 등) | `[AC Gen2][Web HMI] Summary` |
-| 2-D | SRS 자체 오류 | 연결 AGSRS에 상위 Epic/Feature가 없음 | – |
-| 3 | SRS 연결 오류 | SRS 중복 연결 — 서로 다른 AGSRS 2개 이상 (1:1 매칭 룰 위반) | – |
+| 2-D | SRS 자체 오류 | 연결 SRS에 상위 Epic/Feature가 없음 | – |
+| 3 | SRS 연결 오류 | SRS 중복 연결 — 서로 다른 SRS 2개 이상 (1:1 매칭 룰 위반) | – |
 | – | 정상 매칭 | 규칙 ①·② 모두 충족 | – |
 
 - 한 TC에 오류가 여러 개면 **모두 표시**하고 분류별로 중복 집계 (예: `2-C, 2-B`). `검토 필요` 합계는 TC 기준 중복 제외
@@ -71,8 +73,8 @@ description: G2T Embedded 테스트케이스(Jira Xray)의 SRS(AGSRS) 연결 여
 | 시트 | 내용 |
 |---|---|
 | 요약 | 핵심 지표(전체 / 검토 대상 / 정상 매칭 / 검토 필요 / 전일 대비), 분류별 현황, 검사 기준 |
-| 1. SRS 미연결 ~ 3. SRS 연결 오류 | 분류별 TC 목록 (현재 제목 / 추천 제목 / 불일치 태그 빨간색 / 연결 AGSRS) |
-| 4. 작성 중 TestCase | 제목 / 상태 / 연결 AGSRS (미연결은 빨간색) |
+| 1. SRS 미연결 ~ 3. SRS 연결 오류 | 분류별 TC 목록 (현재 제목 / 추천 제목 / 불일치 태그 빨간색 / 연결 SRS) |
+| 4. 작성 중 TestCase | 제목 / 상태 / 연결 SRS (미연결은 빨간색) |
 | 5. 검토 제외 TestCase | 제목 / 구분 (SRS 연결 예외 · 통합 테스트) |
 | 축약어 | 정식 명칭 / 축약어 / 해당 TC 수 |
 
@@ -88,6 +90,7 @@ description: G2T Embedded 테스트케이스(Jira Xray)의 SRS(AGSRS) 연결 여
 | SRS 예외 중분류 추가 | `srs_exempt_epics` | `["Sanity Check"]` |
 | 회사 휴무일 추가 | `extra_holidays` | `{"2026-12-31": "창립기념일"}` |
 | 명칭 불일치 유사도 기준 | `similarity_threshold` | `0.75` |
+| SRS 프로젝트 | `srs_project` | `"AGSRS"` |
 | 검토 대상 조건 | `jql` / `wip_jql` / `integ_jql` / `all_jql` | 검토 대상 / 작성 중 / 통합 / 전체 |
 
 ---
@@ -95,5 +98,5 @@ description: G2T Embedded 테스트케이스(Jira Xray)의 SRS(AGSRS) 연결 여
 ## 부록: 자동화 참고 (관리자용)
 - 워크플로: `.github/workflows/g2t-tc-review.yml` (휴일 판단 `scripts/schedule.py`), 분석 `scripts/g2t_review.py`, 메일 `scripts/send_mail.py` (Secrets `SMTP_USER`/`SMTP_PASSWORD`/`MAIL_TO`, 기본 `smtp.office365.com:587`)
 - 로컬 실행: `JIRA_EMAIL=... JIRA_API_TOKEN=... python scripts/g2t_review.py [--weekly-report weekly.md]`
-- Copilot 채팅(Atlassian MCP)로 실행: MCP로 TC(`summary,issuelinks,status,assignee,updated`), `wip_jql`·`integ_jql` 결과, AGSRS 전체(`summary,issuetype,parent,status`)를 조회해 `{"tcs","jql_linked_keys","srs","wip","integ"}` 형태 `raw.json`을 만든 뒤 `--from-cache DIR`로 실행 (`jql_linked_keys` = `<jql> AND issueLinkType IS NOT EMPTY` 결과 키)
+- Copilot 채팅(Atlassian MCP)로 실행: MCP로 TC(`summary,issuelinks,status,assignee,updated`), `wip_jql`·`integ_jql` 결과, SRS 프로젝트 전체(`summary,issuetype,parent,status`)를 조회해 `{"tcs","jql_linked_keys","srs","wip","integ"}` 형태 `raw.json`을 만든 뒤 `--from-cache DIR`로 실행 (`jql_linked_keys` = `<jql> AND issueLinkType IS NOT EMPTY` 결과 키)
 - 산출물: `latest/YYYYMMDD_G2T_Embedded_TC_검토결과.xlsx`, `latest/YYYYMMDD_G2T_검토결과.csv`, `history/YYYY-MM-DD.json`, `history/trend.csv`

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""G2T Embedded TC 검토: SRS(AGSRS) 연결 여부와 제목 [대분류][중분류] 규칙을 검사한다.
+"""G2T Embedded TC 검토: SRS(`srs_project`) 연결 여부와 제목 [대분류][중분류] 규칙을 검사한다.
 
 사용법
   python scripts/g2t_review.py                 # Jira 조회 → latest/, history/ 갱신
@@ -82,9 +82,9 @@ def fetch(cache_dir):
         if CONFIG.get("wip_jql") else []
     integ = j.search(CONFIG["integ_jql"] + " ORDER BY key ASC", ["summary", "status", "assignee", "updated"]) \
         if CONFIG.get("integ_jql") else []
-    print(f"조회: TC {len(tcs)}건, AGSRS {len(srs)}건, 작성 중 TC {len(wip)}건, 통합 TC {len(integ)}건")
+    print(f"조회: TC {len(tcs)}건, SRS {len(srs)}건, 작성 중 TC {len(wip)}건, 통합 TC {len(integ)}건")
     if not tcs or not srs:
-        sys.exit("조회 결과가 0건입니다. 계정 권한(G2T/AGSRS 프로젝트 조회) 또는 JQL을 확인하세요. 결과는 저장하지 않습니다.")
+        sys.exit("조회 결과가 0건입니다. 계정 권한(G2T/SRS 프로젝트 조회) 또는 JQL을 확인하세요. 결과는 저장하지 않습니다.")
     raw = {"tcs": tcs, "jql_linked_keys": linked, "srs": srs, "wip": wip, "integ": integ}
     cache_dir.mkdir(parents=True, exist_ok=True)
     (cache_dir / "raw.json").write_text(json.dumps(raw, ensure_ascii=False), encoding="utf-8")
@@ -270,7 +270,7 @@ def jql_link(keys):
 
 
 def write_csv(items, path):
-    H = ["구분", "G2T", "제목", "연결 AGSRS", "제목 대분류", "기대 대분류(Feature)", "제목 중분류", "기대 중분류(Epic)", "불일치/비고"]
+    H = ["구분", "G2T", "제목", "연결 SRS", "제목 대분류", "기대 대분류(Feature)", "제목 중분류", "기대 중분류(Epic)", "불일치/비고"]
     with open(path, "w", newline="", encoding="utf-8-sig") as f:
         w = csv.writer(f)
         w.writerow(H)
@@ -431,8 +431,8 @@ def summary_sheet(S, items, by, n_problem, notes, run_at, diff, last, wip=(), in
     band(r, "검사 기준", height=20)
     rules = [
         "검토 대상: TC_READY FOR EXECUTION 상태의 Embedded TestCase",
-        "SRS 연결: TC는 AGSRS 1개에만 연결 (AGSRS 하나에 여러 TC는 허용)",
-        "제목 형식: [AC Gen2][대분류][중분류] Summary  —  대분류 = 연결 AGSRS의 상위 Feature, 중분류 = 상위 Epic "
+        "SRS 연결: TC는 SRS 1개에만 연결 (SRS 하나에 여러 TC는 허용)",
+        "제목 형식: [AC Gen2][대분류][중분류] Summary  —  대분류 = 연결 SRS의 상위 Feature, 중분류 = 상위 Epic "
         "([SysRS][SIDxxxx] 접두어 제외)",
         "비교 방식: 대소문자는 무시, 띄어쓰기·문자·기호 차이는 오류  (예: Web HMI ≠ WebHMI)",
         "축약어: '축약어' 시트에 등록된 Feature는 축약어로만 표기, 대소문자까지 일치 (예: CMC)",
@@ -529,7 +529,7 @@ def write_xlsx(items, notes, path, run_at, diff="", last=None, wip=(), integ=())
 
     for code in ["A", "B", "C", "F"]:
         ws = sheet(CATS[code][1], ["No.", "G2T No.", "현재 제목", "추천 제목", "현재 제목 대분류", "현재 제목 중분류",
-                                   "연결 AGSRS"], [6, 12, 70, 70, 30, 38, 12])
+                                   "연결 SRS"], [6, 12, 70, 70, 30, 38, 12])
         for n, i in enumerate(by[code], 1):
             ws.append([n, None, i["title"], i.get("rec", ""), i["t1"], i["t2"], None])
             r = ws.max_row
@@ -541,7 +541,7 @@ def write_xlsx(items, notes, path, run_at, diff="", last=None, wip=(), integ=())
                         ws.cell(r, col).fill = RED
         finish(ws)
 
-    ws = sheet(CATS["M"][1], ["No", "G2T", "제목", "연결된 AGSRS (전체)", "제목 검사에 사용한 AGSRS", "다른 오류"],
+    ws = sheet(CATS["M"][1], ["No", "G2T", "제목", "연결된 SRS (전체)", "제목 검사에 사용한 SRS", "다른 오류"],
                [6, 12, 80, 30, 16, 14])
     for n, i in enumerate(by["M"], 1):
         ws.append([n, None, i["title"], i["srs_all"], None, labels([c for c in i["cats"] if c != "M"])])
@@ -550,7 +550,7 @@ def write_xlsx(items, notes, path, run_at, diff="", last=None, wip=(), integ=())
     finish(ws)
 
 
-    ws = sheet(WIP_SHEET, ["No.", "G2T No.", "제목", "상태", "연결 AGSRS"], [6, 12, 70, 14, 16])
+    ws = sheet(WIP_SHEET, ["No.", "G2T No.", "제목", "상태", "연결 SRS"], [6, 12, 70, 14, 16])
     prefix = CONFIG["srs_project"] + "-"
     for n, w in enumerate(wip, 1):
         f = w["fields"]
