@@ -181,13 +181,14 @@ def evaluate(title, key, srs):
         r["cat"] = "F"
         return r
     alias = {norm(k): v for k, v in CONFIG.get("feature_alias", {}).items()}
-    r["F"] = alias.get(norm(r["F"]), r["F"])  # 약칭 규칙: 제목에는 약칭을 써야 함
+    full_f = r["F"]
+    r["F"] = alias.get(norm(full_f), full_f)  # 약칭 규칙: 제목에는 약칭을 써야 함
     ok1, ok2 = norm(t1) == norm(r["F"]), norm(t2) == norm(r["E"])
     if ok1 and ok2:
         r["cat"] = "OK" if (t1 == r["F"] and t2 == r["E"]) else "E"
         return r
     r["bad"] = "/".join(n for n, ok in (("대분류", ok1), ("중분류", ok2)) if not ok)
-    wrong = (not ok1 and not same_entity(t1, r["F"])) or (not ok2 and not same_entity(t2, r["E"]))
+    wrong = (not ok1 and not (same_entity(t1, r["F"]) or same_entity(t1, full_f))) or (not ok2 and not same_entity(t2, r["E"]))
     r["cat"] = "A" if wrong else "B"
     return r
 
