@@ -1,16 +1,17 @@
 {
  "date": "2026-11-19",
- "generated_at": "2026-11-19T13:56:56.111275+09:00",
+ "generated_at": "2026-11-19T13:59:32.981290+09:00",
  "counts": {
   "1": 54,
-  "A": 24,
-  "B": 16,
+  "A": 23,
+  "B": 10,
   "C": 0,
   "D": 0,
   "F": 0,
-  "E": 121,
-  "OK": 190,
-  "problem_tcs": 94,
+  "M": 0,
+  "E": 124,
+  "OK": 194,
+  "problem_tcs": 87,
   "total": 405
  },
  "items": {
@@ -1632,11 +1633,11 @@
    "title": "[AC GEN2][Software Update Lifecycle, Recovery & Audit Management][Site Update Orchestration, State & Recovery Process] Batch SWU Input Validation, Priority Sorting & Continue-on-Fail Policy"
   },
   "G2T-2265": {
-   "cat": "B",
+   "cat": "OK",
    "cats": [
-    "B"
+    "OK"
    ],
-   "title": "[AC GEN2][Software Update Lifecycle, Recovery & Audit Management][PCS, BMS, BPU, CBOX Update, Backup & Recovery] CBOX Firmware Update & Manual Rollback"
+   "title": "[AC GEN2][Software Update Lifecycle, Recovery & Audit Management][PCS/BMS/BPU/CBOX Update, Backup & Recovery] CBOX Firmware Update & Manual Rollback"
   },
   "G2T-2266": {
    "cat": "OK",
@@ -1681,11 +1682,11 @@
    "title": "[AC GEN2][Software Update Lifecycle, Recovery & Audit Management][Remote Update Download, Resume & Install Policy] ADU Remote Update Retry, Resume & Recovery Policy"
   },
   "G2T-2332": {
-   "cat": "A",
+   "cat": "OK",
    "cats": [
-    "A"
+    "OK"
    ],
-   "title": "[AC GEN2][Software Update Lifecycle, Recovery & Audit Management][Remote Update Download, Resume & Install Policy] MPU 업데이트 실패 시 MQTT 통신 검증"
+   "title": "[AC GEN2][Software Update Lifecycle, Recovery & Audit Management][EMS/MPU Software, Container & Boot Update] MPU 업데이트 실패 시 MQTT 통신 검증"
   },
   "G2T-2333": {
    "cat": "A",
@@ -1744,18 +1745,18 @@
    "title": "[AC GEN2][Log][Upload With Data Traffic Calculation] 자정에 로컬 파일 업로드 재시도"
   },
   "G2T-2368": {
-   "cat": "B",
+   "cat": "E",
    "cats": [
-    "B"
+    "E"
    ],
-   "title": "[AC GEN2][Log][File creation, naming] 로그 생성 주기 정확성"
+   "title": "[AC GEN2][Log][File Creation & Naming] 로그 생성 주기 정확성"
   },
   "G2T-2369": {
-   "cat": "B",
+   "cat": "E",
    "cats": [
-    "B"
+    "E"
    ],
-   "title": "[AC GEN2][Log][File creation, naming] 파일명 중복 확인"
+   "title": "[AC GEN2][Log][File Creation & Naming] 파일명 중복 확인"
   },
   "G2T-2370": {
    "cat": "A",
@@ -1856,11 +1857,11 @@
    "title": "[AC GEN2][CMC][Site Control From Cloud] Reverse SSH 기반 EMS 원격 접속 기능"
   },
   "G2T-2391": {
-   "cat": "B",
+   "cat": "E",
    "cats": [
-    "B"
+    "E"
    ],
-   "title": "[AC GEN2][Log][File creation, naming] 재부팅 후 로깅 재개"
+   "title": "[AC GEN2][Log][File Creation & Naming] 재부팅 후 로깅 재개"
   },
   "G2T-2392": {
    "cat": "OK",
@@ -2472,18 +2473,18 @@
    "title": "[AC GEN2][Unified Edge Platform][DB Manager] Site setting 값 확인"
   },
   "G2T-2601": {
-   "cat": "B",
+   "cat": "OK",
    "cats": [
-    "B"
+    "OK"
    ],
-   "title": "[AC GEN2][Software Update Lifecycle, Recovery & Audit Management][PCS, BMS, BPU, CBOX Update, Backup & Recovery] BMS Firmware Update Error"
+   "title": "[AC GEN2][Software Update Lifecycle, Recovery & Audit Management][PCS/BMS/BPU/CBOX Update, Backup & Recovery] BMS Firmware Update Error"
   },
   "G2T-2602": {
-   "cat": "B",
+   "cat": "OK",
    "cats": [
-    "B"
+    "OK"
    ],
-   "title": "[AC GEN2][Software Update Lifecycle, Recovery & Audit Management][PCS, BMS, BPU, CBOX Update, Backup & Recovery] PCS Firmware Update Error"
+   "title": "[AC GEN2][Software Update Lifecycle, Recovery & Audit Management][PCS/BMS/BPU/CBOX Update, Backup & Recovery] PCS Firmware Update Error"
   },
   "G2T-2603": {
    "cat": "OK",
