@@ -280,9 +280,19 @@ def write_csv(items, path):
                         i.get("t2", ""), i.get("E", ""), i.get("bad") or i.get("sub", "")])
 
 
-def text_width(v):  # 엑셀 열 너비 단위 근사 (한글 등 전각 문자는 2칸)
+_ASCII_W = dict(zip(  # Calibri 11 글자 폭 (엑셀 열 너비 단위, 실제 화면으로 보정)
+    ' !"#$%&\'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~',
+    [0.48, 0.69, 0.85, 1.05, 1.07, 1.51, 1.44, 0.47, 0.64, 0.64, 1.05, 1.05, 0.53, 0.65, 0.53, 0.82, 1.07, 1.07,
+     1.07, 1.07, 1.07, 1.07, 1.07, 1.07, 1.07, 1.07, 0.56, 0.56, 1.05, 1.05, 1.05, 0.98, 1.89, 1.22, 1.15, 1.13,
+     1.3, 1.03, 0.97, 1.33, 1.32, 0.53, 0.67, 1.1, 0.89, 1.8, 1.36, 1.4, 1.09, 1.42, 1.15, 0.97, 1.03, 1.35, 1.2,
+     1.88, 1.1, 1.03, 0.99, 0.65, 0.82, 0.65, 1.05, 1.05, 0.61, 1.01, 1.11, 0.89, 1.11, 1.05, 0.64, 0.99, 1.11,
+     0.48, 0.51, 0.96, 0.48, 1.69, 1.11, 1.11, 1.11, 1.11, 0.74, 0.83, 0.71, 1.11, 0.95, 1.51, 0.91, 0.96, 0.83,
+     0.66, 0.97, 0.66, 1.05]))
+
+
+def text_width(v):  # 엑셀 열 너비 단위 근사: 영문은 Calibri 글자 폭, 한글 등 전각 문자는 1.95칸
     import unicodedata
-    return sum(2 if unicodedata.east_asian_width(ch) in "WF" else 1 for ch in str(v or ""))
+    return sum(_ASCII_W.get(ch) or (1.95 if unicodedata.east_asian_width(ch) in "WF" else 1.0) for ch in str(v or ""))
 
 
 def exempt_desc(md=False):  # "대분류 [Performance And Stability], 중분류 [Sanity Check]"
@@ -503,8 +513,9 @@ def write_xlsx(items, notes, path, run_at, diff="", last=None, wip=(), integ=())
                 c.border = BD
                 if c.row > 1:
                     c.alignment = ONE
-        for col in ws.iter_cols():  # 모든 셀이 한 줄에 보이도록 내용 길이에 맞춰 열 너비 조정
-            ws.column_dimensions[col[0].column_letter].width = max(6, max(text_width(c.value) for c in col) + 3)
+        for col in ws.iter_cols():  # 한 줄에 딱 맞게: 내용 + 1칸, 헤더는 굵은 글씨 + 필터 버튼 자리
+            need = max([text_width(c.value) + 1 for c in col[1:]] + [text_width(col[0].value) * 1.1 + 4])
+            ws.column_dimensions[col[0].column_letter].width = round(need, 1)
 
     by = {c: [i for i in items if c in i["cats"]] for c in CATS}
     n_problem = sum(1 for i in items if PROBLEM & set(i["cats"]))
