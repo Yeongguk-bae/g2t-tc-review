@@ -24,7 +24,6 @@ CATS = {  # code: (label, sheet, is_problem)
     "D": ("2-D [AC Gen2][xxxx] 형식(분류 1개)", "2D_분류1개", True),
     "F": ("2-F 연결 SRS의 Epic/Feature 없음", "2F_SRS계층없음", True),
     "M": ("3. SRS 다중 연결(1:1 위반)", "3_SRS다중연결", True),
-    "E": ("2-E 대소문자/띄어쓰기만 다름(참고)", "2E_표기차이(참고)", False),
     "OK": ("정상", None, False),
 }
 
@@ -94,8 +93,8 @@ TITLE1 = re.compile(r"^\s*\[AC GEN2\]\s*\[([^\]]*)\]\s*(?!\[)(.*)$", re.I)
 # 괄호가 깨진 제목에서도 태그를 최대한 추출 (예: "[AC Gen2]Feature][Epic] Summary")
 LOOSE2 = re.compile(r"^\s*\[?\s*AC\s*GEN\s*2\s*\]?\s*\[?([^\[\]]+)\]\s*\[?([^\[\]]+)\]\s*(.*)$", re.I)
 LOOSE1 = re.compile(r"^\s*\[?\s*AC\s*GEN\s*2\s*\]?\s*\[?([^\[\]]+)\]\s*(.*)$", re.I)
-SEVERITY = ["1", "M", "A", "F", "C", "D", "B", "E"]  # 대표 분류 우선순위
-WEIGHT = {"A": 5, "F": 4, "B": 2, "E": 1}  # SRS가 여러 개일 때 가장 잘 맞는 SRS 선택용
+SEVERITY = ["1", "M", "A", "F", "C", "D", "B"]  # 대표 분류 우선순위
+WEIGHT = {"A": 5, "F": 4, "B": 2}  # SRS가 여러 개일 때 가장 잘 맞는 SRS 선택용
 STOP = {"and", "the", "of", "from", "for", "with", "to"}
 
 
@@ -105,6 +104,14 @@ def strip_tags(s):  # "[SysRS][SID0101] Real-time device monitoring" -> "Real-ti
 
 def norm(s):  # 대소문자/공백/쉼표 등만 무시하고 & / 는 의미 있는 차이로 본다
     return re.sub(r"[^0-9a-z가-힣&/]", "", (s or "").lower())
+
+
+def tag_eq(tag, expected, exact=False):
+    """제목 태그 일치 여부: 대소문자는 무시, 띄어쓰기·문자는 그대로 비교 (약칭은 대소문자까지 정확히)."""
+    if exact:
+        return tag.strip() == expected
+    sq = lambda x: re.sub(r"\s+", " ", x or "").strip().casefold()
+    return sq(tag) == sq(expected)
 
 
 def tokens(s):
@@ -188,6 +195,7 @@ def evaluate(title, key, srs):
     alias = {norm(k): v for k, v in CONFIG.get("feature_alias", {}).items()}
     full_f = r["F"]
     r["F"] = alias.get(norm(full_f), full_f)  # 약칭 규칙: 제목에는 약칭을 써야 함
+    is_alias = r["F"] != full_f
 
     cats, t1, t2, body = [], None, None, title
     if m := TITLE2.match(title):
@@ -202,7 +210,7 @@ def evaluate(title, key, srs):
         elif m := LOOSE1.match(title):
             t1, body = m.groups()
     t1, t2 = (t1 or "").strip(), (t2 or "").strip()
-    r.update(t1=t1, t2=t2)
+    r.update(t1=t1, t2=t2, ok1=tag_eq(t1, r["F"], is_alias), ok2=tag_eq(t2, r["E"]))
     if ep and fe:  # 규칙대로 고친 제목
         r["rec"] = f"[AC Gen2][{r['F']}][{r['E']}] {re.sub(r'\s+', ' ', body or '').strip()}"
 
@@ -210,21 +218,14 @@ def evaluate(title, key, srs):
         if not (ep and fe):
             cats.append("F")
         elif t2:
-            ok1, ok2 = norm(t1) == norm(r["F"]), norm(t2) == norm(r["E"])
-            if ok1 and ok2:
-                if not (t1 == r["F"] and t2 == r["E"]):
-                    cats.append("E")
-            else:
+            ok1, ok2 = tag_eq(t1, r["F"], is_alias), tag_eq(t2, r["E"])
+            if not (ok1 and ok2):
                 r["bad"] = "/".join(n for n, ok in (("대분류", ok1), ("중분류", ok2)) if not ok)
                 wrong = ((not ok1 and not (same_entity(t1, r["F"]) or same_entity(t1, full_f))) or
                          (not ok2 and not same_entity(t2, r["E"])))
                 cats.append("A" if wrong else "B")
         else:  # 분류 태그가 1개뿐이면 Feature 또는 Epic 중 하나와 맞는지 확인
-            if t1 in (r["F"], r["E"]):
-                pass
-            elif norm(t1) in (norm(r["F"]), norm(r["E"])):
-                cats.append("E")
-            else:
+            if not (tag_eq(t1, r["F"], is_alias) or tag_eq(t1, r["E"])):
                 r["bad"] = "대분류"
                 cats.append("B" if any(same_entity(t1, x) for x in (r["F"], full_f, r["E"])) else "A")
     r["cats"] = sorted(cats, key=SEVERITY.index) or ["OK"]
@@ -348,7 +349,7 @@ def write_xlsx(items, notes, path, run_at):
         link(ws.cell(ws.max_row, 2), i["k"])
     finish(ws)
 
-    for code in ["A", "B", "C", "D", "F", "E"]:
+    for code in ["A", "B", "C", "D", "F"]:
         ws = sheet(CATS[code][1], ["No.", "G2T No.", "현재 제목", "추천 제목", "현재 제목 대분류", "현재 제목 중분류",
                                    "연결 AGSRS"], [6, 12, 70, 70, 30, 38, 12])
         for n, i in enumerate(by[code], 1):
@@ -357,8 +358,8 @@ def write_xlsx(items, notes, path, run_at):
             link(ws.cell(r, 2), i["k"])
             link(ws.cell(r, 7), i["srs"])
             if i.get("rec"):
-                for col, cur, exp in ((5, i["t1"], i["F"]), (6, i["t2"], i["E"])):
-                    if cur != exp:  # 틀린 분류만 색상 표시
+                for col, cur, exp, ok in ((5, i["t1"], i["F"], i["ok1"]), (6, i["t2"], i["E"], i["ok2"])):
+                    if not ok:  # 틀린 분류만 색상 표시
                         ws.cell(r, col).fill = RED
         finish(ws)
 
@@ -399,7 +400,7 @@ def update_trend(path, snap):
     fields = [*CATS, "problem_tcs", "total"]
     rows.append({"date": snap["date"], **{c: snap["counts"][c] for c in fields}})
     with open(path, "w", newline="", encoding="utf-8-sig") as f:
-        w = csv.DictWriter(f, fieldnames=["date", *fields])
+        w = csv.DictWriter(f, fieldnames=["date", *fields], extrasaction="ignore")
         w.writeheader()
         w.writerows(rows)
 

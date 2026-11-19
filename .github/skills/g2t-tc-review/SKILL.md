@@ -12,7 +12,8 @@ description: G2T Embedded 테스트케이스(Jira Xray)의 SRS(AGSRS) 연결 여
 1. **SRS 미연결**: TC에 `AGSRS-*` 이슈 링크가 없으면 대상. 링크 전무 / Defect만 / 권한상 안 보이는 링크로 세분해 비고에 표시.
 2. **제목 규칙** `[AC Gen2][대분류][중분류] Summary`
    - 대분류 = 연결된 AGSRS Story의 상위 **Feature** 제목, 중분류 = 상위 **Epic** 제목 (앞의 `[SysRS][SIDxxxx]` 태그는 제거 후 비교)
-   - Feature 약칭: `config.json`의 `feature_alias`에 정의된 Feature는 제목에 약칭을 써야 함 (예: `Cloud and Mobile Communication` → `CMC`). 정식 명칭을 쓰면 2-B
+   - 태그 비교: **대소문자는 무시**, 띄어쓰기·문자·기호는 그대로 비교 (`AAA BBB` = `aaa bbb`, `AAA BBB` ≠ `AAABBB`). 연속 공백은 하나로 간주. 다르면 A 또는 B
+   - Feature 약칭: `config.json`의 `feature_alias`에 정의된 Feature는 제목에 약칭을 써야 함 (예: `Cloud and Mobile Communication` → `CMC`). 정식 명칭을 쓰면 2-B. 약칭은 대소문자까지 정확히 일치해야 함 (`cmc` ✗)
 3. **SRS 1:1 연결**: TC 하나는 AGSRS 하나에만 연결되어야 함 (AGSRS 하나에 여러 TC는 허용). 2개 이상 연결되면 `3. SRS 다중 연결`로 표시하고, 제목 검사는 가장 잘 맞는 SRS 기준으로 수행
 
 한 TC에 오류가 여러 개면 **모두** 표시하고 각 분류에 중복 집계한다 (예: 괄호 형식 오류 + 중분류 명칭 불일치 → `2-C, 2-B`). 괄호가 깨진 제목도 태그를 최대한 추출해 Feature/Epic 비교를 수행한다. 요약/리포트에는 `문제 TC (중복 제외)` 건수를 함께 표시.
@@ -26,8 +27,7 @@ description: G2T Embedded 테스트케이스(Jira Xray)의 SRS(AGSRS) 연결 여
 | D | 분류 1개 | `[AC Gen2][xxxx] Summary` (태그가 Feature/Epic 어느 쪽과도 안 맞으면 A/B 추가) |
 | F | SRS 계층 없음 | 연결 SRS에 Epic/Feature 부모 없음 |
 | M | 3. SRS 다중 연결 | 서로 다른 AGSRS 2개 이상 연결 (1:1 위반) |
-| E | 표기 차이(참고) | 대소문자·띄어쓰기·쉼표만 다름 (`&`, `/` 차이는 B) |
-| OK | 정상 | 완전 일치 |
+| OK | 정상 | 대소문자만 다르거나 완전 일치 |
 
 ## 실행 방법
 - **자동**: `.github/workflows/g2t-tc-review.yml` — 평일 09:00 KST 실행 후 `latest/`, `history/` 커밋. 월요일(또는 수동 실행 시 weekly 체크)엔 `g2t-weekly` 라벨 Issue를 생성해 담당자에게 메일 알림.
@@ -36,7 +36,7 @@ description: G2T Embedded 테스트케이스(Jira Xray)의 SRS(AGSRS) 연결 여
 
 ## 산출물
 - `latest/G2T_Embedded_TC_검토결과.xlsx` — 요약/분류별 시트/전체, Jira 하이퍼링크, 불일치 태그 빨간색
-  - 2A~2E(2F 포함) 시트 열: No. / G2T No. / 현재 제목 / 추천 제목(`[AC Gen2][Feature][Epic] Summary`, 약칭 적용) / 현재 제목 대분류 / 현재 제목 중분류 (기대값과 다를 때만 빨간색) / 연결 AGSRS
+  - 2A~2F 시트 열: No. / G2T No. / 현재 제목 / 추천 제목(`[AC Gen2][Feature][Epic] Summary`, 약칭 적용) / 현재 제목 대분류 / 현재 제목 중분류 (기대값과 다를 때만 빨간색) / 연결 AGSRS
 - `latest/G2T_검토결과.csv`
 - `history/YYYY-MM-DD.json` (일별 스냅샷), `history/trend.csv` (분류별 건수 추이)
 - 주간 Issue: 분류별 건수·증감, 신규/변경 문제, 해결 항목, 신규 TC
