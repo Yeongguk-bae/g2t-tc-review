@@ -79,7 +79,7 @@ description: G2T Embedded 테스트케이스(Jira Xray)의 SRS 연결 여부와 
 | 축약어 | 정식 명칭 / 축약어 / 해당 TC 수 |
 
 - 실행: 월~금 09:00 KST (한국 공휴일·회사 휴무일 제외)
-- 주간 리포트: 그 주 첫 근무일에 GitHub Issue 발행 + 지정 수신자에게 메일 발송 (엑셀 첨부)
+- 주간 리포트: 그 주 첫 근무일 08:00 KST에 GitHub Issue 발행 + 지정 수신자에게 메일 발송 (엑셀 첨부)
 
 ## 6. 규칙 수정 방법 (`config.json`)
 
