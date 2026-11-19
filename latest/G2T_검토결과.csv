@@ -367,8 +367,8 @@
 1. SRS 미연결,G2T-2636,[AC GEN2][Energy Control][Power Control] Operation CHARGE_FROM_SOLAR_AND_GRID 동작 확인,,,,,,링크 없음
 2-E 대소문자/띄어쓰기만 다름(참고),G2T-2637,[AC GEN2][Web HMI][Real-time Device Monitoring] Device Versions 확인,AGSRS-507,Web HMI,WebHMI,Real-time Device Monitoring,Real-time device monitoring,
 정상,G2T-2638,[AC GEN2][Log][External device log data collection] BMS Operation 로그 관리 정책 확인,AGSRS-509,Log,Log,External device log data collection,External device log data collection,
-2-A 다른 Feature/Epic으로 매핑,G2T-2639,[AC GEN2][Log][Log Policy] BMS Fault 로그 관리 정책 확인,AGSRS-509,Log,Log,Log Policy,External device log data collection,중분류
-2-A 다른 Feature/Epic으로 매핑,G2T-2640,[AC GEN2][Log][Log Policy] BMS Monitoring 로그 관리 정책 확인,AGSRS-509,Log,Log,Log Policy,External device log data collection,중분류
+정상,G2T-2639,[AC GEN2][Log][External device log data collection] BMS Fault 로그 관리 정책 확인,AGSRS-509,Log,Log,External device log data collection,External device log data collection,
+정상,G2T-2640,[AC GEN2][Log][External device log data collection] BMS Monitoring 로그 관리 정책 확인,AGSRS-509,Log,Log,External device log data collection,External device log data collection,
 2-A 다른 Feature/Epic으로 매핑,G2T-2641,[AC GEN2][Log][Log Policy] BMS Lifecycle 로그 관리 정책 확인,AGSRS-509,Log,Log,Log Policy,External device log data collection,중분류
 2-A 다른 Feature/Epic으로 매핑,G2T-2642,[AC GEN2][Log][Log Policy] PCS CAN Monitoring 로그 관리 정책 확인,AGSRS-509,Log,Log,Log Policy,External device log data collection,중분류
 2-A 다른 Feature/Epic으로 매핑,G2T-2643,[AC GEN2][Log][Log Policy] PCS Fault 로그 관리 정책 확인,AGSRS-509,Log,Log,Log Policy,External device log data collection,중분류

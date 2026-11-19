@@ -1,17 +1,17 @@
 {
  "date": "2026-11-19",
- "generated_at": "2026-11-19T14:09:10.239081+09:00",
+ "generated_at": "2026-11-19T14:11:16.518348+09:00",
  "counts": {
   "1": 54,
-  "A": 18,
+  "A": 16,
   "B": 10,
   "C": 0,
   "D": 0,
   "F": 0,
   "M": 0,
   "E": 124,
-  "OK": 199,
-  "problem_tcs": 82,
+  "OK": 201,
+  "problem_tcs": 80,
   "total": 405
  },
  "items": {
@@ -2592,18 +2592,18 @@
    "title": "[AC GEN2][Log][External device log data collection] BMS Operation 로그 관리 정책 확인"
   },
   "G2T-2639": {
-   "cat": "A",
+   "cat": "OK",
    "cats": [
-    "A"
+    "OK"
    ],
-   "title": "[AC GEN2][Log][Log Policy] BMS Fault 로그 관리 정책 확인"
+   "title": "[AC GEN2][Log][External device log data collection] BMS Fault 로그 관리 정책 확인"
   },
   "G2T-2640": {
-   "cat": "A",
+   "cat": "OK",
    "cats": [
-    "A"
+    "OK"
    ],
-   "title": "[AC GEN2][Log][Log Policy] BMS Monitoring 로그 관리 정책 확인"
+   "title": "[AC GEN2][Log][External device log data collection] BMS Monitoring 로그 관리 정책 확인"
   },
   "G2T-2641": {
    "cat": "A",
