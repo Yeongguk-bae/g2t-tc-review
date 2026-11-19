@@ -435,13 +435,6 @@ def summary_sheet(S, items, by, n_problem, notes, run_at, diff, last, wip=(), in
         put(r, 2, f"•  {t}", Font(size=10), align=Alignment(vertical="center", indent=1))
         S.row_dimensions[r].height = 18
 
-    if notes:
-        r += 2
-        band(r, "참고 (링크 유형 등)", height=20)
-        for k, t in notes:
-            r += 1
-            put(r, 2, f"•  {k}: {t}", align=Alignment(indent=1), link=browse(k))
-
 
     need = max(text_width(S.cell(i, 5).value) for i in range(10, total_row + 1))  # 내용(E~H)이 한 줄에 들어가게
     if need + 3 > 13 * 4:

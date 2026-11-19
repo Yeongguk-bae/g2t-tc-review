@@ -37,7 +37,7 @@ description: G2T Embedded 테스트케이스(Jira Xray)의 SRS(AGSRS) 연결 여
 
 ## 산출물
 - `latest/YYYYMMDD_G2T_Embedded_TC_검토결과.xlsx` — 요약/분류별 시트/축약어, Jira 하이퍼링크, 불일치 태그 빨간색
-  - `요약` 시트: 상단 우측 "Embedded 전체 TC 목록 열기" 링크(`all_jql`: System = Embedded, N/A 제외, 전체 상태·통합 포함). 핵심 지표 카드(전체 TestCase = 검토 대상 + 작성 중 + 통합 / 검토 대상 TestCase(Ready) / SRS 정상 매칭 / 검토 필요 / 전일 대비), 분류별 현황(코드·구분·내용·건수·비율·전일 대비; 숫자는 숫자 서식으로 저장, 검토 필요 합계 행은 내용 비움), 검사 기준, 참고
+  - `요약` 시트: 상단 우측 "Embedded 전체 TC 목록 열기" 링크(`all_jql`: System = Embedded, N/A 제외, 전체 상태·통합 포함). 핵심 지표 카드(전체 TestCase = 검토 대상 + 작성 중 + 통합 / 검토 대상 TestCase(Ready) / SRS 정상 매칭 / 검토 필요 / 전일 대비), 분류별 현황(코드·구분·내용·건수·비율·전일 대비; 숫자는 숫자 서식으로 저장, 검토 필요 합계 행은 내용 비움), 검사 기준, 하단 안내 2줄 (링크 유형 참고 정보는 표시하지 않음)
   - 모든 셀은 줄바꿈 없이 한 줄 표시 (열 너비를 내용 길이에 맞춰 자동 조정)
   - `4. 작성 중 TestCase` 시트: `config.json` `wip_jql`(같은 조건 + 상태 ≠ TC_READY FOR EXECUTION, 유형 = Xray Test) 목록. 검사 대상 아님 (No. / G2T No. / 제목 / 상태 / 연결 AGSRS — 링크 없으면 빨간 "미연결")
   - `5. 검토 제외 TestCase` 시트: SRS 연결 예외(X) TC + 통합 테스트(`config.json` `integ_jql`: System = Embedded, N/A 제외, 제목에 INTERGRATION/INTEGRATION TEST, 전체 상태) 목록. 열: No. / G2T No. / 구분(예: "SRS 연결 예외 · 중분류 [Sanity Check]", "통합 테스트") / 제목 / 상태 / 담당자 / 최근 수정일
