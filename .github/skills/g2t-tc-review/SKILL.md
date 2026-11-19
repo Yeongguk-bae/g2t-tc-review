@@ -42,12 +42,12 @@ description: G2T Embedded 테스트케이스(Jira Xray)의 SRS(AGSRS) 연결 여
 
 | 코드 | 분류 | 판정 기준 | 예시 |
 |---|---|---|---|
-| 1 | SRS 미연결 | AGSRS 링크 없음 (비고: 링크 없음 / Defect만 연결 / 권한상 안 보이는 링크) | G2T-66 |
-| 2-A | 분류 오류 | 대분류·중분류가 **다른** Feature/Epic을 가리킴 | `[Remote Update]` → 기대 `[UniEP Update Adapter & Installed-Criteria Handling]` |
+| 1 | SRS 미연결 | TestCase에 SRS가 링크되지 않음 (비고: 링크 없음 / Defect만 연결 / 권한상 안 보이는 링크) | G2T-66 |
+| 2-A | 분류 오류 | TestCase와 SRS 미스매치 — 대분류·중분류가 **다른** Feature/Epic을 가리킴 | `[Remote Update]` → 기대 `[UniEP Update Adapter & Installed-Criteria Handling]` |
 | 2-B | 명칭 불일치 | 같은 항목이지만 띄어쓰기·약어·오타 등 표기 차이, 축약어 미사용 | `[Web HMI]` → `[WebHMI]`, `[Cloud and Mobile Communication]` → `[CMC]` |
 | 2-C | 형식 오류 | 제목 형식이 룰과 다른 경우 (대괄호 구조 깨짐, 분류 태그 1개 등) | `[AC Gen2][Web HMI] Summary` |
 | 2-D | SRS 자체 오류 | 연결 AGSRS에 상위 Epic/Feature가 없음 | – |
-| 3 | SRS 연결 오류 | 서로 다른 AGSRS 2개 이상 연결 (1:1 위반) | – |
+| 3 | SRS 연결 오류 | SRS 중복 연결 — 서로 다른 AGSRS 2개 이상 (1:1 매칭 룰 위반) | – |
 | – | 정상 매칭 | 규칙 ①·② 모두 충족 | – |
 
 - 한 TC에 오류가 여러 개면 **모두 표시**하고 분류별로 중복 집계 (예: `2-C, 2-B`). `검토 필요` 합계는 TC 기준 중복 제외
