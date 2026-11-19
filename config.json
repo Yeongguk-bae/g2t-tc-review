@@ -10,5 +10,6 @@
   },
   "srs_exempt_epics": [
     "Sanity Check"
-  ]
+  ],
+  "extra_holidays": {}
 }

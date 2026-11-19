@@ -2,7 +2,7 @@ name: G2T TC Review
 
 on:
   schedule:
-    - cron: "0 0 * * 1-5"   # 평일 09:00 KST
+    - cron: "0 0 * * 1-5"   # 월~금 09:00 KST (한국 공휴일은 scripts/schedule.py가 건너뜀)
   workflow_dispatch:
     inputs:
       weekly:
@@ -34,17 +34,13 @@ jobs:
 
       - run: pip install -r requirements.txt
 
-      - name: Decide weekly
+      - name: Decide schedule (KR holidays / weekly)
         id: mode
-        run: |
-          if [ "${{ inputs.weekly }}" = "true" ] || [ "$(date +%u)" = "1" ]; then
-            echo "weekly=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "weekly=false" >> "$GITHUB_OUTPUT"
-          fi
+        run: python scripts/schedule.py --event "${{ github.event_name }}" --weekly "${{ inputs.weekly || 'false' }}"
 
       - name: Fetch Jira & analyze
         id: analyze
+        if: steps.mode.outputs.run == 'true'
         env:
           JIRA_EMAIL: ${{ secrets.JIRA_EMAIL }}
           JIRA_API_TOKEN: ${{ secrets.JIRA_API_TOKEN }}
@@ -58,12 +54,14 @@ jobs:
           fi
 
       - uses: actions/upload-artifact@v4
+        if: steps.mode.outputs.run == 'true'
         with:
           name: raw
           path: .cache/raw.json
           retention-days: 14
 
       - name: Commit results
+        if: steps.mode.outputs.run == 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -76,7 +74,7 @@ jobs:
           fi
 
       - name: Publish weekly issue
-        if: steps.mode.outputs.weekly == 'true'
+        if: steps.mode.outputs.run == 'true' && steps.mode.outputs.weekly == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |

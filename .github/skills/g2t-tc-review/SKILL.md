@@ -31,7 +31,7 @@ description: G2T Embedded 테스트케이스(Jira Xray)의 SRS(AGSRS) 연결 여
 | OK | 정상 | 대소문자만 다르거나 완전 일치 |
 
 ## 실행 방법
-- **자동**: `.github/workflows/g2t-tc-review.yml` — 평일 09:00 KST 실행 후 `latest/`, `history/` 커밋. 월요일(또는 수동 실행 시 weekly 체크)엔 `g2t-weekly` 라벨 Issue를 생성해 담당자에게 메일 알림.
+- **자동**: `.github/workflows/g2t-tc-review.yml` — 월~금 09:00 KST 실행 후 `latest/`, `history/` 커밋 (한국 공휴일·`extra_holidays`는 `scripts/schedule.py`가 건너뜀). 그 주 첫 근무일(월요일, 휴일이면 화요일…) 또는 수동 실행 시 weekly 체크하면 `g2t-weekly` 라벨 Issue를 생성해 담당자에게 메일 알림.
 - **로컬**: `JIRA_EMAIL=... JIRA_API_TOKEN=... python scripts/g2t_review.py [--weekly-report weekly.md]`
 - **Copilot 채팅(Atlassian MCP)**: Jira REST 대신 MCP `searchJiraIssuesUsingJql`로 TC(`summary,issuelinks`)와 AGSRS 전체(`summary,issuetype,parent,status`)를 100건씩 조회해 `{"tcs":[...],"jql_linked_keys":[...],"srs":[...]}` 형태의 `raw.json`을 만든 뒤 `--from-cache DIR`로 실행. `jql_linked_keys`는 `<jql> AND issueLinkType IS NOT EMPTY` 결과 키 목록.
 
