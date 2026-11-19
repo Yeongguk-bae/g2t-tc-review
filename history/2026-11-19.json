@@ -1,16 +1,16 @@
 {
  "date": "2026-11-19",
- "generated_at": "2026-11-19T14:20:36.219523+09:00",
+ "generated_at": "2026-11-19T14:40:14.990202+09:00",
  "counts": {
   "1": 54,
-  "A": 9,
-  "B": 80,
+  "A": 3,
+  "B": 79,
   "C": 0,
   "D": 0,
   "F": 0,
   "M": 0,
-  "OK": 262,
-  "problem_tcs": 143,
+  "OK": 269,
+  "problem_tcs": 136,
   "total": 405
  },
  "items": {
@@ -2654,46 +2654,46 @@
    "title": "[AC GEN2][Log][External device log data collection] MI Monitoring 로그 관리 정책 확인"
   },
   "G2T-2648": {
-   "cat": "A",
+   "cat": "OK",
    "cats": [
-    "A"
+    "OK"
    ],
-   "title": "[AC GEN2][Log][Log Policy] MI Device Info 로그 관리 정책 확인"
+   "title": "[AC GEN2][Log][External device log data collection] MI Device Info 로그 관리 정책 확인"
   },
   "G2T-2649": {
-   "cat": "A",
+   "cat": "OK",
    "cats": [
-    "A"
+    "OK"
    ],
-   "title": "[AC GEN2][Log][Log Policy] EMSP Maintenance 로그 관리 정책 확인"
+   "title": "[AC GEN2][Log][External device log data collection] EMSP Maintenance 로그 관리 정책 확인"
   },
   "G2T-2650": {
-   "cat": "A",
+   "cat": "OK",
    "cats": [
-    "A"
+    "OK"
    ],
-   "title": "[AC GEN2][Log][Log Policy] EMSP Installation 로그 관리 정책 확인"
+   "title": "[AC GEN2][Log][External device log data collection] EMSP Installation 로그 관리 정책 확인"
   },
   "G2T-2651": {
-   "cat": "A",
+   "cat": "OK",
    "cats": [
-    "A"
+    "OK"
    ],
-   "title": "[AC GEN2][Log][Log Policy] BPU Fault 로그 관리 정책 확인"
+   "title": "[AC GEN2][Log][External device log data collection] BPU Fault 로그 관리 정책 확인"
   },
   "G2T-2652": {
-   "cat": "A",
+   "cat": "OK",
    "cats": [
-    "A"
+    "OK"
    ],
-   "title": "[AC GEN2][Log][Log Policy] C Box Monitoring 로그 관리 정책 확인"
+   "title": "[AC GEN2][Log][External device log data collection] C Box Monitoring 로그 관리 정책 확인"
   },
   "G2T-2653": {
-   "cat": "B",
+   "cat": "OK",
    "cats": [
-    "B"
+    "OK"
    ],
-   "title": "[AC GEN2][Web HMI][Configuration-Basic Power Control] Power Control 설정"
+   "title": "[AC GEN2][WebHMI][Configuration-Basic Power Control] Power Control 설정"
   },
   "G2T-2654": {
    "cat": "B",
@@ -2759,11 +2759,11 @@
    "title": "[AC GEN2][Unified Edge Platform][Host Service] Wifi ip 할당 확인"
   },
   "G2T-2663": {
-   "cat": "A",
+   "cat": "OK",
    "cats": [
-    "A"
+    "OK"
    ],
-   "title": "[AC GEN2][System][LTE Support] Cellular 기본 동작 확인"
+   "title": "[AC GEN2][Unified Edge Platform][Host Service] Cellular 기본 동작 확인"
   },
   "G2T-2701": {
    "cat": "OK",

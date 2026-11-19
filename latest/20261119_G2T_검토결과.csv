@@ -376,12 +376,12 @@
 정상,G2T-2645,[AC GEN2][Log][External device log data collection] PMU Fault 로그 관리 정책 확인,AGSRS-509,Log,Log,External device log data collection,External device log data collection,
 정상,G2T-2646,[AC GEN2][Log][External device log data collection] Meter 로그 관리 정책 확인,AGSRS-509,Log,Log,External device log data collection,External device log data collection,
 정상,G2T-2647,[AC GEN2][Log][External device log data collection] MI Monitoring 로그 관리 정책 확인,AGSRS-509,Log,Log,External device log data collection,External device log data collection,
-2-A 다른 Feature/Epic으로 매핑,G2T-2648,[AC GEN2][Log][Log Policy] MI Device Info 로그 관리 정책 확인,AGSRS-509,Log,Log,Log Policy,External device log data collection,중분류
-2-A 다른 Feature/Epic으로 매핑,G2T-2649,[AC GEN2][Log][Log Policy] EMSP Maintenance 로그 관리 정책 확인,AGSRS-509,Log,Log,Log Policy,External device log data collection,중분류
-2-A 다른 Feature/Epic으로 매핑,G2T-2650,[AC GEN2][Log][Log Policy] EMSP Installation 로그 관리 정책 확인,AGSRS-509,Log,Log,Log Policy,External device log data collection,중분류
-2-A 다른 Feature/Epic으로 매핑,G2T-2651,[AC GEN2][Log][Log Policy] BPU Fault 로그 관리 정책 확인,AGSRS-509,Log,Log,Log Policy,External device log data collection,중분류
-2-A 다른 Feature/Epic으로 매핑,G2T-2652,[AC GEN2][Log][Log Policy] C Box Monitoring 로그 관리 정책 확인,AGSRS-509,Log,Log,Log Policy,External device log data collection,중분류
-2-B 명칭 불일치(약어/축약/오타),G2T-2653,[AC GEN2][Web HMI][Configuration-Basic Power Control] Power Control 설정,AGSRS-508,Web HMI,WebHMI,Configuration-Basic Power Control,Configuration-Basic power control,대분류
+정상,G2T-2648,[AC GEN2][Log][External device log data collection] MI Device Info 로그 관리 정책 확인,AGSRS-509,Log,Log,External device log data collection,External device log data collection,
+정상,G2T-2649,[AC GEN2][Log][External device log data collection] EMSP Maintenance 로그 관리 정책 확인,AGSRS-509,Log,Log,External device log data collection,External device log data collection,
+정상,G2T-2650,[AC GEN2][Log][External device log data collection] EMSP Installation 로그 관리 정책 확인,AGSRS-509,Log,Log,External device log data collection,External device log data collection,
+정상,G2T-2651,[AC GEN2][Log][External device log data collection] BPU Fault 로그 관리 정책 확인,AGSRS-509,Log,Log,External device log data collection,External device log data collection,
+정상,G2T-2652,[AC GEN2][Log][External device log data collection] C Box Monitoring 로그 관리 정책 확인,AGSRS-509,Log,Log,External device log data collection,External device log data collection,
+정상,G2T-2653,[AC GEN2][WebHMI][Configuration-Basic Power Control] Power Control 설정,AGSRS-508,WebHMI,WebHMI,Configuration-Basic Power Control,Configuration-Basic power control,
 2-B 명칭 불일치(약어/축약/오타),G2T-2654,[AC GEN2][Web HMI][Basic Installation & Settings] Nameplate 설정 확인,AGSRS-518,Web HMI,WebHMI,Basic Installation & Settings,Basic Installation & Settings,대분류
 2-B 명칭 불일치(약어/축약/오타),G2T-2655,[AC GEN2][Web HMI][Basic Installation & Settings] System Setting 확인,AGSRS-518,Web HMI,WebHMI,Basic Installation & Settings,Basic Installation & Settings,대분류
 2-B 명칭 불일치(약어/축약/오타),G2T-2656,[AC GEN2][Web HMI][Basic Installation & Settings] External Connection 확인,AGSRS-518,Web HMI,WebHMI,Basic Installation & Settings,Basic Installation & Settings,대분류
@@ -391,7 +391,7 @@
 정상,G2T-2660,[AC GEN2][Unified Edge Platform][Host Service] Wifi Dongle Router 동작 확인,AGSRS-299,Unified Edge Platform,Unified Edge Platform,Host Service,Host Service,
 정상,G2T-2661,[AC GEN2][Unified Edge Platform][Host Service] Wifi 연결해제 동작 확인,AGSRS-299,Unified Edge Platform,Unified Edge Platform,Host Service,Host Service,
 정상,G2T-2662,[AC GEN2][Unified Edge Platform][Host Service] Wifi ip 할당 확인,AGSRS-299,Unified Edge Platform,Unified Edge Platform,Host Service,Host Service,
-2-A 다른 Feature/Epic으로 매핑,G2T-2663,[AC GEN2][System][LTE Support] Cellular 기본 동작 확인,AGSRS-301,System,Unified Edge Platform,LTE Support,Host Service,대분류/중분류
+정상,G2T-2663,[AC GEN2][Unified Edge Platform][Host Service] Cellular 기본 동작 확인,AGSRS-301,Unified Edge Platform,Unified Edge Platform,Host Service,Host Service,
 정상,G2T-2701,[AC GEN2][Interface][Wireless Interface] LTE Modem Driver,AGSRS-367,Interface,Interface,Wireless Interface,Wireless interface,
 정상,G2T-2718,[AC GEN2][Energy Control][TOU Support] TOU Schedule Registration and Query,AGSRS-135,Energy Control,Energy Control,TOU Support,TOU Support,
 정상,G2T-2721,[AC GEN2][Energy Control][VPP Operation & Status Reporting] VPP Dispatch Execution and Status,AGSRS-136,Energy Control,Energy Control,VPP Operation & Status Reporting,VPP Operation & Status Reporting,
