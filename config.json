@@ -8,10 +8,12 @@
   "feature_alias": {
     "Cloud and Mobile Communication": "CMC"
   },
+  "srs_exempt_features": ["Performance And Stability"],
   "srs_exempt_epics": [
     "Sanity Check"
   ],
   "extra_holidays": {},
   "wip_jql": "project = G2T AND cf[13867] = Embedded AND issuetype = \"Xray Test\" AND (labels IS EMPTY OR labels NOT IN (\"N/A\")) AND summary !~ \"\\\"INTERGRATION TEST\\\"\" AND summary !~ \"\\\"INTEGRATION TEST\\\"\" AND status != \"TC_READY FOR EXECUTION\"",
+  "all_jql": "project = G2T AND cf[13867] = Embedded AND issuetype = \"Xray Test\" AND (labels IS EMPTY OR labels NOT IN (\"N/A\"))",
   "integ_jql": "project = G2T AND cf[13867] = Embedded AND issuetype = \"Xray Test\" AND (labels IS EMPTY OR labels NOT IN (\"N/A\")) AND (summary ~ \"\\\"INTERGRATION TEST\\\"\" OR summary ~ \"\\\"INTEGRATION TEST\\\"\")"
 }

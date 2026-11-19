@@ -24,7 +24,7 @@ CATS = {  # code: (label, sheet, is_problem)
     "D": ("2-D [AC Gen2][xxxx] 형식(분류 1개)", "2-D. 분류 1개", True),
     "F": ("2-F 연결 SRS의 Epic/Feature 없음", "2-F. SRS 계층 없음", True),
     "M": ("3. SRS 다중 연결(1:1 위반)", "3. SRS 다중 연결", True),
-    "X": ("SRS 연결 예외(중분류 예외)", None, False),
+    "X": ("SRS 연결 예외(대분류/중분류 예외)", None, False),
     "OK": ("정상 매칭", None, False),
 }
 
@@ -165,7 +165,8 @@ def analyze(raw):
         base = {"k": k, "title": title}
         if not srs_links:
             m = TITLE2.match(title) or LOOSE2.match(title)
-            if m and any(tag_eq(m.group(2), e) for e in CONFIG.get("srs_exempt_epics", [])):
+            if m and (any(tag_eq(m.group(1), e) for e in CONFIG.get("srs_exempt_features", []))
+                      or any(tag_eq(m.group(2), e) for e in CONFIG.get("srs_exempt_epics", []))):
                 items.append({**base, "cat": "X", "cats": ["X"]})
                 continue
             if other:
@@ -282,6 +283,12 @@ def text_width(v):  # 엑셀 열 너비 단위 근사 (한글 등 전각 문자�
     return sum(2 if unicodedata.east_asian_width(ch) in "WF" else 1 for ch in str(v or ""))
 
 
+def exempt_desc(md=False):  # "대분류 [Performance And Stability], 중분류 [Sanity Check]"
+    q = (lambda e: e) if md else (lambda e: f"[{e}]")
+    parts = [(lbl, CONFIG.get(key, [])) for lbl, key in (("대분류", "srs_exempt_features"), ("중분류", "srs_exempt_epics"))]
+    return ", ".join(f"{lbl} {', '.join(q(e) for e in es)}" for lbl, es in parts if es)
+
+
 SUMMARY = {  # code: (표시 코드, 이름, 설명)
     "1": ("1", "SRS 미연결", "AGSRS 링크 없음"),
     "A": ("2-A", "분류 오류", "대분류/중분류가 다른 Feature/Epic을 가리킴"),
@@ -290,8 +297,7 @@ SUMMARY = {  # code: (표시 코드, 이름, 설명)
     "D": ("2-D", "분류 1개", "[AC Gen2][xxxx] 형식 (대분류/중분류 중 하나 누락)"),
     "F": ("2-F", "SRS 계층 없음", "연결 SRS에 상위 Epic/Feature 없음"),
     "M": ("3", "SRS 다중 연결", "AGSRS 2개 이상 연결 (1:1 위반)"),
-    "X": ("-", "SRS 연결 예외", "중분류가 " + ", ".join(f"[{e}]" for e in CONFIG.get("srs_exempt_epics", []))
-          + "인 TC — SRS 연결 불필요 (검사 제외)"),
+    "X": ("-", "SRS 연결 예외", exempt_desc() + " TC — SRS 연결 불필요 (검사 제외)"),
     "OK": ("-", "정상 매칭", "SRS 연결·제목 규칙 모두 충족"),
 }
 
@@ -348,8 +354,8 @@ def summary_sheet(S, items, by, n_problem, notes, run_at, diff, last, wip=(), in
     wd = "월화수목금토일"[run_at.weekday()]
     put(3, 2, f"기준 일시  {run_at:%Y-%m-%d}({wd}) {run_at:%H:%M} KST   ·   대상  System = Embedded, TC_READY FOR EXECUTION (레이블 N/A 제외, 통합테스트 별도)",
         Font(size=10, color=GRAY), align=Alignment(vertical="center", indent=1))
-    put(3, last_col, "Jira 원본 목록 열기 ↗", align=Alignment(horizontal="right", vertical="center"),
-        link=f"{CONFIG['browse_base_url'].rstrip('/')}/issues/?jql=" + urllib.parse.quote(CONFIG["jql"]))
+    put(3, last_col, "Embedded 전체 TC 목록 열기 ↗", align=Alignment(horizontal="right", vertical="center"),
+        link=f"{CONFIG['browse_base_url'].rstrip('/')}/issues/?jql=" + urllib.parse.quote(CONFIG.get("all_jql") or CONFIG["jql"]))
 
     # 핵심 지표 카드
     total, ok = len(items), len(by["OK"])
@@ -437,7 +443,7 @@ def summary_sheet(S, items, by, n_problem, notes, run_at, diff, last, wip=(), in
     exempt = [i["k"] for i in by["X"]]
     if exempt:
         r += 2
-        put(r, 2, f"※ SRS 연결 예외: 중분류 {', '.join(f'[{e}]' for e in CONFIG.get('srs_exempt_epics', []))} "
+        put(r, 2, f"※ SRS 연결 예외: {exempt_desc()} "
                   f"TC {len(exempt)}건은 SRS 미연결 집계에서 제외 (Jira에서 보기 ↗)",
             align=Alignment(indent=1), link=jql_link(exempt) if len(exempt) <= 150 else None)
         S.cell(r, 2).font = Font(size=10, color="0563C1", underline="single")
@@ -619,7 +625,7 @@ def weekly_report(snap, prev, repo, sha, xlsx_name):
     lines.append("> 한 TC에 오류가 여러 개면 해당 분류마다 중복 집계됩니다.")
     if snap["counts"].get("X"):
         lines.append(">")
-        lines.append(f"> SRS 연결 예외(중분류 {', '.join(CONFIG.get('srs_exempt_epics', []))}) "
+        lines.append(f"> SRS 연결 예외({exempt_desc(md=True)}) "
                      f"{snap['counts']['X']}건은 SRS 미연결 집계에서 제외됩니다.")
 
     def lst(title, rows):
