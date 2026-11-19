@@ -1,10 +1,10 @@
 {
  "date": "2026-11-19",
- "generated_at": "2026-11-19T13:50:35.110498+09:00",
+ "generated_at": "2026-11-19T13:52:24.766300+09:00",
  "counts": {
   "1": 54,
-  "A": 25,
-  "B": 20,
+  "A": 24,
+  "B": 21,
   "C": 0,
   "D": 0,
   "F": 0,
@@ -838,7 +838,7 @@
    "title": "[AC GEN2][CMC][Site Control From Cloud] 서버 재부팅 명령 수신 후 안전 종료 및 재시작"
   },
   "G2T-1953": {
-   "cat": "A",
+   "cat": "B",
    "title": "[AC GEN2][Cloud and Mobile][Setting from Cloud] 서버를 통한 Setting 동작 처리"
   },
   "G2T-1955": {
