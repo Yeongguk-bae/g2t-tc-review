@@ -1,17 +1,17 @@
 {
  "date": "2026-11-19",
- "generated_at": "2026-11-19T15:17:49.983031+09:00",
+ "generated_at": "2026-11-19T15:21:18.469343+09:00",
  "counts": {
-  "1": 38,
+  "1": 36,
   "A": 3,
   "B": 79,
   "C": 0,
   "D": 0,
   "F": 0,
   "M": 0,
-  "X": 10,
+  "X": 12,
   "OK": 261,
-  "problem_tcs": 120,
+  "problem_tcs": 118,
   "total": 391,
   "wip": 22,
   "integ": 41
@@ -1460,16 +1460,16 @@
    "title": "[AC GEN2][CMC][Site Control From Cloud] 서버로의 로그 업로드 명령 처리 (Hubstub)"
   },
   "G2T-2048": {
-   "cat": "1",
+   "cat": "X",
    "cats": [
-    "1"
+    "X"
    ],
    "title": "[AC GEN2][Performance And Stability][Long Term] EMS+ Resource Test (Tier A)"
   },
   "G2T-2049": {
-   "cat": "1",
+   "cat": "X",
    "cats": [
-    "1"
+    "X"
    ],
    "title": "[AC GEN2][Performance And Stability][Long Term] EMS+ Resource Test (Tier B)"
   },
