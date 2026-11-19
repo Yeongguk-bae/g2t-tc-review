@@ -65,9 +65,11 @@ class Jira:
 
 def fetch(cache_dir):
     base = os.environ.get("JIRA_BASE_URL") or CONFIG["jira_base_url"]
-    email, token = os.environ.get("JIRA_EMAIL"), os.environ.get("JIRA_API_TOKEN")
+    email, token = (os.environ.get("JIRA_EMAIL") or "").strip(), (os.environ.get("JIRA_API_TOKEN") or "").strip()
     if not (email and token):
         sys.exit("JIRA_EMAIL / JIRA_API_TOKEN 환경변수가 필요합니다.")
+    print(f"자격증명: email=***@{email.partition('@')[2] or '(@없음)'}, token 길이={len(token)}, "
+          f"형식={'ATATT(일반 API 토큰)' if token.startswith('ATATT') else '알 수 없음'}")
     j = Jira(base, email, token)
     me = j._req("/rest/api/3/myself")
     if not me.get("accountId"):
