@@ -111,18 +111,18 @@
 정상,G2T-153,[AC GEN2][External Interface][MCU configuration/control/monitoring] MCU Initialize Sequence,AGSRS-349,External Interface,External Interface,MCU configuration/control/monitoring,MCU configuration/control/monitoring,
 정상,G2T-154,[AC GEN2][External Interface][PCS Configuration/Control/Monitoring] Add ESS monitoring Data to register map json,AGSRS-381,External Interface,External Interface,PCS Configuration/Control/Monitoring,PCS configuration/control/monitoring,
 1. SRS 미연결,G2T-155,[AC GEN2][Energy Control][Basic Energy Policy Operation] Support the Pre-PTO mode,,,,,,Defect 등 다른 링크만 존재
-1. SRS 미연결,G2T-238,[AC GEN2][Web HMI][Sanity Check] Version 확인,,,,,,Defect 등 다른 링크만 존재
+SRS 연결 예외(중분류 예외),G2T-238,[AC GEN2][Web HMI][Sanity Check] Version 확인,,,,,,
 정상,G2T-239,[AC GEN2][WebHMI][Real-time device monitoring] Product Info 확인,AGSRS-507,WebHMI,WebHMI,Real-time device monitoring,Real-time device monitoring,
-1. SRS 미연결,G2T-240,[AC GEN2][Web HMI][Sanity Check] swu 파일 업데이트 확인,,,,,,권한 밖 링크만 존재
-1. SRS 미연결,G2T-242,[AC GEN2][WebHMI][Sanity Check] MCU Info 값 확인,,,,,,Defect 등 다른 링크만 존재
+SRS 연결 예외(중분류 예외),G2T-240,[AC GEN2][Web HMI][Sanity Check] swu 파일 업데이트 확인,,,,,,
+SRS 연결 예외(중분류 예외),G2T-242,[AC GEN2][WebHMI][Sanity Check] MCU Info 값 확인,,,,,,
 1. SRS 미연결,G2T-249,[AC GEN2][WebHMI][SPI 송신] MCU Battery Setting Mode_value 값 확인,,,,,,Defect 등 다른 링크만 존재
-1. SRS 미연결,G2T-250,[AC GEN2][WebHMI][Sanity Check] Standby_value 값 확인,,,,,,Defect 등 다른 링크만 존재
-1. SRS 미연결,G2T-251,[AC GEN2][WebHMI][Sanity Check] Self Consumption_value 값 확인,,,,,,Defect 등 다른 링크만 존재
-1. SRS 미연결,G2T-252,[AC GEN2][WebHMI][Sanity Check] Energy_Control_mode 값 확인,,,,,,Defect 등 다른 링크만 존재
-1. SRS 미연결,G2T-253,[AC GEN2][WebHMI][Sanity Check] MPU Log 값 확인,,,,,,Defect 등 다른 링크만 존재
-1. SRS 미연결,G2T-254,[AC GEN2][WebHMI][Sanity Check] LED 상태 값 확인,,,,,,권한 밖 링크만 존재
+SRS 연결 예외(중분류 예외),G2T-250,[AC GEN2][WebHMI][Sanity Check] Standby_value 값 확인,,,,,,
+SRS 연결 예외(중분류 예외),G2T-251,[AC GEN2][WebHMI][Sanity Check] Self Consumption_value 값 확인,,,,,,
+SRS 연결 예외(중분류 예외),G2T-252,[AC GEN2][WebHMI][Sanity Check] Energy_Control_mode 값 확인,,,,,,
+SRS 연결 예외(중분류 예외),G2T-253,[AC GEN2][WebHMI][Sanity Check] MPU Log 값 확인,,,,,,
+SRS 연결 예외(중분류 예외),G2T-254,[AC GEN2][WebHMI][Sanity Check] LED 상태 값 확인,,,,,,
 정상,G2T-255,[AC GEN2][Unified Edge Platform][DB Manager] Configuration 테이블 생성,AGSRS-242,Unified Edge Platform,Unified Edge Platform,DB Manager,DB Manager,
-1. SRS 미연결,G2T-256,[AC GEN2][WebHMI][Sanity Check] FND 상태 값 확인,,,,,,권한 밖 링크만 존재
+SRS 연결 예외(중분류 예외),G2T-256,[AC GEN2][WebHMI][Sanity Check] FND 상태 값 확인,,,,,,
 정상,G2T-340,"[AC Gen2][Software Update Lifecycle, Recovery & Audit Management][EMS/MPU Software, Container & Boot Update] Docker-Based MPU Update",AGSRS-459,"Software Update Lifecycle, Recovery & Audit Management","Software Update Lifecycle, Recovery & Audit Management","EMS/MPU Software, Container & Boot Update","EMS/MPU Software, Container & Boot Update",
 정상,G2T-341,"[AC Gen2][Software Update Lifecycle, Recovery & Audit Management][EMS/MPU Software, Container & Boot Update] Precheck & Exceptional Case Handling",AGSRS-469,"Software Update Lifecycle, Recovery & Audit Management","Software Update Lifecycle, Recovery & Audit Management","EMS/MPU Software, Container & Boot Update","EMS/MPU Software, Container & Boot Update",
 정상,G2T-342,"[AC Gen2][Software Update Lifecycle, Recovery & Audit Management][EMS/MPU Software, Container & Boot Update] USB-Based MPU Update",AGSRS-468,"Software Update Lifecycle, Recovery & Audit Management","Software Update Lifecycle, Recovery & Audit Management","EMS/MPU Software, Container & Boot Update","EMS/MPU Software, Container & Boot Update",
@@ -167,7 +167,7 @@
 2-B 명칭 불일치(약어/축약/오타),G2T-730,"[AC Gen2][Software Update Lifecycle, Recovery & Audit Management][USB Offline, Secure Rescue Update] 런타임 USB 감지 및 재부팅 (장치)",AGSRS-173,"Software Update Lifecycle, Recovery & Audit Management","Software Update Lifecycle, Recovery & Audit Management","USB Offline, Secure Rescue Update","USB, Offline & Secure Rescue Update",중분류
 정상,G2T-731,"[AC GEN2][Software Update Lifecycle, Recovery & Audit Management][Update Client Interface & Event Mapping] 진행률 표시",AGSRS-183,"Software Update Lifecycle, Recovery & Audit Management","Software Update Lifecycle, Recovery & Audit Management",Update Client Interface & Event Mapping,Update Client Interface & Event Mapping,
 정상,G2T-732,"[AC GEN2][Software Update Lifecycle, Recovery & Audit Management][Update Client Interface & Event Mapping] SWU 업로드·사전검증",AGSRS-184,"Software Update Lifecycle, Recovery & Audit Management","Software Update Lifecycle, Recovery & Audit Management",Update Client Interface & Event Mapping,Update Client Interface & Event Mapping,
-1. SRS 미연결,G2T-736,[AC GEN2][WebHMI][Sanity Check] System LED 상태 값 확인,,,,,,링크 없음
+SRS 연결 예외(중분류 예외),G2T-736,[AC GEN2][WebHMI][Sanity Check] System LED 상태 값 확인,,,,,,
 2-B 명칭 불일치(약어/축약/오타),G2T-889,"[AC Gen2][Software Update Lifecycle, Recovery & Audit Management][USB Offline, Secure Rescue Update] Field USB 업데이트 지원",AGSRS-177,"Software Update Lifecycle, Recovery & Audit Management","Software Update Lifecycle, Recovery & Audit Management","USB Offline, Secure Rescue Update","USB, Offline & Secure Rescue Update",중분류
 2-B 명칭 불일치(약어/축약/오타),G2T-890,"[AC Gen2][Software Update Lifecycle, Recovery & Audit Management][USB Offline, Secure Rescue Update] Field USB 업데이트 지원 (업데이트 실패 Case)",AGSRS-177,"Software Update Lifecycle, Recovery & Audit Management","Software Update Lifecycle, Recovery & Audit Management","USB Offline, Secure Rescue Update","USB, Offline & Secure Rescue Update",중분류
 정상,G2T-891,[AC GEN2][Performance and Stability][Software Update Performance & Time Budget] Software Update Speed,AGSRS-530,Performance and Stability,Performance and Stability,Software Update Performance & Time Budget,Software Update Performance & Time Budget,

@@ -1,16 +1,17 @@
 {
  "date": "2026-11-19",
- "generated_at": "2026-11-19T14:40:14.990202+09:00",
+ "generated_at": "2026-11-19T14:42:12.750034+09:00",
  "counts": {
-  "1": 54,
+  "1": 44,
   "A": 3,
   "B": 79,
   "C": 0,
   "D": 0,
   "F": 0,
   "M": 0,
+  "X": 10,
   "OK": 269,
-  "problem_tcs": 136,
+  "problem_tcs": 126,
   "total": 405
  },
  "items": {
@@ -799,9 +800,9 @@
    "title": "[AC GEN2][Energy Control][Basic Energy Policy Operation] Support the Pre-PTO mode"
   },
   "G2T-238": {
-   "cat": "1",
+   "cat": "X",
    "cats": [
-    "1"
+    "X"
    ],
    "title": "[AC GEN2][Web HMI][Sanity Check] Version 확인"
   },
@@ -813,16 +814,16 @@
    "title": "[AC GEN2][WebHMI][Real-time device monitoring] Product Info 확인"
   },
   "G2T-240": {
-   "cat": "1",
+   "cat": "X",
    "cats": [
-    "1"
+    "X"
    ],
    "title": "[AC GEN2][Web HMI][Sanity Check] swu 파일 업데이트 확인"
   },
   "G2T-242": {
-   "cat": "1",
+   "cat": "X",
    "cats": [
-    "1"
+    "X"
    ],
    "title": "[AC GEN2][WebHMI][Sanity Check] MCU Info 값 확인"
   },
@@ -834,37 +835,37 @@
    "title": "[AC GEN2][WebHMI][SPI 송신] MCU Battery Setting Mode_value 값 확인"
   },
   "G2T-250": {
-   "cat": "1",
+   "cat": "X",
    "cats": [
-    "1"
+    "X"
    ],
    "title": "[AC GEN2][WebHMI][Sanity Check] Standby_value 값 확인"
   },
   "G2T-251": {
-   "cat": "1",
+   "cat": "X",
    "cats": [
-    "1"
+    "X"
    ],
    "title": "[AC GEN2][WebHMI][Sanity Check] Self Consumption_value 값 확인"
   },
   "G2T-252": {
-   "cat": "1",
+   "cat": "X",
    "cats": [
-    "1"
+    "X"
    ],
    "title": "[AC GEN2][WebHMI][Sanity Check] Energy_Control_mode 값 확인"
   },
   "G2T-253": {
-   "cat": "1",
+   "cat": "X",
    "cats": [
-    "1"
+    "X"
    ],
    "title": "[AC GEN2][WebHMI][Sanity Check] MPU Log 값 확인"
   },
   "G2T-254": {
-   "cat": "1",
+   "cat": "X",
    "cats": [
-    "1"
+    "X"
    ],
    "title": "[AC GEN2][WebHMI][Sanity Check] LED 상태 값 확인"
   },
@@ -876,9 +877,9 @@
    "title": "[AC GEN2][Unified Edge Platform][DB Manager] Configuration 테이블 생성"
   },
   "G2T-256": {
-   "cat": "1",
+   "cat": "X",
    "cats": [
-    "1"
+    "X"
    ],
    "title": "[AC GEN2][WebHMI][Sanity Check] FND 상태 값 확인"
   },
@@ -1191,9 +1192,9 @@
    "title": "[AC GEN2][Software Update Lifecycle, Recovery & Audit Management][Update Client Interface & Event Mapping] SWU 업로드·사전검증"
   },
   "G2T-736": {
-   "cat": "1",
+   "cat": "X",
    "cats": [
-    "1"
+    "X"
    ],
    "title": "[AC GEN2][WebHMI][Sanity Check] System LED 상태 값 확인"
   },
