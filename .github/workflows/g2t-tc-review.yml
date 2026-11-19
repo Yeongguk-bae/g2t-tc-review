@@ -1,0 +1,82 @@
+name: G2T TC Review
+
+on:
+  schedule:
+    - cron: "0 0 * * 1-5"   # 평일 09:00 KST
+  workflow_dispatch:
+    inputs:
+      weekly:
+        description: "주간 리포트(Issue → 메일)도 발행"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: g2t-tc-review
+  cancel-in-progress: false
+
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      TZ: Asia/Seoul
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      - name: Decide weekly
+        id: mode
+        run: |
+          if [ "${{ inputs.weekly }}" = "true" ] || [ "$(date +%u)" = "1" ]; then
+            echo "weekly=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "weekly=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Fetch Jira & analyze
+        env:
+          JIRA_EMAIL: ${{ secrets.JIRA_EMAIL }}
+          JIRA_API_TOKEN: ${{ secrets.JIRA_API_TOKEN }}
+          JIRA_BASE_URL: ${{ vars.JIRA_BASE_URL }}
+          REPORT_SHA: "@@SHA@@"
+        run: |
+          if [ "${{ steps.mode.outputs.weekly }}" = "true" ]; then
+            python scripts/g2t_review.py --weekly-report weekly.md
+          else
+            python scripts/g2t_review.py
+          fi
+
+      - name: Commit results
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add latest history
+          if git diff --cached --quiet; then
+            echo "변경 없음"
+          else
+            git commit -m "chore: G2T TC review $(date +%F)"
+            git push
+          fi
+
+      - name: Publish weekly issue
+        if: steps.mode.outputs.weekly == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sed -i "s/@@SHA@@/$(git rev-parse HEAD)/g" weekly.md
+          gh label create g2t-weekly --color 0E8A16 --description "G2T TC 주간 리포트" --force
+          for n in $(gh issue list --label g2t-weekly --state open --json number -q '.[].number'); do
+            gh issue close "$n" --comment "새 주간 리포트가 발행되어 닫습니다."
+          done
+          gh issue create --title "[G2T TC 주간 검토] $(date +%F)" --label g2t-weekly \
+            --assignee "${{ github.repository_owner }}" --body-file weekly.md

@@ -1,0 +1,37 @@
+---
+name: g2t-tc-review
+description: G2T Embedded 테스트케이스(Jira Xray)의 SRS(AGSRS) 연결 여부와 제목 [AC Gen2][대분류][중분류] 규칙 준수 여부를 검사하고 엑셀/주간 리포트로 정리한다. G2T TC 검토, SRS 미연결 TC, 제목 분류 오류 확인 요청 시 사용.
+---
+
+# G2T TC 검토 스킬
+
+## 대상
+`config.json`의 `jql` (기본: `project = G2T AND cf[13867] = Embedded AND labels = Embedded AND status = "TC_READY FOR EXECUTION"`)
+
+## 규칙
+1. **SRS 미연결**: TC에 `AGSRS-*` 이슈 링크가 없으면 대상. 링크 전무 / Defect만 / 권한상 안 보이는 링크로 세분해 비고에 표시.
+2. **제목 규칙** `[AC Gen2][대분류][중분류] Summary`
+   - 대분류 = 연결된 AGSRS Story의 상위 **Feature** 제목, 중분류 = 상위 **Epic** 제목 (앞의 `[SysRS][SIDxxxx]` 태그는 제거 후 비교)
+   - 연결 SRS가 여러 개면 그중 하나라도 일치하면 정상
+
+| 코드 | 분류 | 판정 |
+|---|---|---|
+| 1 | SRS 미연결 | AGSRS 링크 없음 |
+| A | 다른 Feature/Epic으로 매핑 | 태그가 기대값과 다른 항목을 가리킴 |
+| B | 명칭 불일치 | 같은 항목이지만 약어·축약·오타 (약어 일치, 토큰 포함관계, 유사도 ≥ `similarity_threshold`) |
+| C | 괄호 형식 오류 | `[AC Gen2]` 뒤 대괄호 구조가 깨짐 |
+| D | 분류 1개 | `[AC Gen2][xxxx] Summary` |
+| F | SRS 계층 없음 | 연결 SRS에 Epic/Feature 부모 없음 |
+| E | 표기 차이(참고) | 대소문자·띄어쓰기·쉼표만 다름 (`&`, `/` 차이는 B) |
+| OK | 정상 | 완전 일치 |
+
+## 실행 방법
+- **자동**: `.github/workflows/g2t-tc-review.yml` — 평일 09:00 KST 실행 후 `latest/`, `history/` 커밋. 월요일(또는 수동 실행 시 weekly 체크)엔 `g2t-weekly` 라벨 Issue를 생성해 담당자에게 메일 알림.
+- **로컬**: `JIRA_EMAIL=... JIRA_API_TOKEN=... python scripts/g2t_review.py [--weekly-report weekly.md]`
+- **Copilot 채팅(Atlassian MCP)**: Jira REST 대신 MCP `searchJiraIssuesUsingJql`로 TC(`summary,issuelinks`)와 AGSRS 전체(`summary,issuetype,parent,status`)를 100건씩 조회해 `{"tcs":[...],"jql_linked_keys":[...],"srs":[...]}` 형태의 `raw.json`을 만든 뒤 `--from-cache DIR`로 실행. `jql_linked_keys`는 `<jql> AND issueLinkType IS NOT EMPTY` 결과 키 목록.
+
+## 산출물
+- `latest/G2T_Embedded_TC_검토결과.xlsx` — 요약/분류별 시트/전체, Jira 하이퍼링크, 불일치 태그 빨간색
+- `latest/G2T_검토결과.csv`
+- `history/YYYY-MM-DD.json` (일별 스냅샷), `history/trend.csv` (분류별 건수 추이)
+- 주간 Issue: 분류별 건수·증감, 신규/변경 문제, 해결 항목, 신규 TC

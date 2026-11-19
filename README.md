@@ -1,27 +1,31 @@
-# G2T Embedded TC 검토 결과
+# G2T Embedded TC 검토 (자동화)
 
-대상: `project = G2T AND cf[13867] = Embedded AND labels = Embedded AND status = "TC_READY FOR EXECUTION"` (405건, 2026-11-19 기준)
+대상 JQL: `project = G2T AND cf[13867] = Embedded AND labels = Embedded AND status = "TC_READY FOR EXECUTION"`
 
-## 다운로드
-- 📊 [G2T_Embedded_TC_검토결과.xlsx](G2T_Embedded_TC_검토결과.xlsx): 하이퍼링크가 걸린 엑셀 (시트별 분류)
-- 📄 [G2T_검토결과.csv](G2T_검토결과.csv): 같은 내용의 CSV (utf-8-sig)
+## 최신 결과
+- 📊 [latest/G2T_Embedded_TC_검토결과.xlsx](latest/G2T_Embedded_TC_검토결과.xlsx): 하이퍼링크 포함 엑셀
+- 📄 [latest/G2T_검토결과.csv](latest/G2T_검토결과.csv)
+- 📈 [history/trend.csv](history/trend.csv): 날짜별 분류 건수 추이 (`history/YYYY-MM-DD.json`은 일별 스냅샷)
+- 📬 주간 리포트: [`g2t-weekly` Issue](../../issues?q=label%3Ag2t-weekly)
 
-## 검토 기준
-1. **SRS 미연결**: AGSRS 링크가 없는 티켓
-2. **제목 분류 검증**: `[AC Gen2][대분류][중분류] Summary`
-   - 대분류 = 연결된 AGSRS의 상위 Feature 제목
-   - 중분류 = 연결된 AGSRS의 상위 Epic 제목
-   - 비교할 때 Feature/Epic 제목 앞의 `[SysRS][SIDxxxx]` 접두어는 제외
+## 자동 실행
+[`.github/workflows/g2t-tc-review.yml`](.github/workflows/g2t-tc-review.yml)
+- 평일 09:00 KST: Jira 조회 → 분석 → `latest/`, `history/` 커밋
+- 월요일 09:00 KST: 위 작업 + 지난주 대비 변경 사항을 Issue로 발행(담당자 지정 → GitHub 알림 메일). 지난주 Issue는 자동으로 닫힘
+- 수동 실행: Actions → *G2T TC Review* → Run workflow (`weekly` 체크 시 리포트 발행)
 
-## 결과 요약
-| 구분 | 건수 |
-|---|---|
-| 1. SRS 미연결 | 54 |
-| 2-A. 다른 Feature/Epic으로 매핑 (분류 오류) | 50 |
-| 2-B. 명칭 불일치 (약어/축약/오타) | 57 |
-| 2-C. 괄호 형식 오류 | 13 |
-| 2-D. `[AC Gen2][xxxx]` 형식 (분류 1개) | 3 |
-| 2-E. 대소문자/띄어쓰기만 다름 (참고) | 115 |
-| 정상 | 113 |
+### 최초 설정
+1. https://id.atlassian.com/manage-profile/security/api-tokens 에서 API 토큰 발급
+2. 저장소 Settings → Secrets and variables → Actions
+   - Secrets: `JIRA_EMAIL`(Jira 로그인 이메일), `JIRA_API_TOKEN`
+   - (선택) Variables: `JIRA_BASE_URL` — 기본값 `https://my.desk.qcells.com` 으로 접속이 안 되면 `https://<사이트>.atlassian.net` 지정
+3. GitHub Settings → Notifications 에서 Issues 메일 알림이 켜져 있는지 확인
 
-`scripts/`에는 분석과 엑셀 생성에 사용한 스크립트가 있습니다.
+## 검토 규칙
+[.github/skills/g2t-tc-review/SKILL.md](.github/skills/g2t-tc-review/SKILL.md) 참고. 설정값은 [config.json](config.json).
+
+## 로컬 실행
+```bash
+pip install -r requirements.txt
+JIRA_EMAIL=... JIRA_API_TOKEN=... python scripts/g2t_review.py --weekly-report weekly.md
+```
