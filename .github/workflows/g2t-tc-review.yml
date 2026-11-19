@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       weekly:
-        description: "주간 리포트(Issue → 메일)도 발행"
+        description: "주간 리포트(Issue + 메일)도 발행"
         type: boolean
         default: false
 
@@ -85,3 +85,14 @@ jobs:
           done
           gh issue create --title "[G2T TC 주간 검토] $(date +%F)" --label g2t-weekly \
             --assignee "${{ github.repository_owner }}" --body-file weekly.md
+
+      - name: Send weekly mail
+        if: steps.mode.outputs.run == 'true' && steps.mode.outputs.weekly == 'true'
+        env:
+          SMTP_HOST: ${{ vars.SMTP_HOST }}
+          SMTP_PORT: ${{ vars.SMTP_PORT }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+          MAIL_FROM: ${{ vars.MAIL_FROM }}
+          MAIL_TO: ${{ secrets.MAIL_TO }}
+        run: python scripts/send_mail.py weekly.md --subject "[G2T TC 주간 검토] $(date +%F)"

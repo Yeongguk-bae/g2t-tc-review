@@ -18,12 +18,12 @@ KST = dt.timezone(dt.timedelta(hours=9))
 
 CATS = {  # code: (label, sheet, is_problem)
     "1": ("1. SRS 미연결", "1. SRS 미연결", True),
-    "A": ("2-A 다른 Feature/Epic으로 매핑", "2-A. 분류 오류", True),
-    "B": ("2-B 명칭 불일치(약어/축약/오타)", "2-B. 명칭 불일치", True),
-    "C": ("2-C 제목 형식 오류", "2-C. 형식 오류", True),
-    "F": ("2-D 연결 SRS의 Epic/Feature 없음", "2-D. SRS 자체 오류", True),
-    "M": ("3. SRS 다중 연결(1:1 위반)", "3. SRS 연결 오류", True),
-    "X": ("SRS 연결 예외(대분류/중분류 예외)", None, False),
+    "A": ("2-A. 분류 오류", "2-A. 분류 오류", True),
+    "B": ("2-B. 명칭 불일치", "2-B. 명칭 불일치", True),
+    "C": ("2-C. 형식 오류", "2-C. 형식 오류", True),
+    "F": ("2-D. SRS 자체 오류", "2-D. SRS 자체 오류", True),
+    "M": ("3. SRS 연결 오류", "3. SRS 연결 오류", True),
+    "X": ("SRS 연결 예외", None, False),
     "OK": ("정상 매칭", None, False),
 }
 

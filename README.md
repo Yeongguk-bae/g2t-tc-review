@@ -12,7 +12,7 @@
 [`.github/workflows/g2t-tc-review.yml`](.github/workflows/g2t-tc-review.yml)
 - 월~금 09:00 KST: Jira 조회 → 분석 → `latest/`, `history/` 커밋. **한국 공휴일(대체공휴일 포함)은 건너뜀** ([`scripts/schedule.py`](scripts/schedule.py), `holidays` 패키지)
   - 회사 지정 휴무일 등은 `config.json`의 `extra_holidays`에 `{"YYYY-MM-DD": "사유"}`로 추가
-- 주간 리포트: **그 주 첫 근무일** 09:00 KST(보통 월요일, 월요일이 휴일이면 화요일)에 지난주 대비 변경 사항을 Issue로 발행(담당자 지정 → GitHub 알림 메일). 지난주 Issue는 자동으로 닫힘
+- 주간 리포트: **그 주 첫 근무일** 09:00 KST(보통 월요일, 월요일이 휴일이면 화요일)에 지난주 대비 변경 사항을 Issue로 발행(담당자 지정 → GitHub 알림 메일). 지난주 Issue는 자동으로 닫힘 + `MAIL_TO` 수신자에게 엑셀 첨부 메일 발송 ([`scripts/send_mail.py`](scripts/send_mail.py))
 - 수동 실행: Actions → *G2T TC Review* → Run workflow (`weekly` 체크 시 리포트 발행)
 
 ### 최초 설정
@@ -21,6 +21,9 @@
    - Secrets: `JIRA_EMAIL`(Jira 로그인 이메일), `JIRA_API_TOKEN`
    - (선택) Variables: `JIRA_BASE_URL` — 기본값은 config.json의 `https://growingenergylabs.atlassian.net` (변경이 필요할 때만 지정)
 3. GitHub Settings → Notifications 에서 Issues 메일 알림이 켜져 있는지 확인
+4. (주간 리포트 메일) Secrets: `SMTP_USER`(발신 Outlook 주소), `SMTP_PASSWORD`, `MAIL_TO`(수신자, 쉼표 구분)
+   - 기본 서버 `smtp.office365.com:587`. 다른 서버는 Variables `SMTP_HOST`/`SMTP_PORT`, 발신자 표시는 `MAIL_FROM`
+   - 메일 본문 = 주간 리포트(GitHub 링크 제외) + 최신 엑셀 첨부. Secret이 비어 있으면 발송 생략
 
 ## 검토 규칙
 [.github/skills/g2t-tc-review/SKILL.md](.github/skills/g2t-tc-review/SKILL.md) 참고. 설정값은 [config.json](config.json).

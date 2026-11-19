@@ -77,7 +77,7 @@ description: G2T Embedded 테스트케이스(Jira Xray)의 SRS(AGSRS) 연결 여
 | 축약어 | 정식 명칭 / 축약어 / 해당 TC 수 |
 
 - 실행: 월~금 09:00 KST (한국 공휴일·회사 휴무일 제외)
-- 주간 리포트: 그 주 첫 근무일에 GitHub Issue로 발행 (메일 알림)
+- 주간 리포트: 그 주 첫 근무일에 GitHub Issue 발행 + 지정 수신자에게 메일 발송 (엑셀 첨부)
 
 ## 6. 규칙 수정 방법 (`config.json`)
 
@@ -93,7 +93,7 @@ description: G2T Embedded 테스트케이스(Jira Xray)의 SRS(AGSRS) 연결 여
 ---
 
 ## 부록: 자동화 참고 (관리자용)
-- 워크플로: `.github/workflows/g2t-tc-review.yml` (휴일 판단 `scripts/schedule.py`), 분석 `scripts/g2t_review.py`
+- 워크플로: `.github/workflows/g2t-tc-review.yml` (휴일 판단 `scripts/schedule.py`), 분석 `scripts/g2t_review.py`, 메일 `scripts/send_mail.py` (Secrets `SMTP_USER`/`SMTP_PASSWORD`/`MAIL_TO`, 기본 `smtp.office365.com:587`)
 - 로컬 실행: `JIRA_EMAIL=... JIRA_API_TOKEN=... python scripts/g2t_review.py [--weekly-report weekly.md]`
 - Copilot 채팅(Atlassian MCP)로 실행: MCP로 TC(`summary,issuelinks,status,assignee,updated`), `wip_jql`·`integ_jql` 결과, AGSRS 전체(`summary,issuetype,parent,status`)를 조회해 `{"tcs","jql_linked_keys","srs","wip","integ"}` 형태 `raw.json`을 만든 뒤 `--from-cache DIR`로 실행 (`jql_linked_keys` = `<jql> AND issueLinkType IS NOT EMPTY` 결과 키)
 - 산출물: `latest/YYYYMMDD_G2T_Embedded_TC_검토결과.xlsx`, `latest/YYYYMMDD_G2T_검토결과.csv`, `history/YYYY-MM-DD.json`, `history/trend.csv`
