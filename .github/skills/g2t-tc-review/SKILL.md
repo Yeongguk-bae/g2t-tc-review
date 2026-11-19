@@ -12,6 +12,7 @@ description: G2T Embedded 테스트케이스(Jira Xray)의 SRS(AGSRS) 연결 여
 1. **SRS 미연결**: TC에 `AGSRS-*` 이슈 링크가 없으면 대상. 링크 전무 / Defect만 / 권한상 안 보이는 링크로 세분해 비고에 표시.
 2. **제목 규칙** `[AC Gen2][대분류][중분류] Summary`
    - 대분류 = 연결된 AGSRS Story의 상위 **Feature** 제목, 중분류 = 상위 **Epic** 제목 (앞의 `[SysRS][SIDxxxx]` 태그는 제거 후 비교)
+   - Feature 약칭: `config.json`의 `feature_alias`에 정의된 Feature는 제목에 약칭을 써야 함 (예: `Cloud and Mobile Communication` → `CMC`). 정식 명칭을 쓰면 2-B
    - 연결 SRS가 여러 개면 그중 하나라도 일치하면 정상
 
 | 코드 | 분류 | 판정 |

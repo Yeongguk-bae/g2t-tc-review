@@ -114,7 +114,8 @@ def same_entity(tag, expected):
     if not expected:
         return False
     a, b = tokens(tag), tokens(expected)
-    if re.sub(r"[^0-9a-z]", "", tag.lower()) == acronym(expected) and len(tag) >= 2:
+    alnum = lambda x: re.sub(r"[^0-9a-z]", "", x.lower())
+    if (alnum(tag) == acronym(expected) or alnum(expected) == acronym(tag)) and min(len(tag), len(expected)) >= 2:
         return True
     if a and b and (a <= b or b <= a):
         return True
@@ -179,6 +180,8 @@ def evaluate(title, key, srs):
     if not (ep and fe):
         r["cat"] = "F"
         return r
+    alias = {norm(k): v for k, v in CONFIG.get("feature_alias", {}).items()}
+    r["F"] = alias.get(norm(r["F"]), r["F"])  # 약칭 규칙: 제목에는 약칭을 써야 함
     ok1, ok2 = norm(t1) == norm(r["F"]), norm(t2) == norm(r["E"])
     if ok1 and ok2:
         r["cat"] = "OK" if (t1 == r["F"] and t2 == r["E"]) else "E"
