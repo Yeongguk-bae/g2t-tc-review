@@ -79,7 +79,7 @@ def fetch(cache_dir):
     tcs = j.search(CONFIG["jql"] + " ORDER BY key ASC", ["summary", "issuelinks", "status", "assignee", "updated"])
     linked = [i["key"] for i in j.search(CONFIG["jql"] + " AND issueLinkType IS NOT EMPTY", ["summary"])]
     srs = j.search(f"project = {CONFIG['srs_project']} ORDER BY key ASC", ["summary", "issuetype", "parent", "status"])
-    wip = j.search(CONFIG["wip_jql"] + " ORDER BY key ASC", ["summary", "status", "assignee", "updated"]) \
+    wip = j.search(CONFIG["wip_jql"] + " ORDER BY key ASC", ["summary", "status", "issuelinks"]) \
         if CONFIG.get("wip_jql") else []
     integ = j.search(CONFIG["integ_jql"] + " ORDER BY key ASC", ["summary", "status", "assignee", "updated"]) \
         if CONFIG.get("integ_jql") else []
@@ -559,10 +559,23 @@ def write_xlsx(items, notes, path, run_at, diff="", last=None, wip=(), integ=())
         return [(f.get("status") or {}).get("name", ""), (f.get("assignee") or {}).get("displayName", ""),
                 kst_date(f.get("updated"))]
 
-    ws = sheet(WIP_SHEET, ["No.", "G2T No.", "제목", "상태", "담당자", "최근 수정일"], [6, 12, 70, 14, 14, 12])
+    ws = sheet(WIP_SHEET, ["No.", "G2T No.", "제목", "상태", "연결 AGSRS"], [6, 12, 70, 14, 16])
+    prefix = CONFIG["srs_project"] + "-"
     for n, w in enumerate(wip, 1):
-        ws.append([n, None, w["fields"]["summary"].strip(), *info(w["fields"])])
-        link(ws.cell(ws.max_row, 2), w["key"])
+        f = w["fields"]
+        srs = sorted({o.get("key") for l in f.get("issuelinks") or []
+                      for o in [l.get("outwardIssue") or l.get("inwardIssue") or {}]
+                      if o.get("key", "").startswith(prefix)}, key=lambda x: int(x.split("-")[1]))
+        ws.append([n, None, f["summary"].strip(), (f.get("status") or {}).get("name", ""), None])
+        r = ws.max_row
+        link(ws.cell(r, 2), w["key"])
+        if len(srs) == 1:
+            link(ws.cell(r, 5), srs[0])
+        elif srs:
+            ws.cell(r, 5).value = ", ".join(srs)
+        else:
+            ws.cell(r, 5).value, ws.cell(r, 5).fill = "미연결", RED
+            ws.cell(r, 5).font = Font(bold=True, color="C00000")
     finish(ws)
 
     excl = [(i["k"], i["why"], i["title"], i.get("f", {})) for i in items if i["cat"] == "X"] \
