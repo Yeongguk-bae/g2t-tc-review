@@ -362,7 +362,7 @@ def summary_sheet(S, items, by, n_problem, notes, run_at, diff, last):
     for j, h in enumerate(heads, 2):
         put(10, j, h, Font(bold=True, color=NAVY), fill("D9E1F2"), C, BD)
     r = 10
-    for code in CATS:
+    for code in [c for c in CATS if c != "X"]:  # 예외(X)는 표 대신 맨 아래 한 줄로 표시
         code_s, name, desc = SUMMARY[code]
         keys = [i["k"] for i in by[code]]
         n, r = len(keys), r + 1
@@ -399,8 +399,7 @@ def summary_sheet(S, items, by, n_problem, notes, run_at, diff, last):
     r += 2
     band(r, "검사 기준", height=20)
     rules = [
-        "SRS 연결: TC는 AGSRS 1개에만 연결 (AGSRS 하나에 여러 TC는 허용). 중분류가 "
-        + ", ".join(f"[{e}]" for e in CONFIG.get("srs_exempt_epics", [])) + "인 TC는 SRS 연결 예외",
+        "SRS 연결: TC는 AGSRS 1개에만 연결 (AGSRS 하나에 여러 TC는 허용)",
         "제목 형식: [AC Gen2][대분류][중분류] Summary  —  대분류 = 연결 AGSRS의 상위 Feature, 중분류 = 상위 Epic "
         "([SysRS][SIDxxxx] 접두어 제외)",
         "비교 방식: 대소문자는 무시, 띄어쓰기·문자·기호 차이는 오류  (예: Web HMI ≠ WebHMI)",
@@ -420,6 +419,15 @@ def summary_sheet(S, items, by, n_problem, notes, run_at, diff, last):
             r += 1
             S.merge_cells(start_row=r, start_column=2, end_row=r, end_column=last_col)
             put(r, 2, f"•  {k}: {t}", align=Alignment(indent=1), link=browse(k))
+
+    exempt = [i["k"] for i in by["X"]]
+    if exempt:
+        r += 2
+        S.merge_cells(start_row=r, start_column=2, end_row=r, end_column=last_col)
+        put(r, 2, f"※ SRS 연결 예외: 중분류 {', '.join(f'[{e}]' for e in CONFIG.get('srs_exempt_epics', []))} "
+                  f"TC {len(exempt)}건은 SRS 미연결 집계에서 제외 (Jira에서 보기 ↗)",
+            align=Alignment(indent=1), link=jql_link(exempt) if len(exempt) <= 150 else None)
+        S.cell(r, 2).font = Font(size=10, color="0563C1", underline="single")
 
     S.page_setup.orientation = "landscape"
     S.page_setup.fitToWidth, S.page_setup.fitToHeight = 1, 0
@@ -552,10 +560,14 @@ def weekly_report(snap, prev, repo, sha, xlsx_name):
         d = n - prev["counts"].get(key, 0) if prev and key in prev["counts"] else None
         return f"| {b}{label}{b} | {b}{n}{b} | {'-' if d is None else ('+' if d > 0 else '') + str(d)} |"
 
-    lines += [row(label, c) for c, (label, _, _) in CATS.items()]
+    lines += [row(label, c) for c, (label, _, _) in CATS.items() if c != "X"]
     lines += [row("문제 TC (중복 제외)", "problem_tcs", True), row("전체", "total")]
     lines.append("")
     lines.append("> 한 TC에 오류가 여러 개면 해당 분류마다 중복 집계됩니다.")
+    if snap["counts"].get("X"):
+        lines.append(">")
+        lines.append(f"> SRS 연결 예외(중분류 {', '.join(CONFIG.get('srs_exempt_epics', []))}) "
+                     f"{snap['counts']['X']}건은 SRS 미연결 집계에서 제외됩니다.")
 
     def lst(title, rows):
         out = ["", f"### {title} ({len(rows)}건)"]
