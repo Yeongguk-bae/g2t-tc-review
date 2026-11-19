@@ -10,9 +10,9 @@
 
 ## 자동 실행
 [`.github/workflows/g2t-tc-review.yml`](.github/workflows/g2t-tc-review.yml)
-- 월~금 08:00 KST: Jira 조회 → 분석 → `latest/`, `history/` 커밋. **한국 공휴일(대체공휴일 포함)은 건너뜀** ([`scripts/schedule.py`](scripts/schedule.py), `holidays` 패키지)
+- 월~금 07:30 KST: Jira 조회 → 분석 → `latest/`, `history/` 커밋. **한국 공휴일(대체공휴일 포함)은 건너뜀** ([`scripts/schedule.py`](scripts/schedule.py), `holidays` 패키지)
   - 회사 지정 휴무일 등은 `config.json`의 `extra_holidays`에 `{"YYYY-MM-DD": "사유"}`로 추가
-- 주간 리포트: **그 주 첫 근무일**(보통 월요일, 월요일이 휴일이면 화요일) 08:00 실행에서 분석 직후 지난주 대비 변경 사항을 Issue로 발행(담당자 지정 → GitHub 알림 메일). 지난주 Issue는 자동으로 닫힘 + `MAIL_TO` 수신자에게 엑셀 첨부 메일 발송 ([`scripts/send_mail.py`](scripts/send_mail.py))
+- 주간 리포트: **그 주 첫 근무일**(보통 월요일, 월요일이 휴일이면 화요일) 07:30 실행에서 분석 직후 지난주 대비 변경 사항을 Issue로 발행(담당자 지정 → GitHub 알림 메일). 지난주 Issue는 자동으로 닫힘 + `MAIL_TO` 수신자에게 엑셀 첨부 메일 발송 ([`scripts/send_mail.py`](scripts/send_mail.py))
 - 수동 실행: Actions → *G2T TC Review* → Run workflow (`weekly` 체크 시 리포트 발행)
 
 ### 최초 설정

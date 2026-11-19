@@ -2,7 +2,7 @@ name: G2T TC Review
 
 on:
   schedule:
-    - cron: "0 23 * * 0-4"  # 월~금 08:00 KST (UTC 전날 23시). 한국 공휴일은 scripts/schedule.py가 건너뜀, 첫 근무일엔 주간 리포트도 발행
+    - cron: "30 22 * * 0-4"  # 월~금 07:30 KST (UTC 전날 22:30, 정각 혼잡 회피). 한국 공휴일은 scripts/schedule.py가 건너뜀, 첫 근무일엔 주간 리포트도 발행
   workflow_dispatch:
     inputs:
       weekly:
