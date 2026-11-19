@@ -354,7 +354,7 @@ def summary_sheet(S, items, by, n_problem, notes, run_at, diff, last, wip=(), in
     # 제목
     band(2, "G2T Embedded TC 검토 리포트", 16, height=34)
     wd = "월화수목금토일"[run_at.weekday()]
-    put(3, 2, f"기준 일시  {run_at:%Y-%m-%d}({wd}) {run_at:%H:%M} KST   ·   대상  System = Embedded, TC_READY FOR EXECUTION (레이블 N/A 제외, 통합테스트 별도)",
+    put(3, 2, f"기준 일시  {run_at:%Y-%m-%d}({wd}) {run_at:%H:%M} KST   ·   대상  Embedded TestCase",
         Font(size=10, color=GRAY), align=Alignment(vertical="center", indent=1))
     put(3, last_col, "Embedded 전체 TC 목록 열기 ↗", align=Alignment(horizontal="right", vertical="center"),
         link=f"{CONFIG['browse_base_url'].rstrip('/')}/issues/?jql=" + urllib.parse.quote(CONFIG.get("all_jql") or CONFIG["jql"]))
