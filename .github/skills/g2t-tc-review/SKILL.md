@@ -9,7 +9,7 @@ description: G2T Embedded 테스트케이스(Jira Xray)의 SRS(AGSRS) 연결 여
 `config.json`의 `jql` (기본: `project = G2T AND cf[13867] = Embedded AND labels = Embedded AND status = "TC_READY FOR EXECUTION"`)
 
 ## 규칙
-1. **SRS 미연결**: TC에 `AGSRS-*` 이슈 링크가 없으면 대상. 링크 전무 / Defect만 / 권한상 안 보이는 링크로 세분해 비고에 표시.
+1. **SRS 미연결**: TC에 `AGSRS-*` 이슈 링크가 없으면 대상. 링크 전무 / Defect만 / 권한상 안 보이는 링크로 세분해 비고에 표시. 단, 중분류 태그가 `srs_exempt_epics`(현재 `Sanity Check`)이면 예외(X)로 분류.
 2. **제목 규칙** `[AC Gen2][대분류][중분류] Summary`
    - 대분류 = 연결된 AGSRS Story의 상위 **Feature** 제목, 중분류 = 상위 **Epic** 제목 (앞의 `[SysRS][SIDxxxx]` 태그는 제거 후 비교)
    - 태그 비교: **대소문자는 무시**, 띄어쓰기·문자·기호는 그대로 비교 (`AAA BBB` = `aaa bbb`, `AAA BBB` ≠ `AAABBB`). 연속 공백은 하나로 간주. 다르면 A 또는 B
@@ -27,6 +27,7 @@ description: G2T Embedded 테스트케이스(Jira Xray)의 SRS(AGSRS) 연결 여
 | D | 분류 1개 | `[AC Gen2][xxxx] Summary` (태그가 Feature/Epic 어느 쪽과도 안 맞으면 A/B 추가) |
 | F | SRS 계층 없음 | 연결 SRS에 Epic/Feature 부모 없음 |
 | M | 3. SRS 다중 연결 | 서로 다른 AGSRS 2개 이상 연결 (1:1 위반) |
+| X | SRS 연결 예외 | 링크 없지만 중분류 태그가 `config.json` `srs_exempt_epics`(예: `Sanity Check`, 대소문자 무시)에 해당 → 문제 아님 |
 | OK | 정상 | 대소문자만 다르거나 완전 일치 |
 
 ## 실행 방법
@@ -35,7 +36,7 @@ description: G2T Embedded 테스트케이스(Jira Xray)의 SRS(AGSRS) 연결 여
 - **Copilot 채팅(Atlassian MCP)**: Jira REST 대신 MCP `searchJiraIssuesUsingJql`로 TC(`summary,issuelinks`)와 AGSRS 전체(`summary,issuetype,parent,status`)를 100건씩 조회해 `{"tcs":[...],"jql_linked_keys":[...],"srs":[...]}` 형태의 `raw.json`을 만든 뒤 `--from-cache DIR`로 실행. `jql_linked_keys`는 `<jql> AND issueLinkType IS NOT EMPTY` 결과 키 목록.
 
 ## 산출물
-- `latest/YYYYMMDD_G2T_Embedded_TC_검토결과.xlsx` — 요약/분류별 시트/전체, Jira 하이퍼링크, 불일치 태그 빨간색
+- `latest/YYYYMMDD_G2T_Embedded_TC_검토결과.xlsx` — 요약/분류별 시트/축약어, Jira 하이퍼링크, 불일치 태그 빨간색
   - `요약` 시트: 핵심 지표 카드(전체/정상/문제 TC/전일 대비), 분류별 현황(건수·비율·전일 대비 증감·시트/Jira 링크), 검사 기준, 참고
   - 마지막 `축약어` 시트: `feature_alias` 목록(정식 명칭 / 축약어 / 해당 TC 수). 축약어 추가 요청 시 `config.json`만 갱신
   - 2A~2F 시트 열: No. / G2T No. / 현재 제목 / 추천 제목(`[AC Gen2][Feature][Epic] Summary`, 약칭 적용) / 현재 제목 대분류 / 현재 제목 중분류 (기대값과 다를 때만 빨간색) / 연결 AGSRS

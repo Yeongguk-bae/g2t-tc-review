@@ -7,5 +7,8 @@
   "repo": "Yeongguk-bae/g2t-tc-review",
   "feature_alias": {
     "Cloud and Mobile Communication": "CMC"
-  }
+  },
+  "srs_exempt_epics": [
+    "Sanity Check"
+  ]
 }

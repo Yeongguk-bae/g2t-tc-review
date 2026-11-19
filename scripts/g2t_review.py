@@ -24,6 +24,7 @@ CATS = {  # code: (label, sheet, is_problem)
     "D": ("2-D [AC Gen2][xxxx] 형식(분류 1개)", "2D_분류1개", True),
     "F": ("2-F 연결 SRS의 Epic/Feature 없음", "2F_SRS계층없음", True),
     "M": ("3. SRS 다중 연결(1:1 위반)", "3_SRS다중연결", True),
+    "X": ("SRS 연결 예외(중분류 예외)", None, False),
     "OK": ("정상", None, False),
 }
 
@@ -159,6 +160,10 @@ def analyze(raw):
                 notes.append((k, f"{CONFIG['srs_project']} 외 {key}에도 Test 링크 존재"))
         base = {"k": k, "title": title}
         if not srs_links:
+            m = TITLE2.match(title) or LOOSE2.match(title)
+            if m and any(tag_eq(m.group(2), e) for e in CONFIG.get("srs_exempt_epics", [])):
+                items.append({**base, "cat": "X", "cats": ["X"]})
+                continue
             if other:
                 sub, note = "Defect 등 다른 링크만 존재", ", ".join(x for _, x in other)
             elif k in linked_by_jql:
@@ -276,6 +281,8 @@ SUMMARY = {  # code: (표시 코드, 이름, 설명)
     "D": ("2-D", "분류 1개", "[AC Gen2][xxxx] 형식 (대분류/중분류 중 하나 누락)"),
     "F": ("2-F", "SRS 계층 없음", "연결 SRS에 상위 Epic/Feature 없음"),
     "M": ("3", "SRS 다중 연결", "AGSRS 2개 이상 연결 (1:1 위반)"),
+    "X": ("-", "SRS 연결 예외", "중분류가 " + ", ".join(f"[{e}]" for e in CONFIG.get("srs_exempt_epics", []))
+          + "인 TC — SRS 연결 불필요 (검사 제외)"),
     "OK": ("-", "정상", "모든 규칙 충족"),
 }
 
@@ -359,7 +366,7 @@ def summary_sheet(S, items, by, n_problem, notes, run_at, diff, last):
         code_s, name, desc = SUMMARY[code]
         keys = [i["k"] for i in by[code]]
         n, r = len(keys), r + 1
-        sh = CATS[code][1] or "전체"
+        sh = CATS[code][1]
         is_prob = CATS[code][2]
         muted = Font(color="A6A6A6") if (n == 0 and is_prob) else None
         d = n - prev[code] if code in prev else None
@@ -370,10 +377,11 @@ def summary_sheet(S, items, by, n_problem, notes, run_at, diff, last):
             put(r, j, v, muted, None, L if j in (3, 4) else C, BD)
         S.cell(r, 3).font = Font(bold=True, color=muted.color if muted else ("375623" if code == "OK" else "000000"))
         S.cell(r, 7).font = Font(bold=True, color=dcol)
-        put(r, 8, sh, link=f"#'{sh}'!A1")
+        if sh:
+            put(r, 8, sh, link=f"#'{sh}'!A1")
         if keys and len(keys) <= 150:
             put(r, 9, "열기 ↗", link=jql_link(keys))
-        if code == "OK":
+        if not is_prob:
             for j in range(2, last_col + 1):
                 S.cell(r, j).fill = fill("F3F9EE")
         S.row_dimensions[r].height = 20
@@ -382,17 +390,17 @@ def summary_sheet(S, items, by, n_problem, notes, run_at, diff, last):
                                                                      end_value=total, color="9BC2E6"))
     d = n_problem - prev["problem_tcs"] if "problem_tcs" in prev else None
     row = ["", "문제 TC 합계", "중복 제외 (한 TC에 여러 오류가 있어도 1건)", n_problem, pct(n_problem),
-           "-" if d is None else ("±0" if d == 0 else f"{'▲' if d > 0 else '▼'} {abs(d)}"), "전체", ""]
+           "-" if d is None else ("±0" if d == 0 else f"{'▲' if d > 0 else '▼'} {abs(d)}"), "", ""]
     for j, v in enumerate(row, 2):
         put(r, j, v, Font(bold=True), fill(LIGHT), L if j in (3, 4) else C, BD)
     S.cell(r, 7).font = Font(bold=True, color="A6A6A6" if not d else ("C00000" if d > 0 else "375623"))
-    put(r, 8, "전체", link="#'전체'!A1")
 
     # 검사 기준
     r += 2
     band(r, "검사 기준", height=20)
     rules = [
-        "SRS 연결: TC는 AGSRS 1개에만 연결 (AGSRS 하나에 여러 TC는 허용)",
+        "SRS 연결: TC는 AGSRS 1개에만 연결 (AGSRS 하나에 여러 TC는 허용). 중분류가 "
+        + ", ".join(f"[{e}]" for e in CONFIG.get("srs_exempt_epics", [])) + "인 TC는 SRS 연결 예외",
         "제목 형식: [AC Gen2][대분류][중분류] Summary  —  대분류 = 연결 AGSRS의 상위 Feature, 중분류 = 상위 Epic "
         "([SysRS][SIDxxxx] 접두어 제외)",
         "비교 방식: 대소문자는 무시, 띄어쓰기·문자·기호 차이는 오류  (예: Web HMI ≠ WebHMI)",
@@ -491,18 +499,6 @@ def write_xlsx(items, notes, path, run_at, diff="", last=None):
         link(ws.cell(ws.max_row, 5), i["srs"])
     finish(ws)
 
-    ws = sheet("전체", ["No", "G2T", "제목", "연결 AGSRS", "판정", "기대 대분류 (Feature)", "기대 중분류 (Epic)"],
-               [6, 12, 80, 12, 30, 30, 38])
-    for n, i in enumerate(items, 1):
-        ws.append([n, None, i["title"], None, " / ".join(CATS[c][0] for c in i["cats"]), i.get("F", ""), i.get("E", "")])
-        r = ws.max_row
-        link(ws.cell(r, 2), i["k"])
-        link(ws.cell(r, 4), i.get("srs"))
-        if {"1", "A", "F"} & set(i["cats"]):
-            ws.cell(r, 5).fill = RED
-        elif {"B", "C", "D"} & set(i["cats"]):
-            ws.cell(r, 5).fill = YEL
-    finish(ws)
 
     ws = sheet("축약어", ["No.", "구분", "정식 명칭", "축약어 (제목에 사용)", "해당 TC 수"], [6, 12, 50, 22, 12])
     for n, (full, short) in enumerate(CONFIG.get("feature_alias", {}).items(), 1):
@@ -582,7 +578,8 @@ def weekly_report(snap, prev, repo, sha, xlsx_name):
             gone = [c for c in cats_of(o) if c in PROBLEM and c not in now]
             if gone:
                 rest = [c for c in now if c in PROBLEM]
-                state = "대상 제외" if k not in cur else (f"남은 오류 {labels(rest)}" if rest else "해결")
+                state = ("대상 제외" if k not in cur else f"남은 오류 {labels(rest)}" if rest
+                         else "SRS 연결 예외" if "X" in now else "해결")
                 fixed.append((k, f"`{labels(gone)}` → {state} · {cur[k]['title'] if k in cur else o['title']}"))
         added = [(k, v["title"]) for k, v in cur.items() if k not in old]
         lines += lst("신규 오류", new) + lst("해결된 오류", fixed) + lst("이번 주 대상에 새로 추가된 TC", added)
