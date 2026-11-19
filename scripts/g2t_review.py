@@ -79,10 +79,12 @@ def fetch(cache_dir):
     tcs = j.search(CONFIG["jql"] + " ORDER BY key ASC", ["summary", "issuelinks"])
     linked = [i["key"] for i in j.search(CONFIG["jql"] + " AND issueLinkType IS NOT EMPTY", ["summary"])]
     srs = j.search(f"project = {CONFIG['srs_project']} ORDER BY key ASC", ["summary", "issuetype", "parent", "status"])
-    print(f"조회: TC {len(tcs)}건, AGSRS {len(srs)}건")
+    wip = j.search(CONFIG["wip_jql"] + " ORDER BY key ASC", ["summary", "status", "assignee", "updated"]) \
+        if CONFIG.get("wip_jql") else []
+    print(f"조회: TC {len(tcs)}건, AGSRS {len(srs)}건, 작성 중 TC {len(wip)}건")
     if not tcs or not srs:
         sys.exit("조회 결과가 0건입니다. 계정 권한(G2T/AGSRS 프로젝트 조회) 또는 JQL을 확인하세요. 결과는 저장하지 않습니다.")
-    raw = {"tcs": tcs, "jql_linked_keys": linked, "srs": srs}
+    raw = {"tcs": tcs, "jql_linked_keys": linked, "srs": srs, "wip": wip}
     cache_dir.mkdir(parents=True, exist_ok=True)
     (cache_dir / "raw.json").write_text(json.dumps(raw, ensure_ascii=False), encoding="utf-8")
     return raw
@@ -292,7 +294,7 @@ SUMMARY = {  # code: (표시 코드, 이름, 설명)
 }
 
 
-def summary_sheet(S, items, by, n_problem, notes, run_at, diff, last):
+def summary_sheet(S, items, by, n_problem, notes, run_at, diff, last, wip=()):
     from openpyxl.formatting.rule import DataBarRule
     from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
     from openpyxl.utils import get_column_letter
@@ -436,6 +438,11 @@ def summary_sheet(S, items, by, n_problem, notes, run_at, diff, last):
         need = max(text_width(S.cell(i, j).value) for i in range(10, total_row + 1))
         S.column_dimensions[col].width = max(S.column_dimensions[col].width, need + 3)
 
+    r += 1 if exempt else 2
+    put(r, 2, f"※ 작성 중인 TC(TC_READY FOR EXECUTION 이전 상태): {len(wip)}건 — 검사 대상 아님, "
+              f"'{WIP_SHEET}' 시트 참고", Font(size=10, color="0563C1", underline="single"),
+        align=Alignment(indent=1), link=f"#'{WIP_SHEET}'!A1")
+
     S.page_setup.orientation = "landscape"
     S.page_setup.fitToWidth, S.page_setup.fitToHeight = 1, 0
     S.sheet_properties.pageSetUpPr.fitToPage = True
@@ -444,7 +451,17 @@ def summary_sheet(S, items, by, n_problem, notes, run_at, diff, last):
 XLSX_NAME, CSV_NAME = "G2T_Embedded_TC_검토결과.xlsx", "G2T_검토결과.csv"
 
 
-def write_xlsx(items, notes, path, run_at, diff="", last=None):
+WIP_SHEET = "4. 현재 작성중인 TestCase"
+
+
+def kst_date(ts):  # "2026-11-18T17:58:06.973-0800" -> "2026-11-19"
+    try:
+        return dt.datetime.strptime(ts, "%Y-%m-%dT%H:%M:%S.%f%z").astimezone(KST).strftime("%Y-%m-%d")
+    except (TypeError, ValueError):
+        return (ts or "")[:10]
+
+
+def write_xlsx(items, notes, path, run_at, diff="", last=None, wip=()):
     from openpyxl import Workbook
     from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
     from openpyxl.utils import get_column_letter
@@ -486,7 +503,7 @@ def write_xlsx(items, notes, path, run_at, diff="", last=None):
     n_problem = sum(1 for i in items if PROBLEM & set(i["cats"]))
     S = wb.active
     S.title = "요약"
-    summary_sheet(S, items, by, n_problem, notes, run_at, diff, last)
+    summary_sheet(S, items, by, n_problem, notes, run_at, diff, last, wip)
 
     ws = sheet(CATS["1"][1], ["No", "G2T", "제목", "구분", "비고"], [6, 12, 80, 24, 40])
     for n, i in enumerate(by["1"], 1):
@@ -516,6 +533,14 @@ def write_xlsx(items, notes, path, run_at, diff="", last=None):
         link(ws.cell(ws.max_row, 5), i["srs"])
     finish(ws)
 
+
+    ws = sheet(WIP_SHEET, ["No.", "G2T No.", "제목", "상태", "담당자", "최근 수정일"], [6, 12, 70, 14, 14, 12])
+    for n, w in enumerate(wip, 1):
+        f = w["fields"]
+        ws.append([n, None, f["summary"].strip(), f["status"]["name"], (f.get("assignee") or {}).get("displayName", ""),
+                   kst_date(f.get("updated"))])
+        link(ws.cell(ws.max_row, 2), w["key"])
+    finish(ws)
 
     ws = sheet("축약어", ["No.", "구분", "정식 명칭", "축약어 (제목에 사용)", "해당 TC 수"], [6, 12, 50, 22, 12])
     for n, (full, short) in enumerate(CONFIG.get("feature_alias", {}).items(), 1):
@@ -634,7 +659,7 @@ def main():
         if p.suffix in (".xlsx", ".csv"):
             p.unlink()
     prefix = run_at.strftime("%Y%m%d_")
-    write_xlsx(items, notes, latest / f"{prefix}{XLSX_NAME}", run_at, diff, last)
+    write_xlsx(items, notes, latest / f"{prefix}{XLSX_NAME}", run_at, diff, last, raw.get("wip", []))
     write_csv(items, latest / f"{prefix}{CSV_NAME}")
     (hist / f"{snap['date']}.json").write_text(json.dumps(snap, ensure_ascii=False, indent=1), encoding="utf-8")
     update_trend(hist / "trend.csv", snap)

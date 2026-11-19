@@ -11,5 +11,6 @@
   "srs_exempt_epics": [
     "Sanity Check"
   ],
-  "extra_holidays": {}
+  "extra_holidays": {},
+  "wip_jql": "project = G2T AND cf[13867] = Embedded AND labels = Embedded AND status != \"TC_READY FOR EXECUTION\" AND issuetype = \"Xray Test\""
 }
