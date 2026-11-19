@@ -383,6 +383,14 @@ def write_xlsx(items, notes, path, run_at):
         elif {"B", "C", "D"} & set(i["cats"]):
             ws.cell(r, 5).fill = YEL
     finish(ws)
+
+    ws = sheet("축약어", ["No.", "구분", "정식 명칭", "축약어 (제목에 사용)", "해당 TC 수"], [6, 12, 50, 22, 12])
+    for n, (full, short) in enumerate(CONFIG.get("feature_alias", {}).items(), 1):
+        ws.append([n, "대분류", full, short, sum(1 for i in items if i.get("F") == short)])
+    finish(ws)
+    ws.append([])
+    ws.append(["※ 제목에는 축약어만 사용 (정식 명칭·다른 표기는 2-B). 축약어는 대소문자까지 정확히 일치해야 함. "
+               "축약어 추가/변경은 config.json의 feature_alias에서 관리"])
     wb.save(path)
 
 
