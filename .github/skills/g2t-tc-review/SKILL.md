@@ -39,9 +39,10 @@ description: G2T Embedded 테스트케이스(Jira Xray)의 SRS(AGSRS) 연결 여
 - `latest/YYYYMMDD_G2T_Embedded_TC_검토결과.xlsx` — 요약/분류별 시트/축약어, Jira 하이퍼링크, 불일치 태그 빨간색
   - `요약` 시트: 핵심 지표 카드(전체 TestCase = 검토 대상 + 작성 중 / 검토 대상 TestCase(Ready) / SRS 정상 매칭 / 검토 필요 / 전일 대비), 분류별 현황(코드·구분·내용·건수·비율·전일 대비; 숫자는 숫자 서식으로 저장), 검사 기준, 참고
   - 모든 셀은 줄바꿈 없이 한 줄 표시 (열 너비를 내용 길이에 맞춰 자동 조정)
-  - `4. 현재 작성중인 TestCase` 시트: `config.json` `wip_jql`(같은 조건 + 상태 ≠ TC_READY FOR EXECUTION, 유형 = Xray Test) 목록. 검사 대상 아님 (No. / G2T No. / 제목 / 상태 / 담당자 / 최근 수정일)
+  - `4. 작성 중 TestCase` 시트: `config.json` `wip_jql`(같은 조건 + 상태 ≠ TC_READY FOR EXECUTION, 유형 = Xray Test) 목록. 검사 대상 아님 (No. / G2T No. / 제목 / 상태 / 담당자 / 최근 수정일)
   - 마지막 `축약어` 시트: `feature_alias` 목록(정식 명칭 / 축약어 / 해당 TC 수). 축약어 추가 요청 시 `config.json`만 갱신
-  - 2A~2F 시트 열: No. / G2T No. / 현재 제목 / 추천 제목(`[AC Gen2][Feature][Epic] Summary`, 약칭 적용) / 현재 제목 대분류 / 현재 제목 중분류 (기대값과 다를 때만 빨간색) / 연결 AGSRS
+  - 시트 이름은 `번호. 이름` 형식으로 통일 (1. SRS 미연결 / 2-A. 분류 오류 / 2-B. 명칭 불일치 / 2-C. 형식 오류 / 2-D. 분류 1개 / 2-F. SRS 계층 없음 / 3. SRS 다중 연결 / 4. 작성 중 TestCase / 축약어)
+  - 2-A~2-F 시트 열: No. / G2T No. / 현재 제목 / 추천 제목(`[AC Gen2][Feature][Epic] Summary`, 약칭 적용) / 현재 제목 대분류 / 현재 제목 중분류 (기대값과 다를 때만 빨간색) / 연결 AGSRS
 - `latest/YYYYMMDD_G2T_검토결과.csv`
 - 파일명 prefix는 실행일(KST). 이전 날짜 파일은 삭제되고, 전날과 결과가 같으면 날짜만 갱신 (요약 시트 `전일 대비` 행과 커밋 메시지에 `변경 없음`/`변경 N건`)
 - `history/YYYY-MM-DD.json` (일별 스냅샷), `history/trend.csv` (분류별 건수 추이)

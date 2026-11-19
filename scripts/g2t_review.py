@@ -17,13 +17,13 @@ CONFIG = json.loads((ROOT / "config.json").read_text(encoding="utf-8"))
 KST = dt.timezone(dt.timedelta(hours=9))
 
 CATS = {  # code: (label, sheet, is_problem)
-    "1": ("1. SRS 미연결", "1_SRS미연결", True),
-    "A": ("2-A 다른 Feature/Epic으로 매핑", "2A_분류오류", True),
-    "B": ("2-B 명칭 불일치(약어/축약/오타)", "2B_명칭불일치", True),
-    "C": ("2-C 괄호 형식 오류", "2C_형식오류", True),
-    "D": ("2-D [AC Gen2][xxxx] 형식(분류 1개)", "2D_분류1개", True),
-    "F": ("2-F 연결 SRS의 Epic/Feature 없음", "2F_SRS계층없음", True),
-    "M": ("3. SRS 다중 연결(1:1 위반)", "3_SRS다중연결", True),
+    "1": ("1. SRS 미연결", "1. SRS 미연결", True),
+    "A": ("2-A 다른 Feature/Epic으로 매핑", "2-A. 분류 오류", True),
+    "B": ("2-B 명칭 불일치(약어/축약/오타)", "2-B. 명칭 불일치", True),
+    "C": ("2-C 괄호 형식 오류", "2-C. 형식 오류", True),
+    "D": ("2-D [AC Gen2][xxxx] 형식(분류 1개)", "2-D. 분류 1개", True),
+    "F": ("2-F 연결 SRS의 Epic/Feature 없음", "2-F. SRS 계층 없음", True),
+    "M": ("3. SRS 다중 연결(1:1 위반)", "3. SRS 다중 연결", True),
     "X": ("SRS 연결 예외(중분류 예외)", None, False),
     "OK": ("정상 매칭", None, False),
 }
@@ -455,7 +455,7 @@ def summary_sheet(S, items, by, n_problem, notes, run_at, diff, last, wip=()):
 XLSX_NAME, CSV_NAME = "G2T_Embedded_TC_검토결과.xlsx", "G2T_검토결과.csv"
 
 
-WIP_SHEET = "4. 현재 작성중인 TestCase"
+WIP_SHEET = "4. 작성 중 TestCase"
 
 
 def kst_date(ts):  # "2026-11-18T17:58:06.973-0800" -> "2026-11-19"
