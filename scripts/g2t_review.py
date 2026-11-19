@@ -34,12 +34,16 @@ class Jira:
         self.base = base.rstrip("/")
         self.auth = "Basic " + base64.b64encode(f"{email}:{token}".encode()).decode()
 
-    def _post(self, path, body):
-        req = urllib.request.Request(self.base + path, data=json.dumps(body).encode(), method="POST",
+    def _req(self, path, body=None):
+        req = urllib.request.Request(self.base + path, data=json.dumps(body).encode() if body else None,
+                                     method="POST" if body else "GET",
                                      headers={"Authorization": self.auth, "Content-Type": "application/json",
                                               "Accept": "application/json"})
         try:
             with urllib.request.urlopen(req, timeout=60) as r:
+                login = r.headers.get("X-Seraph-LoginReason")
+                if login and "OK" not in login:
+                    sys.exit(f"Jira 인증 실패 (X-Seraph-LoginReason={login}): JIRA_EMAIL/JIRA_API_TOKEN 확인")
                 return json.load(r)
         except urllib.error.HTTPError as e:
             sys.exit(f"Jira API 오류 {e.code} ({self.base}{path}): {e.read()[:500].decode(errors='replace')}")
@@ -52,7 +56,7 @@ class Jira:
             body = {"jql": jql, "fields": fields, "maxResults": 100}
             if token:
                 body["nextPageToken"] = token
-            d = self._post("/rest/api/3/search/jql", body)
+            d = self._req("/rest/api/3/search/jql", body)
             out += d.get("issues", [])
             token = d.get("nextPageToken")
             if d.get("isLast", not token) or not token:
@@ -65,9 +69,16 @@ def fetch(cache_dir):
     if not (email and token):
         sys.exit("JIRA_EMAIL / JIRA_API_TOKEN 환경변수가 필요합니다.")
     j = Jira(base, email, token)
+    me = j._req("/rest/api/3/myself")
+    if not me.get("accountId"):
+        sys.exit("Jira 인증 실패: /myself 응답에 계정 정보가 없습니다 (익명 접근). JIRA_EMAIL/JIRA_API_TOKEN 확인")
+    print(f"Jira 인증 OK ({base}, accountType={me.get('accountType')})")
     tcs = j.search(CONFIG["jql"] + " ORDER BY key ASC", ["summary", "issuelinks"])
     linked = [i["key"] for i in j.search(CONFIG["jql"] + " AND issueLinkType IS NOT EMPTY", ["summary"])]
     srs = j.search(f"project = {CONFIG['srs_project']} ORDER BY key ASC", ["summary", "issuetype", "parent", "status"])
+    print(f"조회: TC {len(tcs)}건, AGSRS {len(srs)}건")
+    if not tcs or not srs:
+        sys.exit("조회 결과가 0건입니다. 계정 권한(G2T/AGSRS 프로젝트 조회) 또는 JQL을 확인하세요. 결과는 저장하지 않습니다.")
     raw = {"tcs": tcs, "jql_linked_keys": linked, "srs": srs}
     cache_dir.mkdir(parents=True, exist_ok=True)
     (cache_dir / "raw.json").write_text(json.dumps(raw, ensure_ascii=False), encoding="utf-8")
