@@ -1,8 +1,8 @@
 {
  "date": "2026-11-19",
- "generated_at": "2026-11-19T15:04:54.002685+09:00",
+ "generated_at": "2026-11-19T15:13:27.828827+09:00",
  "counts": {
-  "1": 44,
+  "1": 38,
   "A": 3,
   "B": 79,
   "C": 0,
@@ -10,10 +10,10 @@
   "F": 0,
   "M": 0,
   "X": 10,
-  "OK": 269,
-  "problem_tcs": 126,
-  "total": 405,
-  "wip": 21
+  "OK": 261,
+  "problem_tcs": 120,
+  "total": 391,
+  "wip": 22
  },
  "items": {
   "G2T-2": {
@@ -121,20 +121,6 @@
    ],
    "title": "[AC GEN2][Unified Edge Platform][System Log]  Log Level Control"
   },
-  "G2T-29": {
-   "cat": "OK",
-   "cats": [
-    "OK"
-   ],
-   "title": "[AC GEN2][Unified Edge Platform][Local communication] MQTT Publish Timeout 동작 확인"
-  },
-  "G2T-30": {
-   "cat": "1",
-   "cats": [
-    "1"
-   ],
-   "title": "[AC GEN2][Unified Edge Platform][Web Interface] MQTT Disconnect 시 Error Response 처리 (N/A)"
-  },
   "G2T-31": {
    "cat": "OK",
    "cats": [
@@ -155,13 +141,6 @@
     "OK"
    ],
    "title": "[AC GEN2][Unified Edge Platform][System Log] Rotation"
-  },
-  "G2T-34": {
-   "cat": "OK",
-   "cats": [
-    "OK"
-   ],
-   "title": "[AC GEN2][Unified Edge Platform][Web Interface] HTTP Redirect"
   },
   "G2T-35": {
    "cat": "OK",
@@ -254,13 +233,6 @@
    ],
    "title": "[AC GEN2][Unified Edge Platform][Web Interface] 경로 순회 공격 방지"
   },
-  "G2T-48": {
-   "cat": "OK",
-   "cats": [
-    "OK"
-   ],
-   "title": "[AC GEN2][Unified Edge Platform][Azure communication] 서버로 메시지 전송"
-  },
   "G2T-49": {
    "cat": "OK",
    "cats": [
@@ -274,13 +246,6 @@
     "OK"
    ],
    "title": "[AC GEN2][Unified Edge Platform][Azure Communication] Message Queueing Logic"
-  },
-  "G2T-51": {
-   "cat": "OK",
-   "cats": [
-    "OK"
-   ],
-   "title": "[AC GEN2][Unified Edge Platform][Azure communication] Blob Storage 업로드 (N/A)"
   },
   "G2T-52": {
    "cat": "B",
@@ -345,13 +310,6 @@
    ],
    "title": "[AC GEN2][Unified Edge Platform][Web Interface] API 문서 제공 적용"
   },
-  "G2T-61": {
-   "cat": "OK",
-   "cats": [
-    "OK"
-   ],
-   "title": "[AC GEN2][Unified Edge Platform][Web Interface] API End point"
-  },
   "G2T-62": {
    "cat": "OK",
    "cats": [
@@ -373,13 +331,6 @@
    ],
    "title": "[AC GEN2][Unified Edge Platform][DB Manager] Persistent state 테이블 생성"
   },
-  "G2T-65": {
-   "cat": "1",
-   "cats": [
-    "1"
-   ],
-   "title": "[AC GEN2][Unified Edge Platform][Telemetry foundation] Telemetry 수신 (N/A)"
-  },
   "G2T-66": {
    "cat": "1",
    "cats": [
@@ -387,26 +338,12 @@
    ],
    "title": "[AC GEN2][Unified Edge Platform][Telemetry Foundation] 누적값 계산"
   },
-  "G2T-67": {
-   "cat": "1",
-   "cats": [
-    "1"
-   ],
-   "title": "[AC GEN2][Unified Edge Platform][Telemetry foundation] 소수점 자릿수 조정 검증 (N/A)"
-  },
   "G2T-68": {
    "cat": "1",
    "cats": [
     "1"
    ],
    "title": "[AC GEN2][Unified Edge Platform][Telemetry Foundation] 전송 주기 조절"
-  },
-  "G2T-69": {
-   "cat": "1",
-   "cats": [
-    "1"
-   ],
-   "title": "[AC GEN2][Unified Edge Platform][Telemetry Foundation] 평균 값 계산"
   },
   "G2T-70": {
    "cat": "1",
@@ -533,20 +470,6 @@
     "OK"
    ],
    "title": "[AC GEN2][Unified Edge Platform][DB Manager]  Persistent state  변경 정보 전달"
-  },
-  "G2T-88": {
-   "cat": "OK",
-   "cats": [
-    "OK"
-   ],
-   "title": "[AC GEN2][Unified Edge Platform][DB Manager] Record table 쿼리 요청 처리"
-  },
-  "G2T-89": {
-   "cat": "OK",
-   "cats": [
-    "OK"
-   ],
-   "title": "[AC GEN2][Unified Edge Platform][DB Manager] ID-Value table 쿼리 요청 처리"
   },
   "G2T-90": {
    "cat": "OK",
@@ -702,13 +625,6 @@
    ],
    "title": "[AC GEN2][Energy Control][TOU Support] 스케쥴 설정"
   },
-  "G2T-138": {
-   "cat": "1",
-   "cats": [
-    "1"
-   ],
-   "title": "[AC GEN2][Energy Control][TOU Support] Standby 동작 확인"
-  },
   "G2T-139": {
    "cat": "1",
    "cats": [
@@ -828,13 +744,6 @@
    ],
    "title": "[AC GEN2][WebHMI][Sanity Check] MCU Info 값 확인"
   },
-  "G2T-249": {
-   "cat": "1",
-   "cats": [
-    "1"
-   ],
-   "title": "[AC GEN2][WebHMI][SPI 송신] MCU Battery Setting Mode_value 값 확인"
-  },
   "G2T-250": {
    "cat": "X",
    "cats": [
@@ -883,13 +792,6 @@
     "X"
    ],
    "title": "[AC GEN2][WebHMI][Sanity Check] FND 상태 값 확인"
-  },
-  "G2T-340": {
-   "cat": "OK",
-   "cats": [
-    "OK"
-   ],
-   "title": "[AC Gen2][Software Update Lifecycle, Recovery & Audit Management][EMS/MPU Software, Container & Boot Update] Docker-Based MPU Update"
   },
   "G2T-341": {
    "cat": "OK",
@@ -1051,13 +953,6 @@
     "OK"
    ],
    "title": "[AC Gen2][Software Update Lifecycle, Recovery & Audit Management][EMS/MPU Software, Container & Boot Update] Update Boot Stability & Boot Loop Prevention"
-  },
-  "G2T-388": {
-   "cat": "OK",
-   "cats": [
-    "OK"
-   ],
-   "title": "[AC GEN2][Interface][Pheripheral Interface] Button Driver"
   },
   "G2T-389": {
    "cat": "OK",
@@ -1289,13 +1184,6 @@
     "OK"
    ],
    "title": "[AC GEN2][Unified Edge Platform][Flexible Connectivity] Configuration 기반 Device 연결"
-  },
-  "G2T-1421": {
-   "cat": "OK",
-   "cats": [
-    "OK"
-   ],
-   "title": "[AC GEN2][Unified Edge Platform][Flexible connectivity] Modbus 프로토콜 (N/A)"
   },
   "G2T-1422": {
    "cat": "OK",
@@ -2795,6 +2683,13 @@
    ],
    "title": "[AC GEN2][Energy Control][VPP Operation & Status Reporting] VPP Dispatch Registration and Stop"
   },
+  "G2T-2724": {
+   "cat": "OK",
+   "cats": [
+    "OK"
+   ],
+   "title": "[AC GEN2][Energy Control][Storm Protect Operation Handling] Storm Protect Schedule Registration"
+  },
   "G2T-2729": {
    "cat": "OK",
    "cats": [
@@ -2808,6 +2703,13 @@
     "OK"
    ],
    "title": "[AC GEN2][Energy Control][Energy Policy Operation] Pre-PTO Mode"
+  },
+  "G2T-2748": {
+   "cat": "OK",
+   "cats": [
+    "OK"
+   ],
+   "title": "[AC GEN2][Energy Control][Energy Policy Operation] Energy Policy Execution"
   },
   "G2T-2809": {
    "cat": "OK",

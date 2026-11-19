@@ -14,12 +14,9 @@
 정상 매칭,G2T-26,[AC GEN2][Unified Edge Platform][Edge Runtime] 모든 앱 Ready 알림 전송,AGSRS-326,Unified Edge Platform,Unified Edge Platform,Edge Runtime,Edge Runtime,
 정상 매칭,G2T-27,[AC GEN2][Unified Edge Platform][Edge Runtime] 재부팅 요청 수행,AGSRS-327,Unified Edge Platform,Unified Edge Platform,Edge Runtime,Edge Runtime,
 정상 매칭,G2T-28,[AC GEN2][Unified Edge Platform][System Log]  Log Level Control,AGSRS-399,Unified Edge Platform,Unified Edge Platform,System Log,System Log,
-정상 매칭,G2T-29,[AC GEN2][Unified Edge Platform][Local communication] MQTT Publish Timeout 동작 확인,AGSRS-336,Unified Edge Platform,Unified Edge Platform,Local communication,Local communication,
-1. SRS 미연결,G2T-30,[AC GEN2][Unified Edge Platform][Web Interface] MQTT Disconnect 시 Error Response 처리 (N/A),,,,,,링크 없음
 정상 매칭,G2T-31,[AC GEN2][External Interface][PCS Configuration/Control/Monitoring] PCS에 대한 설정/제어 값을 전달,AGSRS-110,External Interface,External Interface,PCS Configuration/Control/Monitoring,PCS configuration/control/monitoring,
 정상 매칭,G2T-32,[AC GEN2][Unified Edge Platform][System Log] Logging,AGSRS-318,Unified Edge Platform,Unified Edge Platform,System Log,System Log,
 정상 매칭,G2T-33,[AC GEN2][Unified Edge Platform][System Log] Rotation,AGSRS-319,Unified Edge Platform,Unified Edge Platform,System Log,System Log,
-정상 매칭,G2T-34,[AC GEN2][Unified Edge Platform][Web Interface] HTTP Redirect,AGSRS-248,Unified Edge Platform,Unified Edge Platform,Web Interface,Web Interface,
 정상 매칭,G2T-35,[AC GEN2][Unified Edge Platform][Web Interface] HSTS,AGSRS-249,Unified Edge Platform,Unified Edge Platform,Web Interface,Web Interface,
 정상 매칭,G2T-36,[AC GEN2][Unified Edge Platform][Web Interface] XSS,AGSRS-250,Unified Edge Platform,Unified Edge Platform,Web Interface,Web Interface,
 정상 매칭,G2T-37,[AC GEN2][Unified Edge Platform][Web Interface] Rate Limit,AGSRS-251,Unified Edge Platform,Unified Edge Platform,Web Interface,Web Interface,
@@ -33,10 +30,8 @@
 정상 매칭,G2T-45,[AC GEN2][Unified Edge Platform][Azure Communication] X.509 인증서를 통한 연결 및 관리,AGSRS-223,Unified Edge Platform,Unified Edge Platform,Azure Communication,Azure communication,
 정상 매칭,G2T-46,[AC GEN2][Unified Edge Platform][Azure Communication] 연결 상태 모니터링,AGSRS-224,Unified Edge Platform,Unified Edge Platform,Azure Communication,Azure communication,
 정상 매칭,G2T-47,[AC GEN2][Unified Edge Platform][Web Interface] 경로 순회 공격 방지,AGSRS-257,Unified Edge Platform,Unified Edge Platform,Web Interface,Web Interface,
-정상 매칭,G2T-48,[AC GEN2][Unified Edge Platform][Azure communication] 서버로 메시지 전송,AGSRS-225,Unified Edge Platform,Unified Edge Platform,Azure communication,Azure communication,
 정상 매칭,G2T-49,[AC GEN2][Unified Edge Platform][Azure Communication] 서버 메시지 수신,AGSRS-226,Unified Edge Platform,Unified Edge Platform,Azure Communication,Azure communication,
 정상 매칭,G2T-50,[AC GEN2][Unified Edge Platform][Azure Communication] Message Queueing Logic,AGSRS-227,Unified Edge Platform,Unified Edge Platform,Azure Communication,Azure communication,
-정상 매칭,G2T-51,[AC GEN2][Unified Edge Platform][Azure communication] Blob Storage 업로드 (N/A),AGSRS-228,Unified Edge Platform,Unified Edge Platform,Azure communication,Azure communication,
 2-B 명칭 불일치(약어/축약/오타),G2T-52,[AC GEN2][Cloud and Mobile Communication][Update the data from Cloud] ACR 인증 정보 수신 및 업데이트 데이터 전달,AGSRS-229,Cloud and Mobile Communication,CMC,Update the data from Cloud,Update the data from Cloud,대분류
 정상 매칭,G2T-53,[AC GEN2][Unified Edge Platform][Azure Communication] EST 서버 x.509 인증서 요청,AGSRS-230,Unified Edge Platform,Unified Edge Platform,Azure Communication,Azure communication,
 정상 매칭,G2T-54,[AC GEN2][Unified Edge Platform][Azure Communication] Device Provisioning 요청,AGSRS-231,Unified Edge Platform,Unified Edge Platform,Azure Communication,Azure communication,
@@ -46,15 +41,11 @@
 정상 매칭,G2T-58,[AC GEN2][Unified Edge Platform][Web Interface] MQTT-HTTP Bridge 지원,AGSRS-260,Unified Edge Platform,Unified Edge Platform,Web Interface,Web Interface,
 정상 매칭,G2T-59,[AC GEN2][Unified Edge Platform][Web Interface] MQTT Disconnect 시 Error Response 처리,AGSRS-261,Unified Edge Platform,Unified Edge Platform,Web Interface,Web Interface,
 정상 매칭,G2T-60,[AC GEN2][Unified Edge Platform][Web Interface] API 문서 제공 적용,AGSRS-262,Unified Edge Platform,Unified Edge Platform,Web Interface,Web Interface,
-정상 매칭,G2T-61,[AC GEN2][Unified Edge Platform][Web Interface] API End point,AGSRS-263,Unified Edge Platform,Unified Edge Platform,Web Interface,Web Interface,
 정상 매칭,G2T-62,[AC GEN2][Unified Edge Platform][DB Manager] DB 파일 관리,AGSRS-233,Unified Edge Platform,Unified Edge Platform,DB Manager,DB Manager,
 정상 매칭,G2T-63,[AC GEN2][Unified Edge Platform][DB Manager] System setting 테이블 생성,AGSRS-234,Unified Edge Platform,Unified Edge Platform,DB Manager,DB Manager,
 정상 매칭,G2T-64,[AC GEN2][Unified Edge Platform][DB Manager] Persistent state 테이블 생성,AGSRS-235,Unified Edge Platform,Unified Edge Platform,DB Manager,DB Manager,
-1. SRS 미연결,G2T-65,[AC GEN2][Unified Edge Platform][Telemetry foundation] Telemetry 수신 (N/A),,,,,,링크 없음
 1. SRS 미연결,G2T-66,[AC GEN2][Unified Edge Platform][Telemetry Foundation] 누적값 계산,,,,,,링크 없음
-1. SRS 미연결,G2T-67,[AC GEN2][Unified Edge Platform][Telemetry foundation] 소수점 자릿수 조정 검증 (N/A),,,,,,링크 없음
 1. SRS 미연결,G2T-68,[AC GEN2][Unified Edge Platform][Telemetry Foundation] 전송 주기 조절,,,,,,Defect 등 다른 링크만 존재
-1. SRS 미연결,G2T-69,[AC GEN2][Unified Edge Platform][Telemetry Foundation] 평균 값 계산,,,,,,링크 없음
 1. SRS 미연결,G2T-70,[AC GEN2][Unified Edge Platform][Telemetry Foundation] Azure IoT Hub 전송,,,,,,링크 없음
 1. SRS 미연결,G2T-71,[AC GEN2][Unified Edge Platform][Telemetry Foundation] Report 항목 필터링,,,,,,링크 없음
 정상 매칭,G2T-72,[AC GEN2][Unified Edge Platform][Flexible Connectivity] JSON 기반 정보 Load,AGSRS-264,Unified Edge Platform,Unified Edge Platform,Flexible Connectivity,Flexible connectivity,
@@ -73,8 +64,6 @@
 정상 매칭,G2T-85,[AC GEN2][Unified Edge Platform][DB Manager] Persistent state 시작 시점 정보 전달,AGSRS-239,Unified Edge Platform,Unified Edge Platform,DB Manager,DB Manager,
 정상 매칭,G2T-86,[AC GEN2][Unified Edge Platform][DB Manager] System setting 변경 정보 전달,AGSRS-240,Unified Edge Platform,Unified Edge Platform,DB Manager,DB Manager,
 정상 매칭,G2T-87,[AC GEN2][Unified Edge Platform][DB Manager]  Persistent state  변경 정보 전달,AGSRS-241,Unified Edge Platform,Unified Edge Platform,DB Manager,DB Manager,
-정상 매칭,G2T-88,[AC GEN2][Unified Edge Platform][DB Manager] Record table 쿼리 요청 처리,AGSRS-244,Unified Edge Platform,Unified Edge Platform,DB Manager,DB Manager,
-정상 매칭,G2T-89,[AC GEN2][Unified Edge Platform][DB Manager] ID-Value table 쿼리 요청 처리,AGSRS-245,Unified Edge Platform,Unified Edge Platform,DB Manager,DB Manager,
 정상 매칭,G2T-90,[AC GEN2][Unified Edge Platform][DB Manager] history 정보 전달,AGSRS-246,Unified Edge Platform,Unified Edge Platform,DB Manager,DB Manager,
 정상 매칭,G2T-91,[AC GEN2][Unified Edge Platform][Host Service] Safe Reboot,AGSRS-347,Unified Edge Platform,Unified Edge Platform,Host Service,Host Service,
 정상 매칭,G2T-92,[AC GEN2][Unified Edge Platform][Host Service] HW 별 Configuration 지원,AGSRS-293,Unified Edge Platform,Unified Edge Platform,Host Service,Host Service,
@@ -97,7 +86,6 @@
 정상 매칭,G2T-111,[AC GEN2][Unified Edge Platform][UniEP Update Adapter & Installed-Criteria Handling] Script Manifest 단계별 상태 검증,AGSRS-287,Unified Edge Platform,Unified Edge Platform,UniEP Update Adapter & Installed-Criteria Handling,UniEP Update Adapter & Installed-Criteria Handling,
 정상 매칭,G2T-112,[AC GEN2][Unified Edge Platform][UniEP Update Adapter & Installed-Criteria Handling] 업데이트 스크립트 재사용성 확보,AGSRS-288,Unified Edge Platform,Unified Edge Platform,UniEP Update Adapter & Installed-Criteria Handling,UniEP Update Adapter & Installed-Criteria Handling,
 1. SRS 미연결,G2T-136,[AC GEN2][Energy Control][TOU Support] 스케쥴 설정,,,,,,Defect 등 다른 링크만 존재
-1. SRS 미연결,G2T-138,[AC GEN2][Energy Control][TOU Support] Standby 동작 확인,,,,,,Defect 등 다른 링크만 존재
 1. SRS 미연결,G2T-139,[AC GEN2][Energy Control][TOU Support] Maximize_Self-Consumption 동작 확인,,,,,,Defect 등 다른 링크만 존재
 1. SRS 미연결,G2T-140,[AC GEN2][Energy Control][TOU Support] Limit Export 동작 확인,,,,,,링크 없음
 1. SRS 미연결,G2T-141,[AC GEN2][Energy Control][TOU Support] Maximize Export 동작 확인,,,,,,링크 없음
@@ -115,7 +103,6 @@ SRS 연결 예외(중분류 예외),G2T-238,[AC GEN2][Web HMI][Sanity Check] Ver
 정상 매칭,G2T-239,[AC GEN2][WebHMI][Real-time device monitoring] Product Info 확인,AGSRS-507,WebHMI,WebHMI,Real-time device monitoring,Real-time device monitoring,
 SRS 연결 예외(중분류 예외),G2T-240,[AC GEN2][Web HMI][Sanity Check] swu 파일 업데이트 확인,,,,,,
 SRS 연결 예외(중분류 예외),G2T-242,[AC GEN2][WebHMI][Sanity Check] MCU Info 값 확인,,,,,,
-1. SRS 미연결,G2T-249,[AC GEN2][WebHMI][SPI 송신] MCU Battery Setting Mode_value 값 확인,,,,,,Defect 등 다른 링크만 존재
 SRS 연결 예외(중분류 예외),G2T-250,[AC GEN2][WebHMI][Sanity Check] Standby_value 값 확인,,,,,,
 SRS 연결 예외(중분류 예외),G2T-251,[AC GEN2][WebHMI][Sanity Check] Self Consumption_value 값 확인,,,,,,
 SRS 연결 예외(중분류 예외),G2T-252,[AC GEN2][WebHMI][Sanity Check] Energy_Control_mode 값 확인,,,,,,
@@ -123,7 +110,6 @@ SRS 연결 예외(중분류 예외),G2T-253,[AC GEN2][WebHMI][Sanity Check] MPU 
 SRS 연결 예외(중분류 예외),G2T-254,[AC GEN2][WebHMI][Sanity Check] LED 상태 값 확인,,,,,,
 정상 매칭,G2T-255,[AC GEN2][Unified Edge Platform][DB Manager] Configuration 테이블 생성,AGSRS-242,Unified Edge Platform,Unified Edge Platform,DB Manager,DB Manager,
 SRS 연결 예외(중분류 예외),G2T-256,[AC GEN2][WebHMI][Sanity Check] FND 상태 값 확인,,,,,,
-정상 매칭,G2T-340,"[AC Gen2][Software Update Lifecycle, Recovery & Audit Management][EMS/MPU Software, Container & Boot Update] Docker-Based MPU Update",AGSRS-459,"Software Update Lifecycle, Recovery & Audit Management","Software Update Lifecycle, Recovery & Audit Management","EMS/MPU Software, Container & Boot Update","EMS/MPU Software, Container & Boot Update",
 정상 매칭,G2T-341,"[AC Gen2][Software Update Lifecycle, Recovery & Audit Management][EMS/MPU Software, Container & Boot Update] Precheck & Exceptional Case Handling",AGSRS-469,"Software Update Lifecycle, Recovery & Audit Management","Software Update Lifecycle, Recovery & Audit Management","EMS/MPU Software, Container & Boot Update","EMS/MPU Software, Container & Boot Update",
 정상 매칭,G2T-342,"[AC Gen2][Software Update Lifecycle, Recovery & Audit Management][EMS/MPU Software, Container & Boot Update] USB-Based MPU Update",AGSRS-468,"Software Update Lifecycle, Recovery & Audit Management","Software Update Lifecycle, Recovery & Audit Management","EMS/MPU Software, Container & Boot Update","EMS/MPU Software, Container & Boot Update",
 정상 매칭,G2T-343,"[AC Gen2][Software Update Lifecycle, Recovery & Audit Management][EMS/MPU Software, Container & Boot Update] Update Status Indication (LED Control)",AGSRS-466,"Software Update Lifecycle, Recovery & Audit Management","Software Update Lifecycle, Recovery & Audit Management","EMS/MPU Software, Container & Boot Update","EMS/MPU Software, Container & Boot Update",
@@ -147,7 +133,6 @@ SRS 연결 예외(중분류 예외),G2T-256,[AC GEN2][WebHMI][Sanity Check] FND 
 정상 매칭,G2T-385,"[AC Gen2][Software Update Lifecycle, Recovery & Audit Management][MCU, MI & CBOX Firmware Update] SPI Communication Protocol",AGSRS-157,"Software Update Lifecycle, Recovery & Audit Management","Software Update Lifecycle, Recovery & Audit Management","MCU, MI & CBOX Firmware Update","MCU, MI & CBOX Firmware Update",
 정상 매칭,G2T-386,[AC GEN2][Security][Secure Data Protection] 보안 데이터 저장,AGSRS-198,Security,Security,Secure Data Protection,Secure Data Protection,
 정상 매칭,G2T-387,"[AC Gen2][Software Update Lifecycle, Recovery & Audit Management][EMS/MPU Software, Container & Boot Update] Update Boot Stability & Boot Loop Prevention",AGSRS-472,"Software Update Lifecycle, Recovery & Audit Management","Software Update Lifecycle, Recovery & Audit Management","EMS/MPU Software, Container & Boot Update","EMS/MPU Software, Container & Boot Update",
-정상 매칭,G2T-388,[AC GEN2][Interface][Pheripheral Interface] Button Driver,AGSRS-371,Interface,Interface,Pheripheral Interface,Pheripheral Interface,
 정상 매칭,G2T-389,[AC GEN2][Interface][Pheripheral Interface] EEPROM Driver,AGSRS-370,Interface,Interface,Pheripheral Interface,Pheripheral Interface,
 정상 매칭,G2T-390,[AC GEN2][Interface][Communication Interface] CAN Driver,AGSRS-2,Interface,Interface,Communication Interface,Communication Interface,
 정상 매칭,G2T-391,[AC GEN2][System][Communication Service] Ethernet Service,AGSRS-40,System,System,Communication Service,Communication Service,
@@ -181,7 +166,6 @@ SRS 연결 예외(중분류 예외),G2T-736,[AC GEN2][WebHMI][Sanity Check] Syst
 2-B 명칭 불일치(약어/축약/오타),G2T-1418,[AC GEN2][Web HMI][Error Display] Error Display,AGSRS-520,Web HMI,WebHMI,Error Display,Error display,대분류
 정상 매칭,G2T-1419,[AC GEN2][Unified Edge Platform][Flexible Connectivity] Device 정보 파악,AGSRS-266,Unified Edge Platform,Unified Edge Platform,Flexible Connectivity,Flexible connectivity,
 정상 매칭,G2T-1420,[AC GEN2][Unified Edge Platform][Flexible Connectivity] Configuration 기반 Device 연결,AGSRS-267,Unified Edge Platform,Unified Edge Platform,Flexible Connectivity,Flexible connectivity,
-정상 매칭,G2T-1421,[AC GEN2][Unified Edge Platform][Flexible connectivity] Modbus 프로토콜 (N/A),AGSRS-268,Unified Edge Platform,Unified Edge Platform,Flexible connectivity,Flexible connectivity,
 정상 매칭,G2T-1422,[AC GEN2][Unified Edge Platform][Flexible Connectivity] CAN 프로토콜,AGSRS-269,Unified Edge Platform,Unified Edge Platform,Flexible Connectivity,Flexible connectivity,
 정상 매칭,G2T-1443,[AC GEN2][Unified Edge Platform][Flexible Connectivity] On-Demand Read 처리,AGSRS-272,Unified Edge Platform,Unified Edge Platform,Flexible Connectivity,Flexible connectivity,
 정상 매칭,G2T-1444,[AC GEN2][Unified Edge Platform][Flexible Connectivity] On-Demand Write 처리,AGSRS-273,Unified Edge Platform,Unified Edge Platform,Flexible Connectivity,Flexible connectivity,
@@ -396,8 +380,10 @@ SRS 연결 예외(중분류 예외),G2T-736,[AC GEN2][WebHMI][Sanity Check] Syst
 정상 매칭,G2T-2718,[AC GEN2][Energy Control][TOU Support] TOU Schedule Registration and Query,AGSRS-135,Energy Control,Energy Control,TOU Support,TOU Support,
 정상 매칭,G2T-2721,[AC GEN2][Energy Control][VPP Operation & Status Reporting] VPP Dispatch Execution and Status,AGSRS-136,Energy Control,Energy Control,VPP Operation & Status Reporting,VPP Operation & Status Reporting,
 정상 매칭,G2T-2722,[AC GEN2][Energy Control][VPP Operation & Status Reporting] VPP Dispatch Registration and Stop,AGSRS-137,Energy Control,Energy Control,VPP Operation & Status Reporting,VPP Operation & Status Reporting,
+정상 매칭,G2T-2724,[AC GEN2][Energy Control][Storm Protect Operation Handling] Storm Protect Schedule Registration,AGSRS-141,Energy Control,Energy Control,Storm Protect Operation Handling,Storm Protect Operation Handling,
 정상 매칭,G2T-2729,[AC GEN2][Energy Control][Storm Protect Operation Handling] Storm Protect Execution,AGSRS-142,Energy Control,Energy Control,Storm Protect Operation Handling,Storm Protect Operation Handling,
 정상 매칭,G2T-2745,[AC GEN2][Energy Control][Energy Policy Operation] Pre-PTO Mode,AGSRS-382,Energy Control,Energy Control,Energy Policy Operation,Energy Policy Operation,
+정상 매칭,G2T-2748,[AC GEN2][Energy Control][Energy Policy Operation] Energy Policy Execution,AGSRS-679,Energy Control,Energy Control,Energy Policy Operation,Energy Policy Operation,
 정상 매칭,G2T-2809,[AC GEN2][Energy Control][Energy Policy Operation] Control Mode Arbitration and Status Reporting,AGSRS-343,Energy Control,Energy Control,Energy Policy Operation,Energy Policy Operation,
 정상 매칭,G2T-2811,[AC GEN2][Energy Control][JA12 Backup SoC Limit] JA12 Backup SoC Limit Enforcement,AGSRS-403,Energy Control,Energy Control,JA12 Backup SoC Limit,JA12 Backup SoC Limit,
 정상 매칭,G2T-2812,[AC GEN2][Energy Control][Energy Policy Operation]  ESS Operating Mode and Power Limits,AGSRS-680,Energy Control,Energy Control,Energy Policy Operation,Energy Policy Operation,
