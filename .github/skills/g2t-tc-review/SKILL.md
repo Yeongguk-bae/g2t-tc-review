@@ -6,7 +6,7 @@ description: G2T Embedded 테스트케이스(Jira Xray)의 SRS(AGSRS) 연결 여
 # G2T TC 검토 스킬
 
 ## 대상
-`config.json`의 `jql` (기본: `project = G2T AND cf[13867] = Embedded AND labels = Embedded AND status = "TC_READY FOR EXECUTION"`)
+`config.json`의 `jql` (기본: `project = G2T AND cf[13867] = Embedded AND issuetype = "Xray Test" AND (labels IS EMPTY OR labels NOT IN ("N/A")) AND summary !~ "\"INTERGRATION TEST\"" AND summary !~ "\"INTEGRATION TEST\"" AND status = "TC_READY FOR EXECUTION"`). Embedded 여부는 System(cf[13867])로만 판단(레이블 `Embedded` 누락 허용), 레이블 `N/A` 및 제목 `INTERGRATION TEST`/`INTEGRATION TEST` 통합테스트 제외
 
 ## 규칙
 1. **SRS 미연결**: TC에 `AGSRS-*` 이슈 링크가 없으면 대상. 링크 전무 / Defect만 / 권한상 안 보이는 링크로 세분해 비고에 표시. 단, 중분류 태그가 `srs_exempt_epics`(현재 `Sanity Check`)이면 예외(X)로 분류.

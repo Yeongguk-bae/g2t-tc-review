@@ -1,6 +1,6 @@
 # G2T Embedded TC 검토 (자동화)
 
-대상 JQL: `project = G2T AND cf[13867] = Embedded AND labels = Embedded AND status = "TC_READY FOR EXECUTION" AND issuetype = "Xray Test"` (작성 중 TC는 같은 조건에서 status != "TC_READY FOR EXECUTION")
+대상 JQL: `project = G2T AND cf[13867] = Embedded AND issuetype = "Xray Test" AND (labels IS EMPTY OR labels NOT IN ("N/A")) AND summary !~ "\"INTERGRATION TEST\"" AND summary !~ "\"INTEGRATION TEST\"" AND status = "TC_READY FOR EXECUTION"` (작성 중 TC는 같은 조건에서 status != "TC_READY FOR EXECUTION"). Embedded 여부는 System 필드로만 판단하고(레이블 `Embedded` 누락 허용), 레이블 `N/A` TC와 `[INTERGRATION TEST]` 통합테스트는 제외
 
 ## 최신 결과
 - 📂 [latest/](latest/): `YYYYMMDD_G2T_Embedded_TC_검토결과.xlsx`(하이퍼링크 포함 엑셀), `YYYYMMDD_G2T_검토결과.csv`

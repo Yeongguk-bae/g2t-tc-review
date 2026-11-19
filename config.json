@@ -1,7 +1,7 @@
 {
   "jira_base_url": "https://growingenergylabs.atlassian.net",
   "browse_base_url": "https://my.desk.qcells.com",
-  "jql": "project = G2T AND cf[13867] = Embedded AND labels = Embedded AND status = \"TC_READY FOR EXECUTION\" AND issuetype = \"Xray Test\"",
+  "jql": "project = G2T AND cf[13867] = Embedded AND issuetype = \"Xray Test\" AND (labels IS EMPTY OR labels NOT IN (\"N/A\")) AND summary !~ \"\\\"INTERGRATION TEST\\\"\" AND summary !~ \"\\\"INTEGRATION TEST\\\"\" AND status = \"TC_READY FOR EXECUTION\"",
   "srs_project": "AGSRS",
   "similarity_threshold": 0.75,
   "repo": "Yeongguk-bae/g2t-tc-review",
@@ -12,5 +12,5 @@
     "Sanity Check"
   ],
   "extra_holidays": {},
-  "wip_jql": "project = G2T AND cf[13867] = Embedded AND labels = Embedded AND status != \"TC_READY FOR EXECUTION\" AND issuetype = \"Xray Test\""
+  "wip_jql": "project = G2T AND cf[13867] = Embedded AND issuetype = \"Xray Test\" AND (labels IS EMPTY OR labels NOT IN (\"N/A\")) AND summary !~ \"\\\"INTERGRATION TEST\\\"\" AND summary !~ \"\\\"INTEGRATION TEST\\\"\" AND status != \"TC_READY FOR EXECUTION\""
 }
