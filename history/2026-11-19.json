@@ -1,17 +1,17 @@
 {
  "date": "2026-11-19",
- "generated_at": "2026-11-19T13:59:32.981290+09:00",
+ "generated_at": "2026-11-19T14:07:20.579385+09:00",
  "counts": {
   "1": 54,
-  "A": 23,
+  "A": 20,
   "B": 10,
   "C": 0,
   "D": 0,
   "F": 0,
   "M": 0,
   "E": 124,
-  "OK": 194,
-  "problem_tcs": 87,
+  "OK": 197,
+  "problem_tcs": 84,
   "total": 405
  },
  "items": {
@@ -1696,11 +1696,11 @@
    "title": "[AC GEN2][Software Update Lifecycle, Recovery & Audit Management][Remote Update Download, Resume & Install Policy] MPU 업데이트 실패 시 MQTT 통신 검증"
   },
   "G2T-2334": {
-   "cat": "A",
+   "cat": "OK",
    "cats": [
-    "A"
+    "OK"
    ],
-   "title": "[AC GEN2][Software Update Lifecycle, Recovery & Audit Management][Remote Update Download, Resume & Install Policy] Signing(RSA) 검증 – 서명 불일치(변조) 시 설치 실패"
+   "title": "[AC GEN2][Software Update Lifecycle, Recovery & Audit Management][EMS/MPU Software, Container & Boot Update] Signing(RSA) 검증 – 서명 불일치(변조) 시 설치 실패"
   },
   "G2T-2335": {
    "cat": "OK",
@@ -1759,11 +1759,11 @@
    "title": "[AC GEN2][Log][File Creation & Naming] 파일명 중복 확인"
   },
   "G2T-2370": {
-   "cat": "A",
+   "cat": "OK",
    "cats": [
-    "A"
+    "OK"
    ],
-   "title": "[AC GEN2][Log][File creation, naming] 로그 데이터 순서 무결성"
+   "title": "[AC GEN2][Log][External device log data collection] 로그 데이터 순서 무결성"
   },
   "G2T-2372": {
    "cat": "OK",
@@ -1948,11 +1948,11 @@
    "title": "[AC GEN2][Energy Control][Integration Of Energy Schedule in DB] Integration of Energy Schedule in DB"
   },
   "G2T-2404": {
-   "cat": "A",
+   "cat": "OK",
    "cats": [
-    "A"
+    "OK"
    ],
-   "title": "[AC GEN2][Web HMI][Web HMI Update] Web-HMI Update Execution & Status Integration"
+   "title": "[AC GEN2][WebHMI][SW Update feature] Web-HMI Update Execution & Status Integration"
   },
   "G2T-2405": {
    "cat": "A",
