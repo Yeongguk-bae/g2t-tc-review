@@ -14,7 +14,7 @@ description: G2T Embedded 테스트케이스(Jira Xray)의 SRS(AGSRS) 연결 여
    - 대분류 = 연결된 AGSRS Story의 상위 **Feature** 제목, 중분류 = 상위 **Epic** 제목 (앞의 `[SysRS][SIDxxxx]` 태그는 제거 후 비교)
    - 태그 비교: **대소문자는 무시**, 띄어쓰기·문자·기호는 그대로 비교 (`AAA BBB` = `aaa bbb`, `AAA BBB` ≠ `AAABBB`). 연속 공백은 하나로 간주. 다르면 A 또는 B
    - Feature 약칭: `config.json`의 `feature_alias`에 정의된 Feature는 제목에 약칭을 써야 함 (예: `Cloud and Mobile Communication` → `CMC`). 정식 명칭을 쓰면 2-B. 약칭은 대소문자까지 정확히 일치해야 함 (`cmc` ✗)
-3. **SRS 1:1 연결**: TC 하나는 AGSRS 하나에만 연결되어야 함 (AGSRS 하나에 여러 TC는 허용). 2개 이상 연결되면 `3. SRS 다중 연결`로 표시하고, 제목 검사는 가장 잘 맞는 SRS 기준으로 수행
+3. **SRS 1:1 연결**: TC 하나는 AGSRS 하나에만 연결되어야 함 (AGSRS 하나에 여러 TC는 허용). 2개 이상 연결되면 `3. SRS 연결 오류`로 표시하고, 제목 검사는 가장 잘 맞는 SRS 기준으로 수행
 
 한 TC에 오류가 여러 개면 **모두** 표시하고 각 분류에 중복 집계한다 (예: 괄호 형식 오류 + 중분류 명칭 불일치 → `2-C, 2-B`). 괄호가 깨진 제목도 태그를 최대한 추출해 Feature/Epic 비교를 수행한다. 요약/리포트에는 `검토 필요 TestCase (중복 제외)` 건수를 함께 표시.
 
@@ -24,9 +24,9 @@ description: G2T Embedded 테스트케이스(Jira Xray)의 SRS(AGSRS) 연결 여
 | A | 다른 Feature/Epic으로 매핑 | 태그가 기대값과 다른 항목을 가리킴 |
 | B | 명칭 불일치 | 같은 항목이지만 약어·축약·오타 (약어 일치, 토큰 포함관계, 유사도 ≥ `similarity_threshold`) |
 | C | 괄호 형식 오류 | `[AC Gen2]` 뒤 대괄호 구조가 깨짐 |
-| D | 분류 1개 | `[AC Gen2][xxxx] Summary` (태그가 Feature/Epic 어느 쪽과도 안 맞으면 A/B 추가) |
-| F | SRS 계층 없음 | 연결 SRS에 Epic/Feature 부모 없음 |
-| M | 3. SRS 다중 연결 | 서로 다른 AGSRS 2개 이상 연결 (1:1 위반) |
+| D | 2-D. 제목 오류 | `[AC Gen2][xxxx] Summary` (태그가 Feature/Epic 어느 쪽과도 안 맞으면 A/B 추가) |
+| F | 2-E. SRS 자체 오류 | 연결 SRS에 Epic/Feature 부모 없음 |
+| M | 3. SRS 연결 오류 | 서로 다른 AGSRS 2개 이상 연결 (1:1 위반) |
 | X | SRS 연결 예외 | 링크 없지만 대분류 태그가 `config.json` `srs_exempt_features`(예: `Performance And Stability`) 또는 중분류 태그가 `srs_exempt_epics`(예: `Sanity Check`)에 해당(대소문자 무시) → 문제 아님 (요약 표에는 넣지 않고 `5. 검토 제외 TestCase` 시트에 표시. 요약 맨 아래에는 "작성 중 N건", "검토 제외 N건 (SRS 연결 예외 + 통합 테스트)" 두 줄만) |
 | OK | 정상 매칭 | 대소문자만 다르거나 완전 일치 |
 
@@ -40,10 +40,10 @@ description: G2T Embedded 테스트케이스(Jira Xray)의 SRS(AGSRS) 연결 여
   - `요약` 시트: 상단 우측 "Embedded 전체 TC 목록 열기" 링크(`all_jql`: System = Embedded, N/A 제외, 전체 상태·통합 포함). 핵심 지표 카드(전체 TestCase = 검토 대상 + 작성 중 + 통합 / 검토 대상 TestCase(Ready) / SRS 정상 매칭 / 검토 필요 / 전일 대비), 분류별 현황(코드·구분·내용·건수·비율·전일 대비; 숫자는 숫자 서식으로 저장, 검토 필요 합계 행은 내용 비움), 검사 기준, 하단 안내 2줄 (링크 유형 참고 정보는 표시하지 않음)
   - 모든 셀은 줄바꿈 없이 한 줄 표시 (열 너비는 Calibri 글자 폭·한글 1.95칸 기준으로 계산해 내용 + 1칸으로 타이트하게, 헤더는 필터 버튼 자리 포함)
   - `4. 작성 중 TestCase` 시트: `config.json` `wip_jql`(같은 조건 + 상태 ≠ TC_READY FOR EXECUTION, 유형 = Xray Test) 목록. 검사 대상 아님 (No. / G2T No. / 제목 / 상태 / 연결 AGSRS — 링크 없으면 빨간 "미연결")
-  - `5. 검토 제외 TestCase` 시트: SRS 연결 예외(X) TC + 통합 테스트(`config.json` `integ_jql`: System = Embedded, N/A 제외, 제목에 INTERGRATION/INTEGRATION TEST, 전체 상태) 목록. 열: No. / G2T No. / 구분(예: "SRS 연결 예외 · 중분류 [Sanity Check]", "통합 테스트") / 제목 / 상태 / 담당자 / 최근 수정일
+  - `5. 검토 제외 TestCase` 시트: SRS 연결 예외(X) TC + 통합 테스트(`config.json` `integ_jql`: System = Embedded, N/A 제외, 제목에 INTERGRATION/INTEGRATION TEST, 전체 상태) 목록. 열: No. / G2T No. / 제목 / 구분(예: "SRS 연결 예외 · 중분류 [Sanity Check]", "통합 테스트")
   - 마지막 `축약어` 시트: `feature_alias` 목록(정식 명칭 / 축약어 / 해당 TC 수). 축약어 추가 요청 시 `config.json`만 갱신
-  - 시트 이름은 `번호. 이름` 형식으로 통일 (1. SRS 미연결 / 2-A. 분류 오류 / 2-B. 명칭 불일치 / 2-C. 형식 오류 / 2-D. 분류 1개 / 2-F. SRS 계층 없음 / 3. SRS 다중 연결 / 4. 작성 중 TestCase / 5. 검토 제외 TestCase / 축약어)
-  - 2-A~2-F 시트 열: No. / G2T No. / 현재 제목 / 추천 제목(`[AC Gen2][Feature][Epic] Summary`, 약칭 적용) / 현재 제목 대분류 / 현재 제목 중분류 (기대값과 다를 때만 빨간색) / 연결 AGSRS
+  - 시트 이름은 `번호. 이름` 형식으로 통일 (1. SRS 미연결 / 2-A. 분류 오류 / 2-B. 명칭 불일치 / 2-C. 형식 오류 / 2-D. 제목 오류 / 2-E. SRS 자체 오류 / 3. SRS 연결 오류 / 4. 작성 중 TestCase / 5. 검토 제외 TestCase / 축약어)
+  - 2-A~2-E 시트 열: No. / G2T No. / 현재 제목 / 추천 제목(`[AC Gen2][Feature][Epic] Summary`, 약칭 적용) / 현재 제목 대분류 / 현재 제목 중분류 (기대값과 다를 때만 빨간색) / 연결 AGSRS
 - `latest/YYYYMMDD_G2T_검토결과.csv`
 - 파일명 prefix는 실행일(KST). 이전 날짜 파일은 삭제되고, 전날과 결과가 같으면 날짜만 갱신 (요약 시트 `전일 대비` 행과 커밋 메시지에 `변경 없음`/`변경 N건`)
 - `history/YYYY-MM-DD.json` (일별 스냅샷), `history/trend.csv` (분류별 건수 추이)

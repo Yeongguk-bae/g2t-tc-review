@@ -21,9 +21,9 @@ CATS = {  # code: (label, sheet, is_problem)
     "A": ("2-A 다른 Feature/Epic으로 매핑", "2-A. 분류 오류", True),
     "B": ("2-B 명칭 불일치(약어/축약/오타)", "2-B. 명칭 불일치", True),
     "C": ("2-C 괄호 형식 오류", "2-C. 형식 오류", True),
-    "D": ("2-D [AC Gen2][xxxx] 형식(분류 1개)", "2-D. 분류 1개", True),
-    "F": ("2-F 연결 SRS의 Epic/Feature 없음", "2-F. SRS 계층 없음", True),
-    "M": ("3. SRS 다중 연결(1:1 위반)", "3. SRS 다중 연결", True),
+    "D": ("2-D [AC Gen2][xxxx] 형식(분류 1개)", "2-D. 제목 오류", True),
+    "F": ("2-E 연결 SRS의 Epic/Feature 없음", "2-E. SRS 자체 오류", True),
+    "M": ("3. SRS 다중 연결(1:1 위반)", "3. SRS 연결 오류", True),
     "X": ("SRS 연결 예외(대분류/중분류 예외)", None, False),
     "OK": ("정상 매칭", None, False),
 }
@@ -306,9 +306,9 @@ SUMMARY = {  # code: (표시 코드, 이름, 설명)
     "A": ("2-A", "분류 오류", "대분류/중분류가 다른 Feature/Epic을 가리킴"),
     "B": ("2-B", "명칭 불일치", "같은 항목이지만 띄어쓰기·약어·오타 등 표기 차이"),
     "C": ("2-C", "형식 오류", "[AC Gen2] 뒤 대괄호 구조가 깨짐"),
-    "D": ("2-D", "분류 1개", "[AC Gen2][xxxx] 형식 (대분류/중분류 중 하나 누락)"),
-    "F": ("2-F", "SRS 계층 없음", "연결 SRS에 상위 Epic/Feature 없음"),
-    "M": ("3", "SRS 다중 연결", "AGSRS 2개 이상 연결 (1:1 위반)"),
+    "D": ("2-D", "제목 오류", "[AC Gen2][xxxx] 형식 (대분류/중분류 중 하나 누락)"),
+    "F": ("2-E", "SRS 자체 오류", "연결 SRS에 상위 Epic/Feature 없음"),
+    "M": ("3", "SRS 연결 오류", "AGSRS 2개 이상 연결 (1:1 위반)"),
     "X": ("-", "SRS 연결 예외", exempt_desc() + " TC — SRS 연결 불필요 (검사 제외)"),
     "OK": ("-", "정상 매칭", "SRS 연결·제목 규칙 모두 충족"),
 }
@@ -552,10 +552,6 @@ def write_xlsx(items, notes, path, run_at, diff="", last=None, wip=(), integ=())
     finish(ws)
 
 
-    def info(f):
-        return [(f.get("status") or {}).get("name", ""), (f.get("assignee") or {}).get("displayName", ""),
-                kst_date(f.get("updated"))]
-
     ws = sheet(WIP_SHEET, ["No.", "G2T No.", "제목", "상태", "연결 AGSRS"], [6, 12, 70, 14, 16])
     prefix = CONFIG["srs_project"] + "-"
     for n, w in enumerate(wip, 1):
@@ -575,11 +571,11 @@ def write_xlsx(items, notes, path, run_at, diff="", last=None, wip=(), integ=())
             ws.cell(r, 5).font = Font(bold=True, color="C00000")
     finish(ws)
 
-    excl = [(i["k"], i["why"], i["title"], i.get("f", {})) for i in items if i["cat"] == "X"] \
-        + [(w["key"], "통합 테스트", w["fields"]["summary"].strip(), w["fields"]) for w in integ]
-    ws = sheet(EXCL_SHEET, ["No.", "G2T No.", "구분", "제목", "상태", "담당자", "최근 수정일"], [6, 12, 30, 70, 14, 14, 12])
-    for n, (k, why, title, f) in enumerate(excl, 1):
-        ws.append([n, None, why, title, *info(f)])
+    excl = [(i["k"], i["title"], i["why"]) for i in items if i["cat"] == "X"] \
+        + [(w["key"], w["fields"]["summary"].strip(), "통합 테스트") for w in integ]
+    ws = sheet(EXCL_SHEET, ["No.", "G2T No.", "제목", "구분"], [6, 12, 70, 30])
+    for n, (k, title, why) in enumerate(excl, 1):
+        ws.append([n, None, title, why])
         link(ws.cell(ws.max_row, 2), k)
     finish(ws)
 
