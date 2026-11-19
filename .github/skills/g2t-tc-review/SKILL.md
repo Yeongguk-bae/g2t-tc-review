@@ -14,9 +14,9 @@ description: G2T Embedded 테스트케이스(Jira Xray)의 SRS 연결 여부와 
 | 구분 | 조건 | 리포트 위치 |
 |---|---|---|
 | 공통 | 프로젝트 `G2T` · System = `Embedded` · 유형 = `Xray Test` · 레이블 `N/A` 아님 | – |
-| 검토 대상 | 공통 + 상태 = `TC_READY FOR EXECUTION` (통합 테스트 제외) | 1 ~ 3 시트 |
-| 작성 중 | 공통 + 상태 ≠ `TC_READY FOR EXECUTION` (통합 테스트 제외) | 4. 작성 중 TestCase |
-| 통합 테스트 | 공통 + 제목에 `INTERGRATION TEST` / `INTEGRATION TEST` | 5. 검토 제외 TestCase |
+| 검토 대상 | 공통 + 상태 = `TC_READY FOR EXECUTION` (통합 테스트 제외) | A ~ F 시트 |
+| 작성 중 | 공통 + 상태 ≠ `TC_READY FOR EXECUTION` (통합 테스트 제외) | 작성 중 TestCase |
+| 통합 테스트 | 공통 + 제목에 `INTERGRATION TEST` / `INTEGRATION TEST` | 검토 제외 TestCase |
 
 - **전체 TestCase** = 검토 대상 + 작성 중 + 통합 테스트
 - Embedded 여부는 **System 필드로만** 판단 (레이블 `Embedded` 누락은 허용)
@@ -44,26 +44,26 @@ description: G2T Embedded 테스트케이스(Jira Xray)의 SRS 연결 여부와 
 
 | 코드 | 분류 | 판정 기준 | 예시 |
 |---|---|---|---|
-| 1 | SRS 미연결 | TestCase에 SRS가 링크되지 않음 (비고: 링크 없음 / Defect만 연결 / 권한상 안 보이는 링크) | G2T-66 |
-| 2-A | 분류 오류 | TestCase와 SRS 미스매치 — 대분류·중분류가 **다른** Feature/Epic을 가리킴 | `[Remote Update]` → 기대 `[UniEP Update Adapter & Installed-Criteria Handling]` |
-| 2-B | 명칭 불일치 | 같은 항목이지만 띄어쓰기·약어·오타 등 표기 차이, 축약어 미사용 | `[Web HMI]` → `[WebHMI]`, `[Cloud and Mobile Communication]` → `[CMC]` |
-| 2-C | 형식 오류 | 제목 형식이 룰과 다른 경우 (대괄호 구조 깨짐, 분류 태그 1개 등) | `[AC Gen2][Web HMI] Summary` |
-| 2-D | SRS 자체 오류 | 연결 SRS에 상위 Epic/Feature가 없음 | – |
-| 3 | SRS 연결 오류 | SRS 중복 연결 — 서로 다른 SRS 2개 이상 (1:1 매칭 룰 위반) | – |
+| A | SRS 미연결 | TestCase에 SRS가 링크되지 않음 (비고: 링크 없음 / Defect만 연결 / 권한상 안 보이는 링크) | G2T-66 |
+| B | 분류 오류 | TestCase와 SRS 미스매치 — 대분류·중분류가 **다른** Feature/Epic을 가리킴 | `[Remote Update]` → 기대 `[UniEP Update Adapter & Installed-Criteria Handling]` |
+| C | 명칭 불일치 | 같은 항목이지만 띄어쓰기·약어·오타 등 표기 차이, 축약어 미사용 | `[Web HMI]` → `[WebHMI]`, `[Cloud and Mobile Communication]` → `[CMC]` |
+| D | 형식 오류 | 제목 형식이 룰과 다른 경우 (대괄호 구조 깨짐, 분류 태그 1개 등) | `[AC Gen2][Web HMI] Summary` |
+| E | SRS 자체 오류 | 연결 SRS에 상위 Epic/Feature가 없음 | – |
+| F | SRS 연결 오류 | SRS 중복 연결 — 서로 다른 SRS 2개 이상 (1:1 매칭 룰 위반) | – |
 | – | 정상 매칭 | 규칙 ①·② 모두 충족 | – |
 
-- 한 TC에 오류가 여러 개면 **모두 표시**하고 분류별로 중복 집계 (예: `2-C, 2-B`). `검토 필요` 합계는 TC 기준 중복 제외
-- 2-A / 2-B 구분: 태그가 기대값과 **같은 항목**으로 판단되면 2-B(약어 일치·단어 포함·유사도 ≥ 0.75), 아니면 2-A
-- 형식이 깨진 제목도 태그를 최대한 추출해 2-A/2-B 비교를 함께 수행
-- SRS가 2개 이상이면 제목과 가장 잘 맞는 SRS 기준으로 2-A/2-B 판정
+- 한 TC에 오류가 여러 개면 **모두 표시**하고 분류별로 중복 집계 (예: `C, D`). `검토 필요` 합계는 TC 기준 중복 제외
+- B / C 구분: 태그가 기대값과 **같은 항목**으로 판단되면 C(약어 일치·단어 포함·유사도 ≥ 0.75), 아니면 B
+- 형식이 깨진 제목도 태그를 최대한 추출해 B/C 비교를 함께 수행
+- SRS가 2개 이상이면 제목과 가장 잘 맞는 SRS 기준으로 B/C 판정
 
 ## 4. 예외 (검토 제외)
 
 | 예외 | 조건 | 사유 | 리포트 표시 |
 |---|---|---|---|
-| SRS 연결 예외 · 중분류 | 중분류 = `Sanity Check` | SRS 연결 대상 아님 | 5. 검토 제외 TestCase |
-| SRS 연결 예외 · 대분류 | 대분류 = `Performance And Stability` | 비기능 성능 테스트 (SRS 없음) | 5. 검토 제외 TestCase |
-| 통합 테스트 | 제목에 `INTERGRATION TEST` / `INTEGRATION TEST` | 검토 대상 아님 (목록만 표시) | 5. 검토 제외 TestCase |
+| SRS 연결 예외 · 중분류 | 중분류 = `Sanity Check` | SRS 연결 대상 아님 | 검토 제외 TestCase |
+| SRS 연결 예외 · 대분류 | 대분류 = `Performance And Stability` | 비기능 성능 테스트 (SRS 없음) | 검토 제외 TestCase |
+| 통합 테스트 | 제목에 `INTERGRATION TEST` / `INTEGRATION TEST` | 검토 대상 아님 (목록만 표시) | 검토 제외 TestCase |
 | N/A 레이블 | 레이블에 `N/A` 포함 | 대상 아님 | 표시 안 함 |
 
 - SRS 연결 예외는 **SRS 링크가 없을 때만** 적용 (조건 비교 시 대소문자 무시)
@@ -73,9 +73,9 @@ description: G2T Embedded 테스트케이스(Jira Xray)의 SRS 연결 여부와 
 | 시트 | 내용 |
 |---|---|
 | 요약 | 핵심 지표(전체 / 검토 대상 / 정상 매칭 / 검토 필요 / 전일 대비), 분류별 현황, 검사 기준 |
-| 1. SRS 미연결 ~ 3. SRS 연결 오류 | 분류별 TC 목록 (현재 제목 / 추천 제목 / 불일치 태그 빨간색 / 연결 SRS) |
-| 4. 작성 중 TestCase | 제목 / 상태 / 연결 SRS (미연결은 빨간색) |
-| 5. 검토 제외 TestCase | 제목 / 구분 (SRS 연결 예외 · 통합 테스트) |
+| A. SRS 미연결 ~ F. SRS 연결 오류 | 분류별 TC 목록 (현재 제목 / 추천 제목 / 불일치 태그 빨간색 / 연결 SRS) |
+| 작성 중 TestCase | 제목 / 상태 / 연결 SRS (미연결은 빨간색) |
+| 검토 제외 TestCase | 제목 / 구분 (SRS 연결 예외 · 통합 테스트) |
 | 축약어 | 정식 명칭 / 축약어 / 해당 TC 수 |
 
 - 실행: 월~금 09:00 KST (한국 공휴일·회사 휴무일 제외)

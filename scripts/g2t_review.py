@@ -16,13 +16,13 @@ ROOT = Path(__file__).resolve().parent.parent
 CONFIG = json.loads((ROOT / "config.json").read_text(encoding="utf-8"))
 KST = dt.timezone(dt.timedelta(hours=9))
 
-CATS = {  # code: (label, sheet, is_problem)
-    "1": ("1. SRS 미연결", "1. SRS 미연결", True),
-    "A": ("2-A. 분류 오류", "2-A. 분류 오류", True),
-    "B": ("2-B. 명칭 불일치", "2-B. 명칭 불일치", True),
-    "C": ("2-C. 형식 오류", "2-C. 형식 오류", True),
-    "F": ("2-D. SRS 자체 오류", "2-D. SRS 자체 오류", True),
-    "M": ("3. SRS 연결 오류", "3. SRS 연결 오류", True),
+CATS = {  # 내부 code(이력 호환용): (label, sheet, is_problem) — 화면 표기는 A~F
+    "1": ("A. SRS 미연결", "A. SRS 미연결", True),
+    "A": ("B. 분류 오류", "B. 분류 오류", True),
+    "B": ("C. 명칭 불일치", "C. 명칭 불일치", True),
+    "C": ("D. 형식 오류", "D. 형식 오류", True),
+    "F": ("E. SRS 자체 오류", "E. SRS 자체 오류", True),
+    "M": ("F. SRS 연결 오류", "F. SRS 연결 오류", True),
     "X": ("SRS 연결 예외", None, False),
     "OK": ("정상 매칭", None, False),
 }
@@ -249,7 +249,7 @@ def browse(k):
     return f"{CONFIG['browse_base_url'].rstrip('/')}/browse/{k}"
 
 
-def short(c):  # "2-A 다른 ..." -> "2-A"
+def short(c):  # "B. 분류 오류" -> "B"
     return CATS[c][0].split()[0].rstrip(".")
 
 
@@ -301,12 +301,12 @@ def exempt_desc(md=False):  # "대분류 [Performance And Stability], 중분류 
 
 
 SUMMARY = {  # code: (표시 코드, 이름, 설명)
-    "1": ("1", "SRS 미연결", "TestCase에 SRS가 링크되지 않음"),
-    "A": ("2-A", "분류 오류", "TestCase와 SRS 미스매치 (대분류/중분류가 다른 Feature/Epic)"),
-    "B": ("2-B", "명칭 불일치", "같은 항목이지만 띄어쓰기·약어·오타 등 표기 차이"),
-    "C": ("2-C", "형식 오류", "제목 형식이 룰과 다른 경우"),
-    "F": ("2-D", "SRS 자체 오류", "연결 SRS에 상위 Epic/Feature 없음"),
-    "M": ("3", "SRS 연결 오류", "SRS 중복 연결 (1:1 매칭 룰 위반)"),
+    "1": ("A", "SRS 미연결", "TestCase에 SRS가 링크되지 않음"),
+    "A": ("B", "분류 오류", "TestCase와 SRS 미스매치 (대분류/중분류가 다른 Feature/Epic)"),
+    "B": ("C", "명칭 불일치", "같은 항목이지만 띄어쓰기·약어·오타 등 표기 차이"),
+    "C": ("D", "형식 오류", "제목 형식이 룰과 다른 경우"),
+    "F": ("E", "SRS 자체 오류", "연결 SRS에 상위 Epic/Feature 없음"),
+    "M": ("F", "SRS 연결 오류", "SRS 중복 연결 (1:1 매칭 룰 위반)"),
     "X": ("-", "SRS 연결 예외", exempt_desc() + " TC — SRS 연결 불필요 (검사 제외)"),
     "OK": ("-", "정상 매칭", "SRS 연결·제목 규칙 모두 충족"),
 }
@@ -465,8 +465,8 @@ def summary_sheet(S, items, by, n_problem, notes, run_at, diff, last, wip=(), in
 XLSX_NAME, CSV_NAME = "G2T_Embedded_TC_검토결과.xlsx", "G2T_검토결과.csv"
 
 
-WIP_SHEET = "4. 작성 중 TestCase"
-EXCL_SHEET = "5. 검토 제외 TestCase"
+WIP_SHEET = "작성 중 TestCase"
+EXCL_SHEET = "검토 제외 TestCase"
 
 
 def kst_date(ts):  # "2026-11-18T17:58:06.973-0800" -> "2026-11-19"
@@ -582,7 +582,7 @@ def write_xlsx(items, notes, path, run_at, diff="", last=None, wip=(), integ=())
         ws.append([n, "대분류", full, short, sum(1 for i in items if i.get("F") == short)])
     finish(ws)
     ws.append([])
-    ws.append(["※ 제목에는 축약어만 사용 (정식 명칭·다른 표기는 2-B). 축약어는 대소문자까지 정확히 일치해야 함. "
+    ws.append(["※ 제목에는 축약어만 사용 (정식 명칭·다른 표기는 C. 명칭 불일치). 축약어는 대소문자까지 정확히 일치해야 함. "
                "축약어 추가/변경은 config.json의 feature_alias에서 관리"])
     wb.save(path)
 
