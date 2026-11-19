@@ -1,5 +1,5 @@
 {
-  "jira_base_url": "https://my.desk.qcells.com",
+  "jira_base_url": "https://growingenergylabs.atlassian.net",
   "browse_base_url": "https://my.desk.qcells.com",
   "jql": "project = G2T AND cf[13867] = Embedded AND labels = Embedded AND status = \"TC_READY FOR EXECUTION\"",
   "srs_project": "AGSRS",

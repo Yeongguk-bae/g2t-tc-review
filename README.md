@@ -18,7 +18,7 @@
 1. https://id.atlassian.com/manage-profile/security/api-tokens 에서 API 토큰 발급
 2. 저장소 Settings → Secrets and variables → Actions
    - Secrets: `JIRA_EMAIL`(Jira 로그인 이메일), `JIRA_API_TOKEN`
-   - (선택) Variables: `JIRA_BASE_URL` — 기본값 `https://my.desk.qcells.com` 으로 접속이 안 되면 `https://<사이트>.atlassian.net` 지정
+   - (선택) Variables: `JIRA_BASE_URL` — 기본값은 config.json의 `https://growingenergylabs.atlassian.net` (변경이 필요할 때만 지정)
 3. GitHub Settings → Notifications 에서 Issues 메일 알림이 켜져 있는지 확인
 
 ## 검토 규칙
