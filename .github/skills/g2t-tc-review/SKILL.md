@@ -13,7 +13,7 @@ description: G2T Embedded 테스트케이스(Jira Xray)의 SRS(AGSRS) 연결 여
 2. **제목 규칙** `[AC Gen2][대분류][중분류] Summary`
    - 대분류 = 연결된 AGSRS Story의 상위 **Feature** 제목, 중분류 = 상위 **Epic** 제목 (앞의 `[SysRS][SIDxxxx]` 태그는 제거 후 비교)
    - Feature 약칭: `config.json`의 `feature_alias`에 정의된 Feature는 제목에 약칭을 써야 함 (예: `Cloud and Mobile Communication` → `CMC`). 정식 명칭을 쓰면 2-B
-   - 연결 SRS가 여러 개면 그중 하나라도 일치하면 정상
+3. **SRS 1:1 연결**: TC 하나는 AGSRS 하나에만 연결되어야 함 (AGSRS 하나에 여러 TC는 허용). 2개 이상 연결되면 `3. SRS 다중 연결`로 표시하고, 제목 검사는 가장 잘 맞는 SRS 기준으로 수행
 
 한 TC에 오류가 여러 개면 **모두** 표시하고 각 분류에 중복 집계한다 (예: 괄호 형식 오류 + 중분류 명칭 불일치 → `2-C, 2-B`). 괄호가 깨진 제목도 태그를 최대한 추출해 Feature/Epic 비교를 수행한다. 요약/리포트에는 `문제 TC (중복 제외)` 건수를 함께 표시.
 
@@ -25,6 +25,7 @@ description: G2T Embedded 테스트케이스(Jira Xray)의 SRS(AGSRS) 연결 여
 | C | 괄호 형식 오류 | `[AC Gen2]` 뒤 대괄호 구조가 깨짐 |
 | D | 분류 1개 | `[AC Gen2][xxxx] Summary` (태그가 Feature/Epic 어느 쪽과도 안 맞으면 A/B 추가) |
 | F | SRS 계층 없음 | 연결 SRS에 Epic/Feature 부모 없음 |
+| M | 3. SRS 다중 연결 | 서로 다른 AGSRS 2개 이상 연결 (1:1 위반) |
 | E | 표기 차이(참고) | 대소문자·띄어쓰기·쉼표만 다름 (`&`, `/` 차이는 B) |
 | OK | 정상 | 완전 일치 |
 

@@ -23,6 +23,7 @@ CATS = {  # code: (label, sheet, is_problem)
     "C": ("2-C 괄호 형식 오류", "2C_형식오류", True),
     "D": ("2-D [AC Gen2][xxxx] 형식(분류 1개)", "2D_분류1개", True),
     "F": ("2-F 연결 SRS의 Epic/Feature 없음", "2F_SRS계층없음", True),
+    "M": ("3. SRS 다중 연결(1:1 위반)", "3_SRS다중연결", True),
     "E": ("2-E 대소문자/띄어쓰기만 다름(참고)", "2E_표기차이(참고)", False),
     "OK": ("정상", None, False),
 }
@@ -93,7 +94,7 @@ TITLE1 = re.compile(r"^\s*\[AC GEN2\]\s*\[([^\]]*)\]\s*(?!\[)(.*)$", re.I)
 # 괄호가 깨진 제목에서도 태그를 최대한 추출 (예: "[AC Gen2]Feature][Epic] Summary")
 LOOSE2 = re.compile(r"^\s*\[?\s*AC\s*GEN\s*2\s*\]?\s*\[?([^\[\]]+)\]\s*\[?([^\[\]]+)\]\s*(.*)$", re.I)
 LOOSE1 = re.compile(r"^\s*\[?\s*AC\s*GEN\s*2\s*\]?\s*\[?([^\[\]]+)\]\s*(.*)$", re.I)
-SEVERITY = ["1", "A", "F", "C", "D", "B", "E"]  # 대표 분류 우선순위
+SEVERITY = ["1", "M", "A", "F", "C", "D", "B", "E"]  # 대표 분류 우선순위
 WEIGHT = {"A": 5, "F": 4, "B": 2, "E": 1}  # SRS가 여러 개일 때 가장 잘 맞는 SRS 선택용
 STOP = {"and", "the", "of", "from", "for", "with", "to"}
 
@@ -164,6 +165,11 @@ def analyze(raw):
             r = evaluate(title, key, srs)
             if best is None or score(r) < score(best):
                 best = r
+        srs_keys = list(dict.fromkeys(key for _, key in srs_links))
+        if len(srs_keys) > 1:  # TC : SRS = N : 1 이어야 함
+            best["cats"] = sorted(set(best["cats"]) - {"OK"} | {"M"}, key=SEVERITY.index)
+            best["cat"] = best["cats"][0]
+            best["srs_all"] = ", ".join(srs_keys)
         items.append({**base, **best})
     items.sort(key=lambda i: int(i["k"].split("-")[1]))
     return items, notes
@@ -255,7 +261,7 @@ def write_csv(items, path):
         w = csv.writer(f)
         w.writerow(H)
         for i in items:
-            w.writerow([" / ".join(CATS[c][0] for c in i["cats"]), i["k"], i["title"], i.get("srs", ""), i.get("t1", ""), i.get("F", ""),
+            w.writerow([" / ".join(CATS[c][0] for c in i["cats"]), i["k"], i["title"], i.get("srs_all") or i.get("srs", ""), i.get("t1", ""), i.get("F", ""),
                         i.get("t2", ""), i.get("E", ""), i.get("bad") or i.get("sub", "")])
 
 
@@ -357,6 +363,14 @@ def write_xlsx(items, notes, path, run_at):
                 if "중분류" in i["bad"]:
                     ws.cell(r, 8).fill = RED
         finish(ws)
+
+    ws = sheet(CATS["M"][1], ["No", "G2T", "제목", "연결된 AGSRS (전체)", "제목 검사에 사용한 AGSRS", "다른 오류"],
+               [6, 12, 80, 30, 16, 14])
+    for n, i in enumerate(by["M"], 1):
+        ws.append([n, None, i["title"], i["srs_all"], None, labels([c for c in i["cats"] if c != "M"])])
+        link(ws.cell(ws.max_row, 2), i["k"])
+        link(ws.cell(ws.max_row, 5), i["srs"])
+    finish(ws)
 
     ws = sheet("전체", ["No", "G2T", "제목", "연결 AGSRS", "판정", "기대 대분류 (Feature)", "기대 중분류 (Epic)"],
                [6, 12, 80, 12, 30, 30, 38])
