@@ -276,7 +276,7 @@
 정상,G2T-2402,"[AC Gen2][Software Update Lifecycle, Recovery & Audit Management][READY_TO_INSTALL & Maintenance-Gated Install] Maintenance Window & Install Gate",AGSRS-574,"Software Update Lifecycle, Recovery & Audit Management","Software Update Lifecycle, Recovery & Audit Management",READY_TO_INSTALL & Maintenance-Gated Install,READY_TO_INSTALL & Maintenance-Gated Install,
 1. SRS 미연결,G2T-2403,[AC GEN2][Energy Control][Integration Of Energy Schedule in DB] Integration of Energy Schedule in DB,,,,,,링크 없음
 정상,G2T-2404,[AC GEN2][WebHMI][SW Update feature] Web-HMI Update Execution & Status Integration,AGSRS-474,WebHMI,WebHMI,SW Update feature,SW Update feature,
-2-A 다른 Feature/Epic으로 매핑,G2T-2405,[AC GEN2][Web HMI][Web HMI Update] Web-HMI Software Update Progress & Result Display,AGSRS-526,Web HMI,WebHMI,Web HMI Update,SW Update feature,중분류
+정상,G2T-2405,[AC GEN2][WebHMI][SW Update feature] Web-HMI Software Update Progress & Result Display,AGSRS-526,WebHMI,WebHMI,SW Update feature,SW Update feature,
 2-E 대소문자/띄어쓰기만 다름(참고),G2T-2406,[AC GEN2][Log][Automatic File Deletion] 2.5GB 상한 시의 system log file 생성 가드,AGSRS-664,Log,Log,Automatic File Deletion,Automatic file deletion,
 1. SRS 미연결,G2T-2407,[AC GEN2][Energy Control][TOU Support] TOU Seasonal 날짜 설정 방식 개선,,,,,,권한 밖 링크만 존재
 정상,G2T-2408,[AC GEN2][Unified Edge Platform][System Log] OLD ID의 journal 폴더 삭제 기능 추가,AGSRS-319,Unified Edge Platform,Unified Edge Platform,System Log,System Log,
@@ -366,7 +366,7 @@
 1. SRS 미연결,G2T-2635,[AC GEN2][Energy Control][Power Control] Operation] CHARGE_FROM_SOLAR 동작 확인,,,,,,링크 없음
 1. SRS 미연결,G2T-2636,[AC GEN2][Energy Control][Power Control] Operation CHARGE_FROM_SOLAR_AND_GRID 동작 확인,,,,,,링크 없음
 2-E 대소문자/띄어쓰기만 다름(참고),G2T-2637,[AC GEN2][Web HMI][Real-time Device Monitoring] Device Versions 확인,AGSRS-507,Web HMI,WebHMI,Real-time Device Monitoring,Real-time device monitoring,
-2-A 다른 Feature/Epic으로 매핑,G2T-2638,[AC GEN2][Log][Log Policy] BMS Operation 로그 관리 정책 확인,AGSRS-509,Log,Log,Log Policy,External device log data collection,중분류
+정상,G2T-2638,[AC GEN2][Log][External device log data collection] BMS Operation 로그 관리 정책 확인,AGSRS-509,Log,Log,External device log data collection,External device log data collection,
 2-A 다른 Feature/Epic으로 매핑,G2T-2639,[AC GEN2][Log][Log Policy] BMS Fault 로그 관리 정책 확인,AGSRS-509,Log,Log,Log Policy,External device log data collection,중분류
 2-A 다른 Feature/Epic으로 매핑,G2T-2640,[AC GEN2][Log][Log Policy] BMS Monitoring 로그 관리 정책 확인,AGSRS-509,Log,Log,Log Policy,External device log data collection,중분류
 2-A 다른 Feature/Epic으로 매핑,G2T-2641,[AC GEN2][Log][Log Policy] BMS Lifecycle 로그 관리 정책 확인,AGSRS-509,Log,Log,Log Policy,External device log data collection,중분류
