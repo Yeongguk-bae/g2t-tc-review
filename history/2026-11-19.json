@@ -1,15 +1,15 @@
 {
  "date": "2026-11-19",
- "generated_at": "2026-11-19T13:24:42.277071+09:00",
+ "generated_at": "2026-11-19T13:50:35.110498+09:00",
  "counts": {
   "1": 54,
-  "A": 28,
-  "B": 49,
+  "A": 25,
+  "B": 20,
   "C": 0,
   "D": 0,
   "F": 0,
-  "E": 115,
-  "OK": 159,
+  "E": 119,
+  "OK": 187,
   "total": 405
  },
  "items": {
@@ -166,7 +166,7 @@
    "title": "[AC GEN2][Unified Edge Platform][Azure communication] Blob Storage 업로드 (N/A)"
   },
   "G2T-52": {
-   "cat": "OK",
+   "cat": "B",
    "title": "[AC GEN2][Cloud and Mobile Communication][Update the data from Cloud] ACR 인증 정보 수신 및 업데이트 데이터 전달"
   },
   "G2T-53": {
@@ -450,8 +450,8 @@
    "title": "[AC GEN2][WebHMI][Configuration-Basic power control] Basic Energy Policy Operation 지원"
   },
   "G2T-153": {
-   "cat": "B",
-   "title": "[AC GEN2][External Interface][MCU Configuration & Control] MCU Initialize Sequence"
+   "cat": "OK",
+   "title": "[AC GEN2][External Interface][MCU configuration/control/monitoring] MCU Initialize Sequence"
   },
   "G2T-154": {
    "cat": "E",
@@ -542,7 +542,7 @@
    "title": "[AC GEN2][System][System Service] Logging"
   },
   "G2T-367": {
-   "cat": "B",
+   "cat": "OK",
    "title": "[AC GEN2][CMC][Site Control From Cloud] 서버 기반 에너지 운영 모드 변경 명령 처리"
   },
   "G2T-368": {
@@ -658,8 +658,8 @@
    "title": "[AC GEN2][Software Update Lifecycle, Recovery & Audit Management][PCS/BMS/BPU/CBOX Update, Backup & Recovery] BMS 업데이트 지원"
   },
   "G2T-531": {
-   "cat": "B",
-   "title": "[AC Gen2][Software Update Lifecycle, Recovery & Audit Management][Site Update Orchestration, State & Recovery] 복구용 펌웨어 이미지 저장"
+   "cat": "OK",
+   "title": "[AC Gen2][Software Update Lifecycle, Recovery & Audit Management][Site Update Orchestration, State & Recovery Process] 복구용 펌웨어 이미지 저장"
   },
   "G2T-545": {
    "cat": "OK",
@@ -698,32 +698,32 @@
    "title": "[AC Gen2][Software Update Lifecycle, Recovery & Audit Management][USB Offline, Secure Rescue Update] Field USB 업데이트 지원 (업데이트 실패 Case)"
   },
   "G2T-891": {
-   "cat": "A",
-   "title": "[AC GEN2][Performance And Stability][Software Update Speed] Software Update Speed"
+   "cat": "OK",
+   "title": "[AC GEN2][Performance and Stability][Software Update Performance & Time Budget] Software Update Speed"
   },
   "G2T-892": {
-   "cat": "B",
-   "title": "[AC Gen2][Software Update Lifecycle, Recovery & Audit Management][Common Update Logging, Result, History] Update History 누적 생성 검증"
+   "cat": "OK",
+   "title": "[AC Gen2][Software Update Lifecycle, Recovery & Audit Management][Common Update Logging, Result, History & Diagnostics Sink] Update History 누적 생성 검증"
   },
   "G2T-893": {
-   "cat": "B",
-   "title": "[AC Gen2][Software Update Lifecycle, Recovery & Audit Management][Common Update Logging, Result, History] A/B 파티션 이력 기록 검증"
+   "cat": "OK",
+   "title": "[AC Gen2][Software Update Lifecycle, Recovery & Audit Management][Common Update Logging, Result, History & Diagnostics Sink] A/B 파티션 이력 기록 검증"
   },
   "G2T-906": {
-   "cat": "B",
-   "title": "[AC Gen2][Software Update Lifecycle, Recovery & Audit Management][Common Update Logging, Result, History] Update History 생성 및 관리"
+   "cat": "OK",
+   "title": "[AC Gen2][Software Update Lifecycle, Recovery & Audit Management][Common Update Logging, Result, History & Diagnostics Sink] Update History 생성 및 관리"
   },
   "G2T-907": {
-   "cat": "B",
-   "title": "[AC Gen2][Software Update Lifecycle, Recovery & Audit Management][Common Update Logging, Result, History] last_update.info 생성 및 관리"
+   "cat": "OK",
+   "title": "[AC Gen2][Software Update Lifecycle, Recovery & Audit Management][Common Update Logging, Result, History & Diagnostics Sink] last_update.info 생성 및 관리"
   },
   "G2T-916": {
-   "cat": "B",
-   "title": "[AC Gen2][Software Update Lifecycle, Recovery & Audit Management][Common Update Logging, Result, History] 정상 배치 업데이트 결과 기록 검증"
+   "cat": "OK",
+   "title": "[AC Gen2][Software Update Lifecycle, Recovery & Audit Management][Common Update Logging, Result, History & Diagnostics Sink] 정상 배치 업데이트 결과 기록 검증"
   },
   "G2T-917": {
-   "cat": "B",
-   "title": "[AC Gen2][Software Update Lifecycle, Recovery & Audit Management][Common Update Logging, Result, History] 부분 실패 결과 기록 검증"
+   "cat": "OK",
+   "title": "[AC Gen2][Software Update Lifecycle, Recovery & Audit Management][Common Update Logging, Result, History & Diagnostics Sink] 부분 실패 결과 기록 검증"
   },
   "G2T-1417": {
    "cat": "OK",
@@ -782,27 +782,27 @@
    "title": "[AC GEN2][Log][System Monitoring & Reporting] 웹 강제 업로드"
   },
   "G2T-1455": {
-   "cat": "B",
+   "cat": "E",
    "title": "[AC GEN2][CMC][Setting From Cloud] 서버 간 Configuration & RegisterMap 송/수신 처리"
   },
   "G2T-1456": {
-   "cat": "A",
-   "title": "[AC GEN2][Log][Generate The Error Code] Generate the Error Code"
+   "cat": "OK",
+   "title": "[AC GEN2][Diagnosis][Diagnostic Monitor] Generate the Error Code"
   },
   "G2T-1457": {
-   "cat": "A",
-   "title": "[AC GEN2][Log][Generate The Error Code] Error Code Cloud 전송"
+   "cat": "OK",
+   "title": "[AC GEN2][Diagnosis][Diagnostic Monitor] Error Code Cloud 전송"
   },
   "G2T-1458": {
-   "cat": "B",
+   "cat": "OK",
    "title": "[AC GEN2][CMC][Site Control From Cloud] PCS Protection 해제 명령 수신 및 실행"
   },
   "G2T-1459": {
-   "cat": "B",
+   "cat": "OK",
    "title": "[AC GEN2][CMC][Site Control From Cloud] BMS Protection 해제 명령 수신 및 실행"
   },
   "G2T-1460": {
-   "cat": "B",
+   "cat": "OK",
    "title": "[AC GEN2][CMC][Site Control From Cloud]  IRD Clear 명령 수신 및 실행"
   },
   "G2T-1464": {
@@ -818,28 +818,28 @@
    "title": "[AC Gen2][Software Update Lifecycle, Recovery & Audit Management][Site Update Trigger & Request Contract] ADU Trigger 중복/재시도 처리"
   },
   "G2T-1819": {
-   "cat": "B",
-   "title": "[AC Gen2][Software Update Lifecycle, Recovery & Audit Management][Site Update Orchestration, State & Recovery] Download, Batch & Device Update State Model Definition"
+   "cat": "OK",
+   "title": "[AC Gen2][Software Update Lifecycle, Recovery & Audit Management][Site Update Orchestration, State & Recovery Process] Download, Batch & Device Update State Model Definition"
   },
   "G2T-1820": {
    "cat": "OK",
    "title": "[AC GEN2][Software Update Lifecycle, Recovery & Audit Management][Site Update Trigger & Request Contract] Swu 파일 업데이트 확인"
   },
   "G2T-1821": {
-   "cat": "B",
-   "title": "[AC Gen2][Software Update Lifecycle, Recovery & Audit Management][Site Update Orchestration, State & Recovery] 일괄 SWU 업데이트 순서 및 Continue-on-fail"
+   "cat": "OK",
+   "title": "[AC Gen2][Software Update Lifecycle, Recovery & Audit Management][Site Update Orchestration, State & Recovery Process] 일괄 SWU 업데이트 순서 및 Continue-on-fail"
   },
   "G2T-1822": {
-   "cat": "B",
-   "title": "[AC GEN2][Software Update Lifecycle, Recovery & Audit Management][Site Update Orchestration, State & Recovery] Update History Record, Session Metadata & Restart Recovery Policy"
+   "cat": "OK",
+   "title": "[AC GEN2][Software Update Lifecycle, Recovery & Audit Management][Site Update Orchestration, State & Recovery Process] Update History Record, Session Metadata & Restart Recovery Policy"
   },
   "G2T-1952": {
-   "cat": "B",
+   "cat": "OK",
    "title": "[AC GEN2][CMC][Site Control From Cloud] 서버 재부팅 명령 수신 후 안전 종료 및 재시작"
   },
   "G2T-1953": {
    "cat": "A",
-   "title": "[AC GEN2][CMC][Site Control From Cloud] 서버를 통한 Setting 동작 처리"
+   "title": "[AC GEN2][Cloud and Mobile][Setting from Cloud] 서버를 통한 Setting 동작 처리"
   },
   "G2T-1955": {
    "cat": "OK",
@@ -854,11 +854,11 @@
    "title": "[AC GEN2][External Interface][PCS Configuration/Control/Monitoring] 외부 LED 기능 지원"
   },
   "G2T-1958": {
-   "cat": "B",
+   "cat": "OK",
    "title": "[AC GEN2][CMC][Site Control From Cloud] 실시간 에너지 모니터링 요청 처리 및 상태 응답"
   },
   "G2T-1959": {
-   "cat": "B",
+   "cat": "OK",
    "title": "[AC GEN2][CMC][Site Control From Cloud] Engineer Mode 수동 제어 명령 처리"
   },
   "G2T-1960": {
@@ -878,11 +878,11 @@
    "title": "[AC GEN2][Unified Edge Platform][Flexible Connectivity] Connection status Report"
   },
   "G2T-1964": {
-   "cat": "B",
+   "cat": "E",
    "title": "[AC GEN2][CMC][Device Information Synchronization With Server] Device Info 서버 동기화"
   },
   "G2T-1965": {
-   "cat": "B",
+   "cat": "E",
    "title": "[AC GEN2][CMC][Periodic Telemetry Data Upload to Server] Telemetry feature for Azure"
   },
   "G2T-1966": {
@@ -898,7 +898,7 @@
    "title": "[AC GEN2][Web HMI][Basic Installation & Settings] Basic Setting 확인"
   },
   "G2T-1969": {
-   "cat": "B",
+   "cat": "OK",
    "title": "[AC GEN2][CMC][Site Control From Cloud] 서버로의 로그 업로드 명령 처리 (Hubstub)"
   },
   "G2T-2048": {
@@ -918,12 +918,12 @@
    "title": "[AC GEN2][Software Update Lifecycle, Recovery & Audit Management][Site Update Trigger & Request] Concurrent Execution Lock & Single-Instance Guarantee"
   },
   "G2T-2133": {
-   "cat": "B",
-   "title": "[AC GEN2][Software Update Lifecycle, Recovery & Audit Management][Site Update Orchestration, State & Recovery] Update Lifecycle MQTT Notification & Progress Broadcasting (Success Case)"
+   "cat": "OK",
+   "title": "[AC GEN2][Software Update Lifecycle, Recovery & Audit Management][Site Update Orchestration, State & Recovery Process] Update Lifecycle MQTT Notification & Progress Broadcasting (Success Case)"
   },
   "G2T-2134": {
-   "cat": "B",
-   "title": "[AC GEN2][Software Update Lifecycle, Recovery & Audit Management][Site Update Orchestration, State & Recovery] Update Lifecycle MQTT Notification & Progress Broadcasting (Fail Case)"
+   "cat": "OK",
+   "title": "[AC GEN2][Software Update Lifecycle, Recovery & Audit Management][Site Update Orchestration, State & Recovery Process] Update Lifecycle MQTT Notification & Progress Broadcasting (Fail Case)"
   },
   "G2T-2135": {
    "cat": "OK",
@@ -934,16 +934,16 @@
    "title": "[AC GEN2][Software Update Lifecycle, Recovery & Audit Management][Remote Update Download, Resume & Install Policy] ADU Agent Event Monitoring"
   },
   "G2T-2264": {
-   "cat": "B",
-   "title": "[AC GEN2][Software Update Lifecycle, Recovery & Audit Management][Site Update Orchestration, State & Recovery] Batch SWU Input Validation, Priority Sorting & Continue-on-Fail Policy"
+   "cat": "OK",
+   "title": "[AC GEN2][Software Update Lifecycle, Recovery & Audit Management][Site Update Orchestration, State & Recovery Process] Batch SWU Input Validation, Priority Sorting & Continue-on-Fail Policy"
   },
   "G2T-2265": {
    "cat": "B",
    "title": "[AC GEN2][Software Update Lifecycle, Recovery & Audit Management][PCS, BMS, BPU, CBOX Update, Backup & Recovery] CBOX Firmware Update & Manual Rollback"
   },
   "G2T-2266": {
-   "cat": "B",
-   "title": "[AC GEN2][Software Update Lifecycle, Recovery & Audit Management][Site Update Orchestration, State & Recovery] SWUpdate CLI Execution Chain, Completion Judgment & Failure Handling"
+   "cat": "OK",
+   "title": "[AC GEN2][Software Update Lifecycle, Recovery & Audit Management][Site Update Orchestration, State & Recovery Process] SWUpdate CLI Execution Chain, Completion Judgment & Failure Handling"
   },
   "G2T-2317": {
    "cat": "OK",
@@ -1030,7 +1030,7 @@
    "title": "[AC GEN2][Log][Upload With Data Traffic Calculation] 한 달 후 로그 카운트 초기화"
   },
   "G2T-2380": {
-   "cat": "B",
+   "cat": "OK",
    "title": "[AC GEN2][CMC][Site Control From Cloud] 서버 및 엔지니어 원격 Engineer Page 접속 기능"
   },
   "G2T-2381": {
@@ -1062,7 +1062,7 @@
    "title": "[AC GEN2][Log][Automatic File Deletion] 보관 정책 초과 시 삭제"
   },
   "G2T-2390": {
-   "cat": "B",
+   "cat": "OK",
    "title": "[AC GEN2][CMC][Site Control From Cloud] Reverse SSH 기반 EMS 원격 접속 기능"
   },
   "G2T-2391": {
@@ -1078,7 +1078,7 @@
    "title": "[AC GEN2][Unified Edge Platform][DB Manager] Device info 테이블 생성"
   },
   "G2T-2394": {
-   "cat": "B",
+   "cat": "E",
    "title": "[AC GEN2][CMC][Update The Data from Cloud] UTC / Timezone 처리"
   },
   "G2T-2395": {
@@ -1154,7 +1154,7 @@
    "title": "[AC GEN2][System][Wireless Service] LTE Activation 로직 개선 추가"
   },
   "G2T-2413": {
-   "cat": "B",
+   "cat": "OK",
    "title": "[AC GEN2][CMC][Site Control From Cloud] Reverse SSH를 통한 WebHMI Page 접속 기능 추가"
   },
   "G2T-2414": {
