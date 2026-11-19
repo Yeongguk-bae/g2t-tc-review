@@ -422,7 +422,7 @@ def summary_sheet(S, items, by, n_problem, notes, run_at, diff, last, wip=(), in
     r += 2
     band(r, "검사 기준", height=20)
     rules = [
-        "검토 대상: System = Embedded인 Xray Test 중 TC_READY FOR EXECUTION 상태  (레이블 N/A 제외, [INTERGRATION TEST] 통합테스트는 검토 제외 시트)",
+        "검토 대상: TC_READY FOR EXECUTION 상태의 Embedded TestCase",
         "SRS 연결: TC는 AGSRS 1개에만 연결 (AGSRS 하나에 여러 TC는 허용)",
         "제목 형식: [AC Gen2][대분류][중분류] Summary  —  대분류 = 연결 AGSRS의 상위 Feature, 중분류 = 상위 Epic "
         "([SysRS][SIDxxxx] 접두어 제외)",
@@ -442,26 +442,19 @@ def summary_sheet(S, items, by, n_problem, notes, run_at, diff, last, wip=(), in
             r += 1
             put(r, 2, f"•  {k}: {t}", align=Alignment(indent=1), link=browse(k))
 
-    exempt = [i["k"] for i in by["X"]]
-    if exempt:
-        r += 2
-        put(r, 2, f"※ SRS 연결 예외: {exempt_desc()} "
-                  f"TC {len(exempt)}건은 SRS 미연결 집계에서 제외 — '{EXCL_SHEET}' 시트 참고",
-            align=Alignment(indent=1), link=f"#'{EXCL_SHEET}'!A1")
-        S.cell(r, 2).font = Font(size=10, color="0563C1", underline="single")
 
     need = max(text_width(S.cell(i, 5).value) for i in range(10, total_row + 1))  # 내용(E~H)이 한 줄에 들어가게
     if need + 3 > 13 * 4:
         S.column_dimensions["H"].width = 13 + need + 3 - 13 * 4
 
-    r += 1 if exempt else 2
-    put(r, 2, f"※ 작성 중인 TestCase {len(wip)}건(TC_READY FOR EXECUTION 이전 상태)은 검토 대상에서 제외 "
-              f"— '{WIP_SHEET}' 시트 참고", align=Alignment(indent=1), link=f"#'{WIP_SHEET}'!A1")
-    S.cell(r, 2).font = Font(size=10, color="0563C1", underline="single")
+    n_ex = len(by["X"])
     r += 1
-    put(r, 2, f"※ 통합 TestCase {len(integ)}건([INTERGRATION TEST])은 검토 대상에서 제외 "
-              f"— '{EXCL_SHEET}' 시트 참고", align=Alignment(indent=1), link=f"#'{EXCL_SHEET}'!A1")
-    S.cell(r, 2).font = Font(size=10, color="0563C1", underline="single")
+    for text, sheet in ((f"※ 작성 중 TestCase {len(wip)}건 — '{WIP_SHEET}' 시트 참고", WIP_SHEET),
+                        (f"※ 검토 제외 TestCase {n_ex + len(integ)}건 (SRS 연결 예외 {n_ex} + 통합 테스트 {len(integ)}) "
+                         f"— '{EXCL_SHEET}' 시트 참고", EXCL_SHEET)):
+        r += 1
+        put(r, 2, text, align=Alignment(indent=1), link=f"#'{sheet}'!A1")
+        S.cell(r, 2).font = Font(size=10, color="0563C1", underline="single")
 
     S.page_setup.orientation = "landscape"
     S.page_setup.fitToWidth, S.page_setup.fitToHeight = 1, 0

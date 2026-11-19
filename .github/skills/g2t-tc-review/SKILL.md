@@ -27,7 +27,7 @@ description: G2T Embedded 테스트케이스(Jira Xray)의 SRS(AGSRS) 연결 여
 | D | 분류 1개 | `[AC Gen2][xxxx] Summary` (태그가 Feature/Epic 어느 쪽과도 안 맞으면 A/B 추가) |
 | F | SRS 계층 없음 | 연결 SRS에 Epic/Feature 부모 없음 |
 | M | 3. SRS 다중 연결 | 서로 다른 AGSRS 2개 이상 연결 (1:1 위반) |
-| X | SRS 연결 예외 | 링크 없지만 대분류 태그가 `config.json` `srs_exempt_features`(예: `Performance And Stability`) 또는 중분류 태그가 `srs_exempt_epics`(예: `Sanity Check`)에 해당(대소문자 무시) → 문제 아님 (요약 표에는 넣지 않고 요약 시트 맨 아래 한 줄로 표시) |
+| X | SRS 연결 예외 | 링크 없지만 대분류 태그가 `config.json` `srs_exempt_features`(예: `Performance And Stability`) 또는 중분류 태그가 `srs_exempt_epics`(예: `Sanity Check`)에 해당(대소문자 무시) → 문제 아님 (요약 표에는 넣지 않고 `5. 검토 제외 TestCase` 시트에 표시. 요약 맨 아래에는 "작성 중 N건", "검토 제외 N건 (SRS 연결 예외 + 통합 테스트)" 두 줄만) |
 | OK | 정상 매칭 | 대소문자만 다르거나 완전 일치 |
 
 ## 실행 방법
