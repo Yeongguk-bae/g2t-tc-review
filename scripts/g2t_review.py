@@ -270,7 +270,7 @@ def jql_link(keys):
 
 
 def write_csv(items, path):
-    H = ["구분", "G2T", "제목", "연결 SRS", "제목 대분류", "기대 대분류(Feature)", "제목 중분류", "기대 중분류(Epic)", "불일치/비고"]
+    H = ["구분", "G2T No.", "제목", "연결 SRS", "제목 대분류", "기대 대분류(Feature)", "제목 중분류", "기대 중분류(Epic)", "불일치/비고"]
     with open(path, "w", newline="", encoding="utf-8-sig") as f:
         w = csv.writer(f)
         w.writerow(H)
@@ -521,14 +521,14 @@ def write_xlsx(items, notes, path, run_at, diff="", last=None, wip=(), integ=())
     S.title = "요약"
     summary_sheet(S, items, by, n_problem, notes, run_at, diff, last, wip, integ)
 
-    ws = sheet(CATS["1"][1], ["No", "G2T", "제목", "구분", "비고"], [6, 12, 80, 24, 40])
+    ws = sheet(CATS["1"][1], ["No.", "G2T No.", "제목", "구분", "비고"], [6, 12, 80, 24, 40])
     for n, i in enumerate(by["1"], 1):
         ws.append([n, None, i["title"], i["sub"], i["note"]])
         link(ws.cell(ws.max_row, 2), i["k"])
     finish(ws)
 
     for code in ["A", "B", "C", "F"]:
-        ws = sheet(CATS[code][1], ["No.", "G2T No.", "현재 제목", "추천 제목", "현재 제목 대분류", "현재 제목 중분류",
+        ws = sheet(CATS[code][1], ["No.", "G2T No.", "제목", "추천 제목", "제목 대분류", "제목 중분류",
                                    "연결 SRS"], [6, 12, 70, 70, 30, 38, 12])
         for n, i in enumerate(by[code], 1):
             ws.append([n, None, i["title"], i.get("rec", ""), i["t1"], i["t2"], None])
@@ -541,7 +541,7 @@ def write_xlsx(items, notes, path, run_at, diff="", last=None, wip=(), integ=())
                         ws.cell(r, col).fill = RED
         finish(ws)
 
-    ws = sheet(CATS["M"][1], ["No", "G2T", "제목", "연결된 SRS (전체)", "제목 검사에 사용한 SRS", "다른 오류"],
+    ws = sheet(CATS["M"][1], ["No.", "G2T No.", "제목", "연결 SRS", "제목 검사에 사용한 SRS", "다른 오류"],
                [6, 12, 80, 30, 16, 14])
     for n, i in enumerate(by["M"], 1):
         ws.append([n, None, i["title"], i["srs_all"], None, labels([c for c in i["cats"] if c != "M"])])
