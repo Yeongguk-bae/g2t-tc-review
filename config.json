@@ -12,5 +12,6 @@
     "Sanity Check"
   ],
   "extra_holidays": {},
-  "wip_jql": "project = G2T AND cf[13867] = Embedded AND issuetype = \"Xray Test\" AND (labels IS EMPTY OR labels NOT IN (\"N/A\")) AND summary !~ \"\\\"INTERGRATION TEST\\\"\" AND summary !~ \"\\\"INTEGRATION TEST\\\"\" AND status != \"TC_READY FOR EXECUTION\""
+  "wip_jql": "project = G2T AND cf[13867] = Embedded AND issuetype = \"Xray Test\" AND (labels IS EMPTY OR labels NOT IN (\"N/A\")) AND summary !~ \"\\\"INTERGRATION TEST\\\"\" AND summary !~ \"\\\"INTEGRATION TEST\\\"\" AND status != \"TC_READY FOR EXECUTION\"",
+  "integ_jql": "project = G2T AND cf[13867] = Embedded AND issuetype = \"Xray Test\" AND (labels IS EMPTY OR labels NOT IN (\"N/A\")) AND (summary ~ \"\\\"INTERGRATION TEST\\\"\" OR summary ~ \"\\\"INTEGRATION TEST\\\"\")"
 }

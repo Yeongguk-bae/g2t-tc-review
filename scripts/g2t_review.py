@@ -81,10 +81,12 @@ def fetch(cache_dir):
     srs = j.search(f"project = {CONFIG['srs_project']} ORDER BY key ASC", ["summary", "issuetype", "parent", "status"])
     wip = j.search(CONFIG["wip_jql"] + " ORDER BY key ASC", ["summary", "status", "assignee", "updated"]) \
         if CONFIG.get("wip_jql") else []
-    print(f"조회: TC {len(tcs)}건, AGSRS {len(srs)}건, 작성 중 TC {len(wip)}건")
+    integ = j.search(CONFIG["integ_jql"] + " ORDER BY key ASC", ["summary", "status", "assignee", "updated"]) \
+        if CONFIG.get("integ_jql") else []
+    print(f"조회: TC {len(tcs)}건, AGSRS {len(srs)}건, 작성 중 TC {len(wip)}건, 통합 TC {len(integ)}건")
     if not tcs or not srs:
         sys.exit("조회 결과가 0건입니다. 계정 권한(G2T/AGSRS 프로젝트 조회) 또는 JQL을 확인하세요. 결과는 저장하지 않습니다.")
-    raw = {"tcs": tcs, "jql_linked_keys": linked, "srs": srs, "wip": wip}
+    raw = {"tcs": tcs, "jql_linked_keys": linked, "srs": srs, "wip": wip, "integ": integ}
     cache_dir.mkdir(parents=True, exist_ok=True)
     (cache_dir / "raw.json").write_text(json.dumps(raw, ensure_ascii=False), encoding="utf-8")
     return raw
@@ -294,7 +296,7 @@ SUMMARY = {  # code: (표시 코드, 이름, 설명)
 }
 
 
-def summary_sheet(S, items, by, n_problem, notes, run_at, diff, last, wip=()):
+def summary_sheet(S, items, by, n_problem, notes, run_at, diff, last, wip=(), integ=()):
     from openpyxl.formatting.rule import DataBarRule
     from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
     from openpyxl.utils import get_column_letter
@@ -344,7 +346,7 @@ def summary_sheet(S, items, by, n_problem, notes, run_at, diff, last, wip=()):
     # 제목
     band(2, "G2T Embedded TC 검토 리포트", 16, height=34)
     wd = "월화수목금토일"[run_at.weekday()]
-    put(3, 2, f"기준 일시  {run_at:%Y-%m-%d}({wd}) {run_at:%H:%M} KST   ·   대상  System = Embedded, TC_READY FOR EXECUTION (레이블 N/A·통합테스트 제외)",
+    put(3, 2, f"기준 일시  {run_at:%Y-%m-%d}({wd}) {run_at:%H:%M} KST   ·   대상  System = Embedded, TC_READY FOR EXECUTION (레이블 N/A 제외, 통합테스트 별도)",
         Font(size=10, color=GRAY), align=Alignment(vertical="center", indent=1))
     put(3, last_col, "Jira 원본 목록 열기 ↗", align=Alignment(horizontal="right", vertical="center"),
         link=f"{CONFIG['browse_base_url'].rstrip('/')}/issues/?jql=" + urllib.parse.quote(CONFIG["jql"]))
@@ -364,7 +366,8 @@ def summary_sheet(S, items, by, n_problem, notes, run_at, diff, last, wip=()):
         change = ("±0" if not d else f"{'▲' if d > 0 else '▼'} {abs(d)}",
                   f"{last['date'][5:]} 대비 · 변경 TC {diff.split('변경 ')[-1]}")
         ccol = GRAY if not d else ("C00000" if d > 0 else "375623")
-    cards = [("전체 TestCase", total + len(wip), f"검토 대상 {total} + 작성 중 {len(wip)}", NAVY, "DEEAF6"),
+    cards = [("전체 TestCase", total + len(wip) + len(integ), f"검토 대상 {total} + 작성 중 {len(wip)} + 통합 {len(integ)}",
+              NAVY, "DEEAF6"),
              ("검토 대상 TestCase", total, "TC_READY FOR EXECUTION 상태", "2F5597", "EDF2F9"),
              ("SRS 정상 매칭", ok, f"검토 대상의 {pct(ok)}", "375623", "E2EFDA"),
              ("검토 필요", n_problem, f"검토 대상의 {pct(n_problem)} · 중복 제외", "C00000", "FCE4D6"),
@@ -402,7 +405,7 @@ def summary_sheet(S, items, by, n_problem, notes, run_at, diff, last, wip=()):
     S.conditional_formatting.add(f"I{first}:I{r - 1}", DataBarRule(start_type="num", start_value=0, end_type="num",
                                                                      end_value=total, color="9BC2E6"))
     d = n_problem - prev["problem_tcs"] if "problem_tcs" in prev else None
-    trow(r, [None, "검토 필요 합계", "중복 제외 (한 TC에 여러 오류가 있어도 1건)", n_problem, ratio(n_problem),
+    trow(r, [None, "검토 필요 합계", None, n_problem, ratio(n_problem),
              "-" if d is None else ("±0" if d == 0 else f"{'▲' if d > 0 else '▼'} {abs(d)}")], Font(bold=True), fill(LIGHT))
     S.cell(r, 11).font = Font(bold=True, color="A6A6A6" if not d else ("C00000" if d > 0 else "375623"))
     total_row = r
@@ -411,7 +414,7 @@ def summary_sheet(S, items, by, n_problem, notes, run_at, diff, last, wip=()):
     r += 2
     band(r, "검사 기준", height=20)
     rules = [
-        "검토 대상: System = Embedded인 Xray Test 중 TC_READY FOR EXECUTION 상태  (레이블 N/A, [INTERGRATION TEST] 통합테스트 제외)",
+        "검토 대상: System = Embedded인 Xray Test 중 TC_READY FOR EXECUTION 상태  (레이블 N/A 제외, [INTERGRATION TEST] 통합테스트는 별도 시트)",
         "SRS 연결: TC는 AGSRS 1개에만 연결 (AGSRS 하나에 여러 TC는 허용)",
         "제목 형식: [AC Gen2][대분류][중분류] Summary  —  대분류 = 연결 AGSRS의 상위 Feature, 중분류 = 상위 Epic "
         "([SysRS][SIDxxxx] 접두어 제외)",
@@ -447,6 +450,10 @@ def summary_sheet(S, items, by, n_problem, notes, run_at, diff, last, wip=()):
     put(r, 2, f"※ 작성 중인 TestCase {len(wip)}건(TC_READY FOR EXECUTION 이전 상태)은 검토 대상에서 제외 "
               f"— '{WIP_SHEET}' 시트 참고", align=Alignment(indent=1), link=f"#'{WIP_SHEET}'!A1")
     S.cell(r, 2).font = Font(size=10, color="0563C1", underline="single")
+    r += 1
+    put(r, 2, f"※ 통합 TestCase {len(integ)}건([INTERGRATION TEST])은 검토 대상에서 제외 "
+              f"— '{INTEG_SHEET}' 시트 참고", align=Alignment(indent=1), link=f"#'{INTEG_SHEET}'!A1")
+    S.cell(r, 2).font = Font(size=10, color="0563C1", underline="single")
 
     S.page_setup.orientation = "landscape"
     S.page_setup.fitToWidth, S.page_setup.fitToHeight = 1, 0
@@ -457,6 +464,7 @@ XLSX_NAME, CSV_NAME = "G2T_Embedded_TC_검토결과.xlsx", "G2T_검토결과.csv
 
 
 WIP_SHEET = "4. 작성 중 TestCase"
+INTEG_SHEET = "5. 통합 TestCase"
 
 
 def kst_date(ts):  # "2026-11-18T17:58:06.973-0800" -> "2026-11-19"
@@ -466,7 +474,7 @@ def kst_date(ts):  # "2026-11-18T17:58:06.973-0800" -> "2026-11-19"
         return (ts or "")[:10]
 
 
-def write_xlsx(items, notes, path, run_at, diff="", last=None, wip=()):
+def write_xlsx(items, notes, path, run_at, diff="", last=None, wip=(), integ=()):
     from openpyxl import Workbook
     from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
     from openpyxl.utils import get_column_letter
@@ -508,7 +516,7 @@ def write_xlsx(items, notes, path, run_at, diff="", last=None, wip=()):
     n_problem = sum(1 for i in items if PROBLEM & set(i["cats"]))
     S = wb.active
     S.title = "요약"
-    summary_sheet(S, items, by, n_problem, notes, run_at, diff, last, wip)
+    summary_sheet(S, items, by, n_problem, notes, run_at, diff, last, wip, integ)
 
     ws = sheet(CATS["1"][1], ["No", "G2T", "제목", "구분", "비고"], [6, 12, 80, 24, 40])
     for n, i in enumerate(by["1"], 1):
@@ -539,13 +547,14 @@ def write_xlsx(items, notes, path, run_at, diff="", last=None, wip=()):
     finish(ws)
 
 
-    ws = sheet(WIP_SHEET, ["No.", "G2T No.", "제목", "상태", "담당자", "최근 수정일"], [6, 12, 70, 14, 14, 12])
-    for n, w in enumerate(wip, 1):
-        f = w["fields"]
-        ws.append([n, None, f["summary"].strip(), f["status"]["name"], (f.get("assignee") or {}).get("displayName", ""),
-                   kst_date(f.get("updated"))])
-        link(ws.cell(ws.max_row, 2), w["key"])
-    finish(ws)
+    for name, rows in ((WIP_SHEET, wip), (INTEG_SHEET, integ)):
+        ws = sheet(name, ["No.", "G2T No.", "제목", "상태", "담당자", "최근 수정일"], [6, 12, 70, 14, 14, 12])
+        for n, w in enumerate(rows, 1):
+            f = w["fields"]
+            ws.append([n, None, f["summary"].strip(), f["status"]["name"],
+                       (f.get("assignee") or {}).get("displayName", ""), kst_date(f.get("updated"))])
+            link(ws.cell(ws.max_row, 2), w["key"])
+        finish(ws)
 
     ws = sheet("축약어", ["No.", "구분", "정식 명칭", "축약어 (제목에 사용)", "해당 TC 수"], [6, 12, 50, 22, 12])
     for n, (full, short) in enumerate(CONFIG.get("feature_alias", {}).items(), 1):
@@ -557,10 +566,11 @@ def write_xlsx(items, notes, path, run_at, diff="", last=None, wip=()):
     wb.save(path)
 
 
-def snapshot(items, run_at, wip=()):
+def snapshot(items, run_at, wip=(), integ=()):
     return {"date": run_at.strftime("%Y-%m-%d"), "generated_at": run_at.isoformat(),
             "counts": {c: sum(1 for i in items if c in i["cats"]) for c in CATS}
-                      | {"problem_tcs": sum(1 for i in items if PROBLEM & set(i["cats"])), "total": len(items), "wip": len(wip)},
+                      | {"problem_tcs": sum(1 for i in items if PROBLEM & set(i["cats"])), "total": len(items), "wip": len(wip),
+                         "integ": len(integ)},
             "items": {i["k"]: {"cat": i["cat"], "cats": i["cats"], "title": i["title"]} for i in items}}
 
 
@@ -568,7 +578,7 @@ def update_trend(path, snap):
     rows = []
     if path.exists():
         rows = [r for r in csv.DictReader(open(path, encoding="utf-8-sig")) if r["date"] != snap["date"]]
-    fields = [*CATS, "problem_tcs", "total", "wip"]
+    fields = [*CATS, "problem_tcs", "total", "wip", "integ"]
     rows.append({"date": snap["date"], **{c: snap["counts"][c] for c in fields}})
     with open(path, "w", newline="", encoding="utf-8-sig") as f:
         w = csv.DictWriter(f, fieldnames=["date", *fields], extrasaction="ignore")
@@ -603,6 +613,8 @@ def weekly_report(snap, prev, repo, sha, xlsx_name):
     lines += [row("검토 필요 TestCase (중복 제외)", "problem_tcs", True), row("검토 대상 TestCase (Ready)", "total")]
     if "wip" in snap["counts"]:
         lines.append(row("작성 중 TestCase (검토 제외)", "wip"))
+    if "integ" in snap["counts"]:
+        lines.append(row("통합 TestCase (검토 제외)", "integ"))
     lines.append("")
     lines.append("> 한 TC에 오류가 여러 개면 해당 분류마다 중복 집계됩니다.")
     if snap["counts"].get("X"):
@@ -653,7 +665,7 @@ def main():
     raw = (json.loads((a.from_cache / "raw.json").read_text(encoding="utf-8")) if a.from_cache
            else fetch(ROOT / ".cache"))
     items, notes = analyze(raw)
-    snap = snapshot(items, run_at, raw.get("wip", []))
+    snap = snapshot(items, run_at, raw.get("wip", []), raw.get("integ", []))
     before = [p for p in sorted(hist.glob("*.json")) if p.stem < snap["date"]]
     last = json.loads(before[-1].read_text(encoding="utf-8")) if before else None
     if last is None:
@@ -666,7 +678,7 @@ def main():
         if p.suffix in (".xlsx", ".csv"):
             p.unlink()
     prefix = run_at.strftime("%Y%m%d_")
-    write_xlsx(items, notes, latest / f"{prefix}{XLSX_NAME}", run_at, diff, last, raw.get("wip", []))
+    write_xlsx(items, notes, latest / f"{prefix}{XLSX_NAME}", run_at, diff, last, raw.get("wip", []), raw.get("integ", []))
     write_csv(items, latest / f"{prefix}{CSV_NAME}")
     (hist / f"{snap['date']}.json").write_text(json.dumps(snap, ensure_ascii=False, indent=1), encoding="utf-8")
     update_trend(hist / "trend.csv", snap)
