@@ -20,9 +20,8 @@ CATS = {  # code: (label, sheet, is_problem)
     "1": ("1. SRS 미연결", "1. SRS 미연결", True),
     "A": ("2-A 다른 Feature/Epic으로 매핑", "2-A. 분류 오류", True),
     "B": ("2-B 명칭 불일치(약어/축약/오타)", "2-B. 명칭 불일치", True),
-    "C": ("2-C 괄호 형식 오류", "2-C. 형식 오류", True),
-    "D": ("2-D [AC Gen2][xxxx] 형식(분류 1개)", "2-D. 제목 오류", True),
-    "F": ("2-E 연결 SRS의 Epic/Feature 없음", "2-E. SRS 자체 오류", True),
+    "C": ("2-C 제목 형식 오류", "2-C. 형식 오류", True),
+    "F": ("2-D 연결 SRS의 Epic/Feature 없음", "2-D. SRS 자체 오류", True),
     "M": ("3. SRS 다중 연결(1:1 위반)", "3. SRS 연결 오류", True),
     "X": ("SRS 연결 예외(대분류/중분류 예외)", None, False),
     "OK": ("정상 매칭", None, False),
@@ -98,7 +97,7 @@ TITLE1 = re.compile(r"^\s*\[AC GEN2\]\s*\[([^\]]*)\]\s*(?!\[)(.*)$", re.I)
 # 괄호가 깨진 제목에서도 태그를 최대한 추출 (예: "[AC Gen2]Feature][Epic] Summary")
 LOOSE2 = re.compile(r"^\s*\[?\s*AC\s*GEN\s*2\s*\]?\s*\[?([^\[\]]+)\]\s*\[?([^\[\]]+)\]\s*(.*)$", re.I)
 LOOSE1 = re.compile(r"^\s*\[?\s*AC\s*GEN\s*2\s*\]?\s*\[?([^\[\]]+)\]\s*(.*)$", re.I)
-SEVERITY = ["1", "M", "A", "F", "C", "D", "B"]  # 대표 분류 우선순위
+SEVERITY = ["1", "M", "A", "F", "C", "B"]  # 대표 분류 우선순위
 WEIGHT = {"A": 5, "F": 4, "B": 2}  # SRS가 여러 개일 때 가장 잘 맞는 SRS 선택용
 STOP = {"and", "the", "of", "from", "for", "with", "to"}
 
@@ -212,8 +211,8 @@ def evaluate(title, key, srs):
     cats, t1, t2, body = [], None, None, title
     if m := TITLE2.match(title):
         t1, t2, body = m.groups()
-    elif m := TITLE1.match(title):
-        cats.append("D")
+    elif m := TITLE1.match(title):  # [AC Gen2][xxxx] 분류 1개도 형식 오류
+        cats.append("C")
         t1, body = m.groups()
     else:
         cats.append("C")
@@ -305,9 +304,8 @@ SUMMARY = {  # code: (표시 코드, 이름, 설명)
     "1": ("1", "SRS 미연결", "AGSRS 링크 없음"),
     "A": ("2-A", "분류 오류", "대분류/중분류가 다른 Feature/Epic을 가리킴"),
     "B": ("2-B", "명칭 불일치", "같은 항목이지만 띄어쓰기·약어·오타 등 표기 차이"),
-    "C": ("2-C", "형식 오류", "[AC Gen2] 뒤 대괄호 구조가 깨짐"),
-    "D": ("2-D", "제목 오류", "[AC Gen2][xxxx] 형식 (대분류/중분류 중 하나 누락)"),
-    "F": ("2-E", "SRS 자체 오류", "연결 SRS에 상위 Epic/Feature 없음"),
+    "C": ("2-C", "형식 오류", "제목 형식이 룰과 다른 경우"),
+    "F": ("2-D", "SRS 자체 오류", "연결 SRS에 상위 Epic/Feature 없음"),
     "M": ("3", "SRS 연결 오류", "AGSRS 2개 이상 연결 (1:1 위반)"),
     "X": ("-", "SRS 연결 예외", exempt_desc() + " TC — SRS 연결 불필요 (검사 제외)"),
     "OK": ("-", "정상 매칭", "SRS 연결·제목 규칙 모두 충족"),
@@ -529,7 +527,7 @@ def write_xlsx(items, notes, path, run_at, diff="", last=None, wip=(), integ=())
         link(ws.cell(ws.max_row, 2), i["k"])
     finish(ws)
 
-    for code in ["A", "B", "C", "D", "F"]:
+    for code in ["A", "B", "C", "F"]:
         ws = sheet(CATS[code][1], ["No.", "G2T No.", "현재 제목", "추천 제목", "현재 제목 대분류", "현재 제목 중분류",
                                    "연결 AGSRS"], [6, 12, 70, 70, 30, 38, 12])
         for n, i in enumerate(by[code], 1):
