@@ -15,13 +15,15 @@ description: G2T Embedded 테스트케이스(Jira Xray)의 SRS(AGSRS) 연결 여
    - Feature 약칭: `config.json`의 `feature_alias`에 정의된 Feature는 제목에 약칭을 써야 함 (예: `Cloud and Mobile Communication` → `CMC`). 정식 명칭을 쓰면 2-B
    - 연결 SRS가 여러 개면 그중 하나라도 일치하면 정상
 
+한 TC에 오류가 여러 개면 **모두** 표시하고 각 분류에 중복 집계한다 (예: 괄호 형식 오류 + 중분류 명칭 불일치 → `2-C, 2-B`). 괄호가 깨진 제목도 태그를 최대한 추출해 Feature/Epic 비교를 수행한다. 요약/리포트에는 `문제 TC (중복 제외)` 건수를 함께 표시.
+
 | 코드 | 분류 | 판정 |
 |---|---|---|
 | 1 | SRS 미연결 | AGSRS 링크 없음 |
 | A | 다른 Feature/Epic으로 매핑 | 태그가 기대값과 다른 항목을 가리킴 |
 | B | 명칭 불일치 | 같은 항목이지만 약어·축약·오타 (약어 일치, 토큰 포함관계, 유사도 ≥ `similarity_threshold`) |
 | C | 괄호 형식 오류 | `[AC Gen2]` 뒤 대괄호 구조가 깨짐 |
-| D | 분류 1개 | `[AC Gen2][xxxx] Summary` |
+| D | 분류 1개 | `[AC Gen2][xxxx] Summary` (태그가 Feature/Epic 어느 쪽과도 안 맞으면 A/B 추가) |
 | F | SRS 계층 없음 | 연결 SRS에 Epic/Feature 부모 없음 |
 | E | 표기 차이(참고) | 대소문자·띄어쓰기·쉼표만 다름 (`&`, `/` 차이는 B) |
 | OK | 정상 | 완전 일치 |
