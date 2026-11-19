@@ -268,10 +268,160 @@ def write_csv(items, path):
                         i.get("t2", ""), i.get("E", ""), i.get("bad") or i.get("sub", "")])
 
 
+SUMMARY = {  # code: (표시 코드, 이름, 설명)
+    "1": ("1", "SRS 미연결", "AGSRS 링크 없음"),
+    "A": ("2-A", "분류 오류", "대분류/중분류가 다른 Feature/Epic을 가리킴"),
+    "B": ("2-B", "명칭 불일치", "같은 항목이지만 띄어쓰기·약어·오타 등 표기 차이"),
+    "C": ("2-C", "형식 오류", "[AC Gen2] 뒤 대괄호 구조가 깨짐"),
+    "D": ("2-D", "분류 1개", "[AC Gen2][xxxx] 형식 (대분류/중분류 중 하나 누락)"),
+    "F": ("2-F", "SRS 계층 없음", "연결 SRS에 상위 Epic/Feature 없음"),
+    "M": ("3", "SRS 다중 연결", "AGSRS 2개 이상 연결 (1:1 위반)"),
+    "OK": ("-", "정상", "모든 규칙 충족"),
+}
+
+
+def summary_sheet(S, items, by, n_problem, notes, run_at, diff, last):
+    from openpyxl.formatting.rule import DataBarRule
+    from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
+    from openpyxl.utils import get_column_letter
+
+    NAVY, GRAY, LIGHT = "1F3864", "595959", "F2F2F2"
+    fill = lambda c: PatternFill("solid", fgColor=c)
+    thin = Side(style="thin", color="D9D9D9")
+    BD = Border(left=thin, right=thin, top=thin, bottom=thin)
+    C, L = Alignment(horizontal="center", vertical="center", wrap_text=True), Alignment(vertical="center", wrap_text=True)
+    LF = Font(color="0563C1", underline="single")
+    S.sheet_view.showGridLines = False
+    widths = [2, 8, 18, 46, 10, 10, 12, 18, 16]  # A는 여백
+    for j, w in enumerate(widths, 1):
+        S.column_dimensions[get_column_letter(j)].width = w
+    last_col = len(widths)
+
+    def put(r, c, v, font=None, fill_=None, align=None, border=None, link=None):
+        cell = S.cell(r, c, v)
+        if font: cell.font = font
+        if fill_: cell.fill = fill_
+        if align: cell.alignment = align
+        if border: cell.border = border
+        if link: cell.hyperlink, cell.font = link, LF
+        return cell
+
+    def band(r, text, size=11, color=NAVY, fg="FFFFFF", height=22):
+        S.merge_cells(start_row=r, start_column=2, end_row=r, end_column=last_col)
+        put(r, 2, text, Font(bold=True, size=size, color=fg), fill(color), Alignment(vertical="center", indent=1))
+        S.row_dimensions[r].height = height
+
+    # 제목
+    band(2, "G2T Embedded TC 검토 리포트", 16, height=34)
+    wd = "월화수목금토일"[run_at.weekday()]
+    S.merge_cells(start_row=3, start_column=2, end_row=3, end_column=7)
+    put(3, 2, f"기준 일시  {run_at:%Y-%m-%d}({wd}) {run_at:%H:%M} KST   ·   대상  AC Gen2 Embedded, TC_READY FOR EXECUTION",
+        Font(size=10, color=GRAY), align=Alignment(vertical="center", indent=1))
+    put(3, 9, "Jira 원본 목록 열기 ↗", align=Alignment(horizontal="right", vertical="center"),
+        link=f"{CONFIG['browse_base_url'].rstrip('/')}/issues/?jql=" + urllib.parse.quote(CONFIG["jql"]))
+
+    # 핵심 지표 카드
+    total, ok = len(items), len(by["OK"])
+    pct = lambda n: f"{n / total:.1%}" if total else "-"
+    prev = (last or {}).get("counts", {})
+    ccol = GRAY
+    if not last:
+        change = ("-", "비교 기준 없음 (최초 실행)")
+    elif diff.endswith("변경 없음"):
+        change = ("변경 없음", f"{last['date']} 대비")
+    else:
+        d = n_problem - prev.get("problem_tcs", n_problem)
+        change = ("±0" if not d else f"{'▲' if d > 0 else '▼'} {abs(d)}",
+                  f"{last['date']} 대비 문제 TC 증감 · TC {diff.split(' 대비 ')[-1]}")
+        ccol = GRAY if not d else ("C00000" if d > 0 else "375623")
+    cards = [("전체 TC", f"{total}", "검토 대상", NAVY, "DEEAF6"),
+             ("정상", f"{ok}", f"{pct(ok)}", "375623", "E2EFDA"),
+             ("문제 TC", f"{n_problem}", f"{pct(n_problem)} · 중복 제외", "C00000", "FCE4D6"),
+             ("전일 대비", *change, ccol, LIGHT)]
+    spans = [(2, 3), (4, 4), (5, 7), (8, 9)]
+    for (lab, val, sub, fg, bg), (c1, c2) in zip(cards, spans):
+        for r, v, f in ((5, lab, Font(size=10, bold=True, color=GRAY)), (6, val, Font(size=22, bold=True, color=fg)),
+                        (7, sub, Font(size=9, color=GRAY))):
+            if c2 > c1:
+                S.merge_cells(start_row=r, start_column=c1, end_row=r, end_column=c2)
+            for c in range(c1, c2 + 1):
+                S.cell(r, c).fill = fill(bg)
+            put(r, c1, v, f, align=C)
+    S.row_dimensions[6].height = 36
+
+    # 분류별 현황
+    band(9, "분류별 현황", height=20)
+    heads = ["코드", "구분", "내용", "건수", "비율", "전일 대비", "상세 시트", "Jira 일괄 보기"]
+    for j, h in enumerate(heads, 2):
+        put(10, j, h, Font(bold=True, color=NAVY), fill("D9E1F2"), C, BD)
+    r = 10
+    for code in CATS:
+        code_s, name, desc = SUMMARY[code]
+        keys = [i["k"] for i in by[code]]
+        n, r = len(keys), r + 1
+        sh = CATS[code][1] or "전체"
+        is_prob = CATS[code][2]
+        muted = Font(color="A6A6A6") if (n == 0 and is_prob) else None
+        d = n - prev[code] if code in prev else None
+        delta = "-" if d is None else ("±0" if d == 0 else f"{'▲' if d > 0 else '▼'} {abs(d)}")
+        dcol = "A6A6A6" if not d else (("C00000" if d > 0 else "375623") if is_prob else ("375623" if d > 0 else "C00000"))
+        row = [code_s, name, desc, n, pct(n), delta, None, None]
+        for j, v in enumerate(row, 2):
+            put(r, j, v, muted, None, L if j in (3, 4) else C, BD)
+        S.cell(r, 3).font = Font(bold=True, color=muted.color if muted else ("375623" if code == "OK" else "000000"))
+        S.cell(r, 7).font = Font(bold=True, color=dcol)
+        put(r, 8, sh, link=f"#'{sh}'!A1")
+        if keys and len(keys) <= 150:
+            put(r, 9, "열기 ↗", link=jql_link(keys))
+        if code == "OK":
+            for j in range(2, last_col + 1):
+                S.cell(r, j).fill = fill("F3F9EE")
+        S.row_dimensions[r].height = 20
+    first, r = 11, r + 1
+    S.conditional_formatting.add(f"E{first}:E{r - 1}", DataBarRule(start_type="num", start_value=0, end_type="num",
+                                                                     end_value=total, color="9BC2E6"))
+    d = n_problem - prev["problem_tcs"] if "problem_tcs" in prev else None
+    row = ["", "문제 TC 합계", "중복 제외 (한 TC에 여러 오류가 있어도 1건)", n_problem, pct(n_problem),
+           "-" if d is None else ("±0" if d == 0 else f"{'▲' if d > 0 else '▼'} {abs(d)}"), "전체", ""]
+    for j, v in enumerate(row, 2):
+        put(r, j, v, Font(bold=True), fill(LIGHT), L if j in (3, 4) else C, BD)
+    S.cell(r, 7).font = Font(bold=True, color="A6A6A6" if not d else ("C00000" if d > 0 else "375623"))
+    put(r, 8, "전체", link="#'전체'!A1")
+
+    # 검사 기준
+    r += 2
+    band(r, "검사 기준", height=20)
+    rules = [
+        "SRS 연결: TC는 AGSRS 1개에만 연결 (AGSRS 하나에 여러 TC는 허용)",
+        "제목 형식: [AC Gen2][대분류][중분류] Summary  —  대분류 = 연결 AGSRS의 상위 Feature, 중분류 = 상위 Epic "
+        "([SysRS][SIDxxxx] 접두어 제외)",
+        "비교 방식: 대소문자는 무시, 띄어쓰기·문자·기호 차이는 오류  (예: Web HMI ≠ WebHMI)",
+        "축약어: '축약어' 시트에 등록된 Feature는 축약어로만 표기, 대소문자까지 일치 (예: CMC)",
+        "한 TC에 오류가 여러 개면 해당 분류마다 집계 → 분류별 건수 합계와 문제 TC 합계는 다를 수 있음",
+    ]
+    for t in rules:
+        r += 1
+        S.merge_cells(start_row=r, start_column=2, end_row=r, end_column=last_col)
+        put(r, 2, f"•  {t}", Font(size=10), align=Alignment(vertical="center", wrap_text=True, indent=1))
+        S.row_dimensions[r].height = 18
+
+    if notes:
+        r += 2
+        band(r, "참고 (링크 유형 등)", height=20)
+        for k, t in notes:
+            r += 1
+            S.merge_cells(start_row=r, start_column=2, end_row=r, end_column=last_col)
+            put(r, 2, f"•  {k}: {t}", align=Alignment(indent=1), link=browse(k))
+
+    S.page_setup.orientation = "landscape"
+    S.page_setup.fitToWidth, S.page_setup.fitToHeight = 1, 0
+    S.sheet_properties.pageSetUpPr.fitToPage = True
+
+
 XLSX_NAME, CSV_NAME = "G2T_Embedded_TC_검토결과.xlsx", "G2T_검토결과.csv"
 
 
-def write_xlsx(items, notes, path, run_at, diff=""):
+def write_xlsx(items, notes, path, run_at, diff="", last=None):
     from openpyxl import Workbook
     from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
     from openpyxl.utils import get_column_letter
@@ -311,41 +461,7 @@ def write_xlsx(items, notes, path, run_at, diff=""):
     n_problem = sum(1 for i in items if PROBLEM & set(i["cats"]))
     S = wb.active
     S.title = "요약"
-    S["A1"] = f"G2T Embedded TC 검토 결과 ({len(items)}건, {run_at:%Y-%m-%d %H:%M} KST)"
-    S["A1"].font = Font(bold=True, size=14)
-    S["A2"].value = "원본 JQL 목록 열기"
-    S["A2"].hyperlink = f"{CONFIG['browse_base_url'].rstrip('/')}/issues/?jql=" + urllib.parse.quote(CONFIG["jql"])
-    S["A2"].font = LF
-    S["A4"] = f"전일 대비: {diff}"
-    S["A3"] = ("기준: 대분류 = 연결 AGSRS의 상위 Feature 제목, 중분류 = 상위 Epic 제목 ([SysRS][SIDxxxx] 접두어 제외). "
-               "한 TC에 오류가 여러 개면 해당 분류마다 중복 집계")
-    S.append([])
-    S.append(["구분", "건수", "상세 시트", "Jira에서 일괄 보기"])
-    for j in range(1, 5):
-        c = S.cell(6, j)
-        c.font, c.fill, c.border = HF, HFILL, BD
-    for code, (label, sh, _) in CATS.items():
-        keys = [i["k"] for i in by[code]]
-        S.append([label, len(keys), sh or "전체", "열기" if keys else ""])
-        r = S.max_row
-        S.cell(r, 3).hyperlink, S.cell(r, 3).font = f"#'{sh or '전체'}'!A1", LF
-        if keys and len(keys) <= 150:
-            S.cell(r, 4).hyperlink, S.cell(r, 4).font = jql_link(keys), LF
-        for j in range(1, 5):
-            S.cell(r, j).border = BD
-    S.append(["문제 TC 수 (중복 제외)", n_problem, "전체", ""])
-    for j in range(1, 5):
-        S.cell(S.max_row, j).border, S.cell(S.max_row, j).font = BD, Font(bold=True)
-    S.cell(S.max_row, 3).hyperlink, S.cell(S.max_row, 3).font = "#'전체'!A1", LF
-    for col, w in zip("ABCD", [40, 8, 20, 18]):
-        S.column_dimensions[col].width = w
-    if notes:
-        S.append([])
-        S.append(["참고"])
-        S.cell(S.max_row, 1).font = Font(bold=True)
-        for k, t in notes:
-            S.append([f"{k}: {t}"])
-            S.cell(S.max_row, 1).hyperlink, S.cell(S.max_row, 1).font = browse(k), LF
+    summary_sheet(S, items, by, n_problem, notes, run_at, diff, last)
 
     ws = sheet(CATS["1"][1], ["No", "G2T", "제목", "구분", "비고"], [6, 12, 80, 24, 40])
     for n, i in enumerate(by["1"], 1):
@@ -500,7 +616,7 @@ def main():
         if p.suffix in (".xlsx", ".csv"):
             p.unlink()
     prefix = run_at.strftime("%Y%m%d_")
-    write_xlsx(items, notes, latest / f"{prefix}{XLSX_NAME}", run_at, diff)
+    write_xlsx(items, notes, latest / f"{prefix}{XLSX_NAME}", run_at, diff, last)
     write_csv(items, latest / f"{prefix}{CSV_NAME}")
     (hist / f"{snap['date']}.json").write_text(json.dumps(snap, ensure_ascii=False, indent=1), encoding="utf-8")
     update_trend(hist / "trend.csv", snap)
