@@ -25,7 +25,7 @@ CATS = {  # code: (label, sheet, is_problem)
     "F": ("2-F 연결 SRS의 Epic/Feature 없음", "2F_SRS계층없음", True),
     "M": ("3. SRS 다중 연결(1:1 위반)", "3_SRS다중연결", True),
     "X": ("SRS 연결 예외(중분류 예외)", None, False),
-    "OK": ("정상", None, False),
+    "OK": ("정상 매칭", None, False),
 }
 
 
@@ -290,7 +290,7 @@ SUMMARY = {  # code: (표시 코드, 이름, 설명)
     "M": ("3", "SRS 다중 연결", "AGSRS 2개 이상 연결 (1:1 위반)"),
     "X": ("-", "SRS 연결 예외", "중분류가 " + ", ".join(f"[{e}]" for e in CONFIG.get("srs_exempt_epics", []))
           + "인 TC — SRS 연결 불필요 (검사 제외)"),
-    "OK": ("-", "정상", "모든 규칙 충족"),
+    "OK": ("-", "정상 매칭", "SRS 연결·제목 규칙 모두 충족"),
 }
 
 
@@ -341,17 +341,18 @@ def summary_sheet(S, items, by, n_problem, notes, run_at, diff, last, wip=()):
     if not last:
         change = ("-", "비교 기준 없음 (최초 실행)")
     elif diff.endswith("변경 없음"):
-        change = ("변경 없음", f"{last['date']} 대비")
+        change = ("변경 없음", f"{last['date'][5:]} 대비")
     else:
         d = n_problem - prev.get("problem_tcs", n_problem)
         change = ("±0" if not d else f"{'▲' if d > 0 else '▼'} {abs(d)}",
-                  f"{last['date']} 대비 문제 TC 증감 · TC {diff.split(' 대비 ')[-1]}")
+                  f"{last['date'][5:]} 대비 · 변경 TC {diff.split('변경 ')[-1]}")
         ccol = GRAY if not d else ("C00000" if d > 0 else "375623")
-    cards = [("전체 TC", f"{total}", "검토 대상", NAVY, "DEEAF6"),
-             ("정상", f"{ok}", f"{pct(ok)}", "375623", "E2EFDA"),
-             ("문제 TC", f"{n_problem}", f"{pct(n_problem)} · 중복 제외", "C00000", "FCE4D6"),
-             ("전일 대비", *change, ccol, LIGHT)]
-    spans = [(2, 3), (4, 4), (5, 7), (8, 9)]
+    cards = [("전체 TestCase", f"{total + len(wip)}", f"검토 대상 {total} + 작성 중 {len(wip)}", NAVY, "DEEAF6"),
+             ("검토 대상 TestCase", f"{total}", "TC_READY FOR EXECUTION 상태", "2F5597", "EDF2F9"),
+             ("SRS 정상 매칭", f"{ok}", f"검토 대상의 {pct(ok)}", "375623", "E2EFDA"),
+             ("검토 필요", f"{n_problem}", f"검토 대상의 {pct(n_problem)} · 중복 제외", "C00000", "FCE4D6"),
+             ("전일 대비 (검토 필요)", *change, ccol, LIGHT)]
+    spans = [(2, 3), (4, 4), (5, 6), (7, 8), (9, 9)]
     for (lab, val, sub, fg, bg), (c1, c2) in zip(cards, spans):
         for r, v, f in ((5, lab, Font(size=10, bold=True, color=GRAY)), (6, val, Font(size=22, bold=True, color=fg)),
                         (7, sub, Font(size=9, color=GRAY))):
@@ -395,7 +396,7 @@ def summary_sheet(S, items, by, n_problem, notes, run_at, diff, last, wip=()):
     S.conditional_formatting.add(f"E{first}:E{r - 1}", DataBarRule(start_type="num", start_value=0, end_type="num",
                                                                      end_value=total, color="9BC2E6"))
     d = n_problem - prev["problem_tcs"] if "problem_tcs" in prev else None
-    row = ["", "문제 TC 합계", "중복 제외 (한 TC에 여러 오류가 있어도 1건)", n_problem, pct(n_problem),
+    row = ["", "검토 필요 합계", "중복 제외 (한 TC에 여러 오류가 있어도 1건)", n_problem, pct(n_problem),
            "-" if d is None else ("±0" if d == 0 else f"{'▲' if d > 0 else '▼'} {abs(d)}"), "", ""]
     for j, v in enumerate(row, 2):
         put(r, j, v, Font(bold=True), fill(LIGHT), L if j in (3, 4) else C, BD)
@@ -411,7 +412,7 @@ def summary_sheet(S, items, by, n_problem, notes, run_at, diff, last, wip=()):
         "([SysRS][SIDxxxx] 접두어 제외)",
         "비교 방식: 대소문자는 무시, 띄어쓰기·문자·기호 차이는 오류  (예: Web HMI ≠ WebHMI)",
         "축약어: '축약어' 시트에 등록된 Feature는 축약어로만 표기, 대소문자까지 일치 (예: CMC)",
-        "한 TC에 오류가 여러 개면 해당 분류마다 집계 → 분류별 건수 합계와 문제 TC 합계는 다를 수 있음",
+        "한 TC에 오류가 여러 개면 해당 분류마다 집계 → 분류별 건수 합계와 검토 필요 합계는 다를 수 있음",
     ]
     for t in rules:
         r += 1
@@ -437,11 +438,12 @@ def summary_sheet(S, items, by, n_problem, notes, run_at, diff, last, wip=()):
         col = get_column_letter(j)
         need = max(text_width(S.cell(i, j).value) for i in range(10, total_row + 1))
         S.column_dimensions[col].width = max(S.column_dimensions[col].width, need + 3)
+    S.column_dimensions["I"].width = max(S.column_dimensions["I"].width, 24)  # 전일 대비 카드
 
     r += 1 if exempt else 2
-    put(r, 2, f"※ 작성 중인 TC(TC_READY FOR EXECUTION 이전 상태): {len(wip)}건 — 검사 대상 아님, "
-              f"'{WIP_SHEET}' 시트 참고", Font(size=10, color="0563C1", underline="single"),
-        align=Alignment(indent=1), link=f"#'{WIP_SHEET}'!A1")
+    put(r, 2, f"※ 작성 중인 TestCase {len(wip)}건(TC_READY FOR EXECUTION 이전 상태)은 검토 대상에서 제외 "
+              f"— '{WIP_SHEET}' 시트 참고", align=Alignment(indent=1), link=f"#'{WIP_SHEET}'!A1")
+    S.cell(r, 2).font = Font(size=10, color="0563C1", underline="single")
 
     S.page_setup.orientation = "landscape"
     S.page_setup.fitToWidth, S.page_setup.fitToHeight = 1, 0
@@ -552,10 +554,10 @@ def write_xlsx(items, notes, path, run_at, diff="", last=None, wip=()):
     wb.save(path)
 
 
-def snapshot(items, run_at):
+def snapshot(items, run_at, wip=()):
     return {"date": run_at.strftime("%Y-%m-%d"), "generated_at": run_at.isoformat(),
             "counts": {c: sum(1 for i in items if c in i["cats"]) for c in CATS}
-                      | {"problem_tcs": sum(1 for i in items if PROBLEM & set(i["cats"])), "total": len(items)},
+                      | {"problem_tcs": sum(1 for i in items if PROBLEM & set(i["cats"])), "total": len(items), "wip": len(wip)},
             "items": {i["k"]: {"cat": i["cat"], "cats": i["cats"], "title": i["title"]} for i in items}}
 
 
@@ -563,7 +565,7 @@ def update_trend(path, snap):
     rows = []
     if path.exists():
         rows = [r for r in csv.DictReader(open(path, encoding="utf-8-sig")) if r["date"] != snap["date"]]
-    fields = [*CATS, "problem_tcs", "total"]
+    fields = [*CATS, "problem_tcs", "total", "wip"]
     rows.append({"date": snap["date"], **{c: snap["counts"][c] for c in fields}})
     with open(path, "w", newline="", encoding="utf-8-sig") as f:
         w = csv.DictWriter(f, fieldnames=["date", *fields], extrasaction="ignore")
@@ -595,7 +597,9 @@ def weekly_report(snap, prev, repo, sha, xlsx_name):
         return f"| {b}{label}{b} | {b}{n}{b} | {'-' if d is None else ('+' if d > 0 else '') + str(d)} |"
 
     lines += [row(label, c) for c, (label, _, _) in CATS.items() if c != "X"]
-    lines += [row("문제 TC (중복 제외)", "problem_tcs", True), row("전체", "total")]
+    lines += [row("검토 필요 TestCase (중복 제외)", "problem_tcs", True), row("검토 대상 TestCase (Ready)", "total")]
+    if "wip" in snap["counts"]:
+        lines.append(row("작성 중 TestCase (검토 제외)", "wip"))
     lines.append("")
     lines.append("> 한 TC에 오류가 여러 개면 해당 분류마다 중복 집계됩니다.")
     if snap["counts"].get("X"):
@@ -646,7 +650,7 @@ def main():
     raw = (json.loads((a.from_cache / "raw.json").read_text(encoding="utf-8")) if a.from_cache
            else fetch(ROOT / ".cache"))
     items, notes = analyze(raw)
-    snap = snapshot(items, run_at)
+    snap = snapshot(items, run_at, raw.get("wip", []))
     before = [p for p in sorted(hist.glob("*.json")) if p.stem < snap["date"]]
     last = json.loads(before[-1].read_text(encoding="utf-8")) if before else None
     if last is None:

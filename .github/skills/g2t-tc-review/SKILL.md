@@ -16,7 +16,7 @@ description: G2T Embedded 테스트케이스(Jira Xray)의 SRS(AGSRS) 연결 여
    - Feature 약칭: `config.json`의 `feature_alias`에 정의된 Feature는 제목에 약칭을 써야 함 (예: `Cloud and Mobile Communication` → `CMC`). 정식 명칭을 쓰면 2-B. 약칭은 대소문자까지 정확히 일치해야 함 (`cmc` ✗)
 3. **SRS 1:1 연결**: TC 하나는 AGSRS 하나에만 연결되어야 함 (AGSRS 하나에 여러 TC는 허용). 2개 이상 연결되면 `3. SRS 다중 연결`로 표시하고, 제목 검사는 가장 잘 맞는 SRS 기준으로 수행
 
-한 TC에 오류가 여러 개면 **모두** 표시하고 각 분류에 중복 집계한다 (예: 괄호 형식 오류 + 중분류 명칭 불일치 → `2-C, 2-B`). 괄호가 깨진 제목도 태그를 최대한 추출해 Feature/Epic 비교를 수행한다. 요약/리포트에는 `문제 TC (중복 제외)` 건수를 함께 표시.
+한 TC에 오류가 여러 개면 **모두** 표시하고 각 분류에 중복 집계한다 (예: 괄호 형식 오류 + 중분류 명칭 불일치 → `2-C, 2-B`). 괄호가 깨진 제목도 태그를 최대한 추출해 Feature/Epic 비교를 수행한다. 요약/리포트에는 `검토 필요 TestCase (중복 제외)` 건수를 함께 표시.
 
 | 코드 | 분류 | 판정 |
 |---|---|---|
@@ -28,7 +28,7 @@ description: G2T Embedded 테스트케이스(Jira Xray)의 SRS(AGSRS) 연결 여
 | F | SRS 계층 없음 | 연결 SRS에 Epic/Feature 부모 없음 |
 | M | 3. SRS 다중 연결 | 서로 다른 AGSRS 2개 이상 연결 (1:1 위반) |
 | X | SRS 연결 예외 | 링크 없지만 중분류 태그가 `config.json` `srs_exempt_epics`(예: `Sanity Check`, 대소문자 무시)에 해당 → 문제 아님 (요약 표에는 넣지 않고 요약 시트 맨 아래 한 줄로 표시) |
-| OK | 정상 | 대소문자만 다르거나 완전 일치 |
+| OK | 정상 매칭 | 대소문자만 다르거나 완전 일치 |
 
 ## 실행 방법
 - **자동**: `.github/workflows/g2t-tc-review.yml` — 월~금 09:00 KST 실행 후 `latest/`, `history/` 커밋 (한국 공휴일·`extra_holidays`는 `scripts/schedule.py`가 건너뜀). 그 주 첫 근무일(월요일, 휴일이면 화요일…) 또는 수동 실행 시 weekly 체크하면 `g2t-weekly` 라벨 Issue를 생성해 담당자에게 메일 알림.
@@ -37,7 +37,7 @@ description: G2T Embedded 테스트케이스(Jira Xray)의 SRS(AGSRS) 연결 여
 
 ## 산출물
 - `latest/YYYYMMDD_G2T_Embedded_TC_검토결과.xlsx` — 요약/분류별 시트/축약어, Jira 하이퍼링크, 불일치 태그 빨간색
-  - `요약` 시트: 핵심 지표 카드(전체/정상/문제 TC/전일 대비), 분류별 현황(건수·비율·전일 대비 증감·시트/Jira 링크), 검사 기준, 참고
+  - `요약` 시트: 핵심 지표 카드(전체 TestCase = 검토 대상 + 작성 중 / 검토 대상 TestCase(Ready) / SRS 정상 매칭 / 검토 필요 / 전일 대비), 분류별 현황(건수·비율·전일 대비 증감·시트/Jira 링크), 검사 기준, 참고
   - 모든 셀은 줄바꿈 없이 한 줄 표시 (열 너비를 내용 길이에 맞춰 자동 조정)
   - `4. 현재 작성중인 TestCase` 시트: `config.json` `wip_jql`(같은 조건 + 상태 ≠ TC_READY FOR EXECUTION, 유형 = Xray Test) 목록. 검사 대상 아님 (No. / G2T No. / 제목 / 상태 / 담당자 / 최근 수정일)
   - 마지막 `축약어` 시트: `feature_alias` 목록(정식 명칭 / 축약어 / 해당 TC 수). 축약어 추가 요청 시 `config.json`만 갱신
