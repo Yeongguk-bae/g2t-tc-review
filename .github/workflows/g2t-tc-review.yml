@@ -44,6 +44,7 @@ jobs:
           fi
 
       - name: Fetch Jira & analyze
+        id: analyze
         env:
           JIRA_EMAIL: ${{ secrets.JIRA_EMAIL }}
           JIRA_API_TOKEN: ${{ secrets.JIRA_API_TOKEN }}
@@ -66,11 +67,11 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add latest history
+          git add -A latest history
           if git diff --cached --quiet; then
             echo "변경 없음"
           else
-            git commit -m "chore: G2T TC review $(date +%F)"
+            git commit -m "chore: G2T TC review $(TZ=Asia/Seoul date +%F) (${{ steps.analyze.outputs.diff }})"
             git push
           fi
 

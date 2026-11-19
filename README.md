@@ -3,8 +3,8 @@
 대상 JQL: `project = G2T AND cf[13867] = Embedded AND labels = Embedded AND status = "TC_READY FOR EXECUTION"`
 
 ## 최신 결과
-- 📊 [latest/G2T_Embedded_TC_검토결과.xlsx](latest/G2T_Embedded_TC_검토결과.xlsx): 하이퍼링크 포함 엑셀
-- 📄 [latest/G2T_검토결과.csv](latest/G2T_검토결과.csv)
+- 📂 [latest/](latest/): `YYYYMMDD_G2T_Embedded_TC_검토결과.xlsx`(하이퍼링크 포함 엑셀), `YYYYMMDD_G2T_검토결과.csv`
+  - 매일 실행 날짜로 파일명이 갱신됨. 전날과 결과가 같으면 날짜만 바뀌고 요약 시트/커밋 메시지에 `변경 없음` 표시
 - 📈 [history/trend.csv](history/trend.csv): 날짜별 분류 건수 추이 (`history/YYYY-MM-DD.json`은 일별 스냅샷)
 - 📬 주간 리포트: [`g2t-weekly` Issue](../../issues?q=label%3Ag2t-weekly)
 

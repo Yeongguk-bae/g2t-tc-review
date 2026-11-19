@@ -268,7 +268,10 @@ def write_csv(items, path):
                         i.get("t2", ""), i.get("E", ""), i.get("bad") or i.get("sub", "")])
 
 
-def write_xlsx(items, notes, path, run_at):
+XLSX_NAME, CSV_NAME = "G2T_Embedded_TC_검토결과.xlsx", "G2T_검토결과.csv"
+
+
+def write_xlsx(items, notes, path, run_at, diff=""):
     from openpyxl import Workbook
     from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
     from openpyxl.utils import get_column_letter
@@ -313,12 +316,13 @@ def write_xlsx(items, notes, path, run_at):
     S["A2"].value = "원본 JQL 목록 열기"
     S["A2"].hyperlink = f"{CONFIG['browse_base_url'].rstrip('/')}/issues/?jql=" + urllib.parse.quote(CONFIG["jql"])
     S["A2"].font = LF
+    S["A4"] = f"전일 대비: {diff}"
     S["A3"] = ("기준: 대분류 = 연결 AGSRS의 상위 Feature 제목, 중분류 = 상위 Epic 제목 ([SysRS][SIDxxxx] 접두어 제외). "
                "한 TC에 오류가 여러 개면 해당 분류마다 중복 집계")
     S.append([])
     S.append(["구분", "건수", "상세 시트", "Jira에서 일괄 보기"])
     for j in range(1, 5):
-        c = S.cell(5, j)
+        c = S.cell(6, j)
         c.font, c.fill, c.border = HF, HFILL, BD
     for code, (label, sh, _) in CATS.items():
         keys = [i["k"] for i in by[code]]
@@ -424,7 +428,7 @@ def previous_snapshot(hist_dir, today, min_days):
     return json.loads(cands[-1].read_text(encoding="utf-8")) if cands else None
 
 
-def weekly_report(snap, prev, repo, sha):
+def weekly_report(snap, prev, repo, sha, xlsx_name):
     cur = snap["items"]
     lines = [f"## G2T Embedded TC 주간 검토 ({snap['date']})", ""]
     if prev:
@@ -466,7 +470,7 @@ def weekly_report(snap, prev, repo, sha):
                 fixed.append((k, f"`{labels(gone)}` → {state} · {cur[k]['title'] if k in cur else o['title']}"))
         added = [(k, v["title"]) for k, v in cur.items() if k not in old]
         lines += lst("신규 오류", new) + lst("해결된 오류", fixed) + lst("이번 주 대상에 새로 추가된 TC", added)
-    url = f"https://github.com/{repo}/blob/{sha}/latest/G2T_Embedded_TC_%EA%B2%80%ED%86%A0%EA%B2%B0%EA%B3%BC.xlsx"
+    url = f"https://github.com/{repo}/blob/{sha}/latest/{urllib.parse.quote(xlsx_name)}"
     lines += ["", f"📊 [엑셀 다운로드]({url}) · [추이(trend.csv)](https://github.com/{repo}/blob/{sha}/history/trend.csv)"]
     return "\n".join(lines) + "\n"
 
@@ -483,16 +487,33 @@ def main():
     raw = (json.loads((a.from_cache / "raw.json").read_text(encoding="utf-8")) if a.from_cache
            else fetch(ROOT / ".cache"))
     items, notes = analyze(raw)
-    write_xlsx(items, notes, latest / "G2T_Embedded_TC_검토결과.xlsx", run_at)
-    write_csv(items, latest / "G2T_검토결과.csv")
     snap = snapshot(items, run_at)
+    before = [p for p in sorted(hist.glob("*.json")) if p.stem < snap["date"]]
+    last = json.loads(before[-1].read_text(encoding="utf-8")) if before else None
+    if last is None:
+        diff = "최초 실행"
+    else:
+        n = sum(1 for k in set(snap["items"]) | set(last["items"])
+                if snap["items"].get(k) != last["items"].get(k))
+        diff = f"{last['date']} 대비 변경 없음" if n == 0 else f"{last['date']} 대비 변경 {n}건"
+    for p in latest.iterdir():  # 이전 날짜 파일 제거 → 오늘 날짜 prefix로 갱신
+        if p.suffix in (".xlsx", ".csv"):
+            p.unlink()
+    prefix = run_at.strftime("%Y%m%d_")
+    write_xlsx(items, notes, latest / f"{prefix}{XLSX_NAME}", run_at, diff)
+    write_csv(items, latest / f"{prefix}{CSV_NAME}")
     (hist / f"{snap['date']}.json").write_text(json.dumps(snap, ensure_ascii=False, indent=1), encoding="utf-8")
     update_trend(hist / "trend.csv", snap)
     print(json.dumps(snap["counts"], ensure_ascii=False))
+    print(diff)
+    if os.environ.get("GITHUB_OUTPUT"):
+        with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as f:
+            f.write(f"diff={diff}\n")
     if a.weekly_report:
         prev = previous_snapshot(hist, run_at.date(), 7)
         a.weekly_report.write_text(weekly_report(snap, prev, os.environ.get("GITHUB_REPOSITORY") or CONFIG["repo"],
-                                                 os.environ.get("REPORT_SHA") or "main"), encoding="utf-8")
+                                                 os.environ.get("REPORT_SHA") or "main",
+                                                 f"{prefix}{XLSX_NAME}"), encoding="utf-8")
 
 
 if __name__ == "__main__":

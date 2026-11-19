@@ -35,9 +35,10 @@ description: G2T Embedded 테스트케이스(Jira Xray)의 SRS(AGSRS) 연결 여
 - **Copilot 채팅(Atlassian MCP)**: Jira REST 대신 MCP `searchJiraIssuesUsingJql`로 TC(`summary,issuelinks`)와 AGSRS 전체(`summary,issuetype,parent,status`)를 100건씩 조회해 `{"tcs":[...],"jql_linked_keys":[...],"srs":[...]}` 형태의 `raw.json`을 만든 뒤 `--from-cache DIR`로 실행. `jql_linked_keys`는 `<jql> AND issueLinkType IS NOT EMPTY` 결과 키 목록.
 
 ## 산출물
-- `latest/G2T_Embedded_TC_검토결과.xlsx` — 요약/분류별 시트/전체, Jira 하이퍼링크, 불일치 태그 빨간색
+- `latest/YYYYMMDD_G2T_Embedded_TC_검토결과.xlsx` — 요약/분류별 시트/전체, Jira 하이퍼링크, 불일치 태그 빨간색
   - 마지막 `축약어` 시트: `feature_alias` 목록(정식 명칭 / 축약어 / 해당 TC 수). 축약어 추가 요청 시 `config.json`만 갱신
   - 2A~2F 시트 열: No. / G2T No. / 현재 제목 / 추천 제목(`[AC Gen2][Feature][Epic] Summary`, 약칭 적용) / 현재 제목 대분류 / 현재 제목 중분류 (기대값과 다를 때만 빨간색) / 연결 AGSRS
-- `latest/G2T_검토결과.csv`
+- `latest/YYYYMMDD_G2T_검토결과.csv`
+- 파일명 prefix는 실행일(KST). 이전 날짜 파일은 삭제되고, 전날과 결과가 같으면 날짜만 갱신 (요약 시트 `전일 대비` 행과 커밋 메시지에 `변경 없음`/`변경 N건`)
 - `history/YYYY-MM-DD.json` (일별 스냅샷), `history/trend.csv` (분류별 건수 추이)
 - 주간 Issue: 분류별 건수·증감, 신규/변경 문제, 해결 항목, 신규 TC
