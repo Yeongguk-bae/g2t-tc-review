@@ -76,7 +76,7 @@ def fetch(cache_dir):
     if not me.get("accountId"):
         sys.exit("Jira 인증 실패: /myself 응답에 계정 정보가 없습니다 (익명 접근). JIRA_EMAIL/JIRA_API_TOKEN 확인")
     print(f"Jira 인증 OK ({base}, accountType={me.get('accountType')})")
-    tcs = j.search(CONFIG["jql"] + " ORDER BY key ASC", ["summary", "issuelinks"])
+    tcs = j.search(CONFIG["jql"] + " ORDER BY key ASC", ["summary", "issuelinks", "status", "assignee", "updated"])
     linked = [i["key"] for i in j.search(CONFIG["jql"] + " AND issueLinkType IS NOT EMPTY", ["summary"])]
     srs = j.search(f"project = {CONFIG['srs_project']} ORDER BY key ASC", ["summary", "issuetype", "parent", "status"])
     wip = j.search(CONFIG["wip_jql"] + " ORDER BY key ASC", ["summary", "status", "assignee", "updated"]) \
@@ -165,9 +165,11 @@ def analyze(raw):
         base = {"k": k, "title": title}
         if not srs_links:
             m = TITLE2.match(title) or LOOSE2.match(title)
-            if m and (any(tag_eq(m.group(1), e) for e in CONFIG.get("srs_exempt_features", []))
-                      or any(tag_eq(m.group(2), e) for e in CONFIG.get("srs_exempt_epics", []))):
-                items.append({**base, "cat": "X", "cats": ["X"]})
+            ex_f = m and any(tag_eq(m.group(1), e) for e in CONFIG.get("srs_exempt_features", []))
+            ex_e = m and any(tag_eq(m.group(2), e) for e in CONFIG.get("srs_exempt_epics", []))
+            if ex_f or ex_e:
+                why = f"SRS 연결 예외 · {'대분류 [' + m.group(1) if ex_f else '중분류 [' + m.group(2)}]"
+                items.append({**base, "cat": "X", "cats": ["X"], "why": why, "f": tc["fields"]})
                 continue
             if other:
                 sub, note = "Defect 등 다른 링크만 존재", ", ".join(x for _, x in other)
@@ -420,7 +422,7 @@ def summary_sheet(S, items, by, n_problem, notes, run_at, diff, last, wip=(), in
     r += 2
     band(r, "검사 기준", height=20)
     rules = [
-        "검토 대상: System = Embedded인 Xray Test 중 TC_READY FOR EXECUTION 상태  (레이블 N/A 제외, [INTERGRATION TEST] 통합테스트는 별도 시트)",
+        "검토 대상: System = Embedded인 Xray Test 중 TC_READY FOR EXECUTION 상태  (레이블 N/A 제외, [INTERGRATION TEST] 통합테스트는 검토 제외 시트)",
         "SRS 연결: TC는 AGSRS 1개에만 연결 (AGSRS 하나에 여러 TC는 허용)",
         "제목 형식: [AC Gen2][대분류][중분류] Summary  —  대분류 = 연결 AGSRS의 상위 Feature, 중분류 = 상위 Epic "
         "([SysRS][SIDxxxx] 접두어 제외)",
@@ -444,8 +446,8 @@ def summary_sheet(S, items, by, n_problem, notes, run_at, diff, last, wip=(), in
     if exempt:
         r += 2
         put(r, 2, f"※ SRS 연결 예외: {exempt_desc()} "
-                  f"TC {len(exempt)}건은 SRS 미연결 집계에서 제외 (Jira에서 보기 ↗)",
-            align=Alignment(indent=1), link=jql_link(exempt) if len(exempt) <= 150 else None)
+                  f"TC {len(exempt)}건은 SRS 미연결 집계에서 제외 — '{EXCL_SHEET}' 시트 참고",
+            align=Alignment(indent=1), link=f"#'{EXCL_SHEET}'!A1")
         S.cell(r, 2).font = Font(size=10, color="0563C1", underline="single")
 
     need = max(text_width(S.cell(i, 5).value) for i in range(10, total_row + 1))  # 내용(E~H)이 한 줄에 들어가게
@@ -458,7 +460,7 @@ def summary_sheet(S, items, by, n_problem, notes, run_at, diff, last, wip=(), in
     S.cell(r, 2).font = Font(size=10, color="0563C1", underline="single")
     r += 1
     put(r, 2, f"※ 통합 TestCase {len(integ)}건([INTERGRATION TEST])은 검토 대상에서 제외 "
-              f"— '{INTEG_SHEET}' 시트 참고", align=Alignment(indent=1), link=f"#'{INTEG_SHEET}'!A1")
+              f"— '{EXCL_SHEET}' 시트 참고", align=Alignment(indent=1), link=f"#'{EXCL_SHEET}'!A1")
     S.cell(r, 2).font = Font(size=10, color="0563C1", underline="single")
 
     S.page_setup.orientation = "landscape"
@@ -470,7 +472,7 @@ XLSX_NAME, CSV_NAME = "G2T_Embedded_TC_검토결과.xlsx", "G2T_검토결과.csv
 
 
 WIP_SHEET = "4. 작성 중 TestCase"
-INTEG_SHEET = "5. 통합 TestCase"
+EXCL_SHEET = "5. 검토 제외 TestCase"
 
 
 def kst_date(ts):  # "2026-11-18T17:58:06.973-0800" -> "2026-11-19"
@@ -553,14 +555,23 @@ def write_xlsx(items, notes, path, run_at, diff="", last=None, wip=(), integ=())
     finish(ws)
 
 
-    for name, rows in ((WIP_SHEET, wip), (INTEG_SHEET, integ)):
-        ws = sheet(name, ["No.", "G2T No.", "제목", "상태", "담당자", "최근 수정일"], [6, 12, 70, 14, 14, 12])
-        for n, w in enumerate(rows, 1):
-            f = w["fields"]
-            ws.append([n, None, f["summary"].strip(), f["status"]["name"],
-                       (f.get("assignee") or {}).get("displayName", ""), kst_date(f.get("updated"))])
-            link(ws.cell(ws.max_row, 2), w["key"])
-        finish(ws)
+    def info(f):
+        return [(f.get("status") or {}).get("name", ""), (f.get("assignee") or {}).get("displayName", ""),
+                kst_date(f.get("updated"))]
+
+    ws = sheet(WIP_SHEET, ["No.", "G2T No.", "제목", "상태", "담당자", "최근 수정일"], [6, 12, 70, 14, 14, 12])
+    for n, w in enumerate(wip, 1):
+        ws.append([n, None, w["fields"]["summary"].strip(), *info(w["fields"])])
+        link(ws.cell(ws.max_row, 2), w["key"])
+    finish(ws)
+
+    excl = [(i["k"], i["why"], i["title"], i.get("f", {})) for i in items if i["cat"] == "X"] \
+        + [(w["key"], "통합 테스트", w["fields"]["summary"].strip(), w["fields"]) for w in integ]
+    ws = sheet(EXCL_SHEET, ["No.", "G2T No.", "구분", "제목", "상태", "담당자", "최근 수정일"], [6, 12, 30, 70, 14, 14, 12])
+    for n, (k, why, title, f) in enumerate(excl, 1):
+        ws.append([n, None, why, title, *info(f)])
+        link(ws.cell(ws.max_row, 2), k)
+    finish(ws)
 
     ws = sheet("축약어", ["No.", "구분", "정식 명칭", "축약어 (제목에 사용)", "해당 TC 수"], [6, 12, 50, 22, 12])
     for n, (full, short) in enumerate(CONFIG.get("feature_alias", {}).items(), 1):
