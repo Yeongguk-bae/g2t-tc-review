@@ -18,5 +18,10 @@
   "wip_jql": "project = G2T AND cf[13867] = Embedded AND issuetype = \"Xray Test\" AND (labels IS EMPTY OR labels NOT IN (\"N/A\")) AND summary !~ \"\\\"INTERGRATION TEST\\\"\" AND summary !~ \"\\\"INTEGRATION TEST\\\"\" AND status != \"TC_READY FOR EXECUTION\"",
   "all_jql": "project = G2T AND cf[13867] = Embedded AND issuetype = \"Xray Test\" AND (labels IS EMPTY OR labels NOT IN (\"N/A\"))",
   "integ_jql": "project = G2T AND cf[13867] = Embedded AND issuetype = \"Xray Test\" AND (labels IS EMPTY OR labels NOT IN (\"N/A\")) AND (summary ~ \"\\\"INTERGRATION TEST\\\"\" OR summary ~ \"\\\"INTEGRATION TEST\\\"\")",
-  "category_field": "customfield_14100"
+  "category_field": "customfield_14100",
+  "category_alias": {
+    "Software Update Lifecycle, Audit Management": "Software Update Lifecycle, Recovery & Audit Management",
+    "Cloud-Mobile Communication": "Cloud and Mobile Communication",
+    "Performance & Stability": "Performance And Stability"
+  }
 }

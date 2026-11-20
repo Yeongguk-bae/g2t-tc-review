@@ -14,7 +14,7 @@ description: G2T Embedded 테스트케이스(Jira Xray)의 SRS 연결 여부와 
 | 구분 | 조건 | 리포트 위치 |
 |---|---|---|
 | 공통 | 프로젝트 `G2T` · System = `Embedded` · 유형 = `Xray Test` · 레이블 `N/A` 아님 | – |
-| 검토 대상 | 공통 + 상태 = `TC_READY FOR EXECUTION` (통합 테스트 제외) | A ~ F 시트 |
+| 검토 대상 | 공통 + 상태 = `TC_READY FOR EXECUTION` (통합 테스트 제외) | A ~ G 시트 |
 | 작성 중 | 공통 + 상태 ≠ `TC_READY FOR EXECUTION` (통합 테스트 제외) | 작성 중 TestCase |
 | 통합 테스트 | 공통 + 제목에 `INTERGRATION TEST` / `INTEGRATION TEST` | 검토 제외 TestCase |
 
@@ -40,6 +40,12 @@ description: G2T Embedded 테스트케이스(Jira Xray)의 SRS 연결 여부와 
 | SRS 접두 태그 | Feature/Epic 제목 앞의 `[SysRS][SIDxxxx]` 등은 제거 후 비교 |
 | 축약어 | 축약어가 정해진 Feature는 **축약어만** 사용 (대소문자까지 일치). 예: `Cloud and Mobile Communication` → `CMC` |
 
+### 규칙 ③ Embedded Level1 Category
+- TC 필드 **Embedded Level1 Category** 값 = 제목 **대분류**
+- 비교 방법: 대소문자·띄어쓰기 **모두 무시** (`WebHMI` = `Web HMI`)
+- 축약어(`CMC` = `Cloud and Mobile Communication`)와 카테고리 대응 표기(예: `Cloud-Mobile Communication` = `Cloud and Mobile Communication`)는 같은 값으로 인정
+- 값이 비어 있으면 불일치
+
 ## 3. 분류 기준
 
 | 코드 | 분류 | 판정 기준 | 예시 |
@@ -50,7 +56,8 @@ description: G2T Embedded 테스트케이스(Jira Xray)의 SRS 연결 여부와 
 | D | 형식 오류 | 제목 형식이 룰과 다른 경우 (대괄호 구조 깨짐, 분류 태그 1개 등) | `[AC Gen2][Web HMI] Summary` |
 | E | SRS 자체 오류 | 연결 SRS에 상위 Epic/Feature가 없음 | – |
 | F | SRS 연결 오류 | SRS 중복 연결 — 서로 다른 SRS 2개 이상 (1:1 매칭 룰 위반) | – |
-| – | 정상 매칭 | 규칙 ①·② 모두 충족 | – |
+| G | 카테고리 불일치 | Embedded Level1 Category와 제목 대분류가 다름 (규칙 ③) | G2T-2746: Category `DB` ≠ 대분류 `Unified Edge Platform` |
+| – | 정상 매칭 | 규칙 ①·②·③ 모두 충족 | – |
 
 - 한 TC에 오류가 여러 개면 **모두 표시**하고 분류별로 중복 집계 (예: `C, D`). `검토 필요` 합계는 TC 기준 중복 제외
 - B / C 구분: 태그가 기대값과 **같은 항목**으로 판단되면 C(약어 일치·단어 포함·유사도 ≥ 0.75), 아니면 B
@@ -73,10 +80,10 @@ description: G2T Embedded 테스트케이스(Jira Xray)의 SRS 연결 여부와 
 | 시트 | 내용 |
 |---|---|
 | 요약 | 핵심 지표(전체 / 검토 대상 / 정상 매칭 / 검토 필요 / 전일 대비), 분류별 현황, 검사 기준 |
-| A. SRS 미연결 ~ F. SRS 연결 오류 | 분류별 TC 목록 (제목 / 추천 제목 / 불일치 태그 빨간색 / 연결 SRS). 모든 시트 공통 열 이름: No. / G2T No. / 제목 / 연결 SRS |
+| A. SRS 미연결 ~ G. 카테고리 불일치 | 분류별 TC 목록 (제목 / 추천 제목 / 불일치 태그 빨간색 / 연결 SRS, G는 제목 대분류 / Embedded Level1 Category). 모든 시트 공통 열 이름: No. / G2T No. / 제목 / 연결 SRS |
 | 작성 중 TestCase | 제목 / 상태 / 연결 SRS (미연결은 빨간색) |
 | 검토 제외 TestCase | 제목 / 구분 (SRS 연결 예외 · 통합 테스트) |
-| 축약어 | 정식 명칭 / 축약어 / 해당 TC 수 |
+| 축약어 | 정식 명칭 / 축약어·카테고리 대응 표기 / 해당 TC 수 |
 
 - 실행: 월~금 07:30 KST (한국 공휴일·회사 휴무일 제외)
 - 주간 리포트: 그 주 첫 근무일 07:30 실행에서 분석 직후 GitHub Issue 발행 + 지정 수신자에게 메일 발송 (엑셀 첨부)
@@ -86,6 +93,8 @@ description: G2T Embedded 테스트케이스(Jira Xray)의 SRS 연결 여부와 
 | 수정하고 싶은 것 | 항목 | 예시 |
 |---|---|---|
 | 축약어 추가 | `feature_alias` | `{"Cloud and Mobile Communication": "CMC"}` |
+| 카테고리 대응 표기 추가 | `category_alias` (Category 값 → 정식 Feature 이름) | `{"Cloud-Mobile Communication": "Cloud and Mobile Communication"}` |
+| Category 필드 | `category_field` | `"customfield_14100"` |
 | SRS 예외 대분류 추가 | `srs_exempt_features` | `["Performance And Stability"]` |
 | SRS 예외 중분류 추가 | `srs_exempt_epics` | `["Sanity Check"]` |
 | 회사 휴무일 추가 | `extra_holidays` | `{"2026-12-31": "창립기념일"}` |

@@ -24,6 +24,7 @@ CATS = {  # 내부 code(이력 호환용): (label, sheet, is_problem) — 화면
     "C": ("D. 형식 오류", "D. 형식 오류", True),
     "F": ("E. SRS 자체 오류", "E. SRS 자체 오류", True),
     "M": ("F. SRS 연결 오류", "F. SRS 연결 오류", True),
+    "G": ("G. 카테고리 불일치", "G. 카테고리 불일치", True),
     "X": ("SRS 연결 예외", None, False),
     "OK": ("정상 매칭", None, False),
 }
@@ -98,7 +99,7 @@ TITLE1 = re.compile(r"^\s*\[AC GEN2\]\s*\[([^\]]*)\]\s*(?!\[)(.*)$", re.I)
 # 괄호가 깨진 제목에서도 태그를 최대한 추출 (예: "[AC Gen2]Feature][Epic] Summary")
 LOOSE2 = re.compile(r"^\s*\[?\s*AC\s*GEN\s*2\s*\]?\s*\[?([^\[\]]+)\]\s*\[?([^\[\]]+)\]\s*(.*)$", re.I)
 LOOSE1 = re.compile(r"^\s*\[?\s*AC\s*GEN\s*2\s*\]?\s*\[?([^\[\]]+)\]\s*(.*)$", re.I)
-SEVERITY = ["1", "M", "A", "F", "C", "B"]  # 대표 분류 우선순위
+SEVERITY = ["1", "M", "A", "F", "C", "B", "G"]  # 대표 분류 우선순위
 WEIGHT = {"A": 5, "F": 4, "B": 2}  # SRS가 여러 개일 때 가장 잘 맞는 SRS 선택용
 STOP = {"and", "the", "of", "from", "for", "with", "to"}
 
@@ -178,6 +179,7 @@ def analyze(raw):
             else:
                 sub, note = "링크 없음", ""
             items.append({**base, "cat": "1", "cats": ["1"], "sub": sub, "note": note})
+            check_category(items[-1], tc["fields"])
             continue
         best = None
         for _, key in srs_links:
@@ -190,8 +192,33 @@ def analyze(raw):
             best["cat"] = best["cats"][0]
             best["srs_all"] = ", ".join(srs_keys)
         items.append({**base, **best})
+        check_category(items[-1], tc["fields"])
     items.sort(key=lambda i: int(i["k"].split("-")[1]))
     return items, notes
+
+
+def title_t1(title):
+    m = TITLE2.match(title) or TITLE1.match(title) or LOOSE2.match(title) or LOOSE1.match(title)
+    return m.group(1).strip() if m else ""
+
+
+def category_ok(cat, t1):
+    """Embedded Level1 Category ↔ 제목 대분류: 대소문자·공백 무시, category_alias/feature_alias 표기는 같은 값으로 본다."""
+    sq = lambda x: re.sub(r"\s+", "", x or "").casefold()
+    fa = {sq(k): v for k, v in CONFIG.get("feature_alias", {}).items()}
+    ca = {sq(k): v for k, v in CONFIG.get("category_alias", {}).items()}
+    names = {cat, ca.get(sq(cat), cat)}
+    names |= {fa[sq(n)] for n in names if sq(n) in fa}
+    return bool(cat) and sq(t1) in {sq(n) for n in names}
+
+
+def check_category(item, fields):
+    cat = (fields.get(CAT_FIELD) or {}).get("value") or ""
+    t1 = item.get("t1") or title_t1(item["title"])
+    item["catv"], item["t1"] = cat, t1
+    if not category_ok(cat, t1):
+        item["cats"] = sorted(set(item["cats"]) - {"OK"} | {"G"}, key=SEVERITY.index)
+        item["cat"] = item["cats"][0]
 
 
 def score(r):
@@ -308,6 +335,7 @@ SUMMARY = {  # code: (표시 코드, 이름, 설명)
     "C": ("D", "형식 오류", "제목 형식이 룰과 다른 경우"),
     "F": ("E", "SRS 자체 오류", "연결 SRS에 상위 Epic/Feature 없음"),
     "M": ("F", "SRS 연결 오류", "SRS 중복 연결 (1:1 매칭 룰 위반)"),
+    "G": ("G", "카테고리 불일치", "Embedded Level1 Category와 제목 대분류가 다름"),
     "X": ("-", "SRS 연결 예외", exempt_desc() + " TC — SRS 연결 불필요 (검사 제외)"),
     "OK": ("-", "정상 매칭", "SRS 연결·제목 규칙 모두 충족"),
 }
@@ -437,6 +465,7 @@ def summary_sheet(S, items, by, n_problem, notes, run_at, diff, last, wip=(), in
         "([SysRS][SIDxxxx] 접두어 제외)",
         "비교 방식: 대소문자는 무시, 띄어쓰기·문자·기호 차이는 오류  (예: Web HMI ≠ WebHMI)",
         "축약어: '축약어' 시트에 등록된 Feature는 축약어로만 표기, 대소문자까지 일치 (예: CMC)",
+        "카테고리: Embedded Level1 Category = 제목 대분류 (대소문자·띄어쓰기 무시, 축약어·'축약어' 시트의 카테고리 대응 표기는 같은 값)",
         "한 TC에 오류가 여러 개면 해당 분류마다 집계 → 분류별 건수 합계와 검토 필요 합계는 다를 수 있음",
     ]
     for t in rules:
@@ -551,6 +580,16 @@ def write_xlsx(items, notes, path, run_at, diff="", last=None, wip=(), integ=())
     finish(ws)
 
 
+    ws = sheet(CATS["G"][1], ["No.", "G2T No.", "제목", "제목 대분류", "Embedded Level1 Category", "연결 SRS"],
+               [6, 12, 80, 30, 30, 12])
+    for n, i in enumerate(by["G"], 1):
+        ws.append([n, None, i["title"], i["t1"], i["catv"] or "(값 없음)", None])
+        r = ws.max_row
+        link(ws.cell(r, 2), i["k"])
+        link(ws.cell(r, 6), i.get("srs"))
+        ws.cell(r, 5).fill = RED
+    finish(ws)
+
     ws = sheet(WIP_SHEET, ["No.", "G2T No.", "제목", "상태", "연결 SRS"], [6, 12, 70, 14, 16])
     prefix = CONFIG["srs_project"] + "-"
     for n, w in enumerate(wip, 1):
@@ -578,13 +617,17 @@ def write_xlsx(items, notes, path, run_at, diff="", last=None, wip=(), integ=())
         link(ws.cell(ws.max_row, 2), k)
     finish(ws)
 
-    ws = sheet("축약어", ["No.", "구분", "정식 명칭", "축약어 (제목에 사용)", "해당 TC 수"], [6, 12, 50, 22, 12])
+    ws = sheet("축약어", ["No.", "구분", "정식 명칭", "축약어 · 대응 표기", "해당 TC 수"], [6, 12, 50, 22, 12])
     for n, (full, short) in enumerate(CONFIG.get("feature_alias", {}).items(), 1):
         ws.append([n, "대분류", full, short, sum(1 for i in items if i.get("F") == short)])
+    for n, (cat, full) in enumerate(CONFIG.get("category_alias", {}).items(), ws.max_row):
+        ws.append([n, "카테고리", full, cat, sum(1 for i in items if i.get("catv") == cat)])
     finish(ws)
     ws.append([])
     ws.append(["※ 제목에는 축약어만 사용 (정식 명칭·다른 표기는 C. 명칭 불일치). 축약어는 대소문자까지 정확히 일치해야 함. "
                "축약어 추가/변경은 config.json의 feature_alias에서 관리"])
+    ws.append(["※ 구분 '카테고리': Embedded Level1 Category 값(축약어 열)을 정식 명칭과 같은 값으로 인정. "
+               "추가/변경은 config.json의 category_alias에서 관리"])
     wb.save(path)
 
 
