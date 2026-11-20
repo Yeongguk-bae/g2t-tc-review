@@ -1,6 +1,6 @@
 {
  "date": "2026-11-20",
- "generated_at": "2026-11-20T15:22:17.650352+09:00",
+ "generated_at": "2026-11-20T15:25:05.730092+09:00",
  "counts": {
   "1": 36,
   "A": 3,
@@ -8,10 +8,10 @@
   "C": 0,
   "F": 0,
   "M": 0,
-  "G": 13,
+  "G": 11,
   "X": 12,
-  "OK": 256,
-  "problem_tcs": 123,
+  "OK": 258,
+  "problem_tcs": 121,
   "total": 391,
   "wip": 22,
   "integ": 41
@@ -1259,16 +1259,16 @@
    "title": "[AC GEN2][CMC][Setting From Cloud] 서버 간 Configuration & RegisterMap 송/수신 처리"
   },
   "G2T-1456": {
-   "cat": "G",
+   "cat": "OK",
    "cats": [
-    "G"
+    "OK"
    ],
    "title": "[AC GEN2][Diagnosis][Diagnostic Monitor] Generate the Error Code"
   },
   "G2T-1457": {
-   "cat": "G",
+   "cat": "OK",
    "cats": [
-    "G"
+    "OK"
    ],
    "title": "[AC GEN2][Diagnosis][Diagnostic Monitor] Error Code Cloud 전송"
   },
