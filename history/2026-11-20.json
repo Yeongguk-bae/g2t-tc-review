@@ -1,6 +1,6 @@
 {
  "date": "2026-11-20",
- "generated_at": "2026-11-20T15:19:13.221197+09:00",
+ "generated_at": "2026-11-20T15:22:17.650352+09:00",
  "counts": {
   "1": 36,
   "A": 3,
@@ -8,10 +8,10 @@
   "C": 0,
   "F": 0,
   "M": 0,
-  "G": 20,
+  "G": 13,
   "X": 12,
-  "OK": 252,
-  "problem_tcs": 127,
+  "OK": 256,
+  "problem_tcs": 123,
   "total": 391,
   "wip": 22,
   "integ": 41
@@ -909,9 +909,9 @@
    "title": "[AC GEN2][Web HMI][Web HMI Update] SWU 업데이트 후 docker version 확인"
   },
   "G2T-381": {
-   "cat": "G",
+   "cat": "OK",
    "cats": [
-    "G"
+    "OK"
    ],
    "title": "[AC GEN2][Unified Edge Platform][UniEP Update Adapter & Installed-Criteria Handling] docker pull SWU 업데이트 후 docker version 확인"
   },
@@ -1030,8 +1030,7 @@
   "G2T-443": {
    "cat": "B",
    "cats": [
-    "B",
-    "G"
+    "B"
    ],
    "title": "[AC Gen2][Software Update Lifecycle, Recovery & Audit Management][USB Offline, Secure Rescue Update] Factory USB 업데이트 지원"
   },
@@ -1127,9 +1126,9 @@
    "title": "[AC Gen2][Software Update Lifecycle, Recovery & Audit Management][Common Update Logging, Result, History & Diagnostics Sink] Update History 누적 생성 검증"
   },
   "G2T-893": {
-   "cat": "G",
+   "cat": "OK",
    "cats": [
-    "G"
+    "OK"
    ],
    "title": "[AC Gen2][Software Update Lifecycle, Recovery & Audit Management][Common Update Logging, Result, History & Diagnostics Sink] A/B 파티션 이력 기록 검증"
   },
@@ -1944,8 +1943,7 @@
   "G2T-2419": {
    "cat": "1",
    "cats": [
-    "1",
-    "G"
+    "1"
    ],
    "title": "[AC GEN2][Unified Edge Platform][Telemetry Foundation] ACCUM Data 저장 방식 변경"
   },
@@ -2059,8 +2057,7 @@
   "G2T-2541": {
    "cat": "B",
    "cats": [
-    "B",
-    "G"
+    "B"
    ],
    "title": "[AC GEN2][Web HMI][System Management] SPI Write 동작 및 쓰기 값 반영 확인"
   },
@@ -2374,16 +2371,16 @@
    "title": "[AC GEN2][Unified Edge Platform][DB Manager] Site setting 값 확인"
   },
   "G2T-2601": {
-   "cat": "G",
+   "cat": "OK",
    "cats": [
-    "G"
+    "OK"
    ],
    "title": "[AC GEN2][Software Update Lifecycle, Recovery & Audit Management][PCS/BMS/BPU/CBOX Update, Backup & Recovery] BMS Firmware Update Error"
   },
   "G2T-2602": {
-   "cat": "G",
+   "cat": "OK",
    "cats": [
-    "G"
+    "OK"
    ],
    "title": "[AC GEN2][Software Update Lifecycle, Recovery & Audit Management][PCS/BMS/BPU/CBOX Update, Backup & Recovery] PCS Firmware Update Error"
   },
