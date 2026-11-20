@@ -15,6 +15,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 CONFIG = json.loads((ROOT / "config.json").read_text(encoding="utf-8"))
 KST = dt.timezone(dt.timedelta(hours=9))
+CAT_FIELD = CONFIG.get("category_field", "customfield_14100")  # Embedded Level1 Category
 
 CATS = {  # 내부 code(이력 호환용): (label, sheet, is_problem) — 화면 표기는 A~F
     "1": ("A. SRS 미연결", "A. SRS 미연결", True),
@@ -75,10 +76,10 @@ def fetch(cache_dir):
     if not me.get("accountId"):
         sys.exit("Jira 인증 실패: /myself 응답에 계정 정보가 없습니다 (익명 접근). JIRA_EMAIL/JIRA_API_TOKEN 확인")
     print(f"Jira 인증 OK ({base}, accountType={me.get('accountType')})")
-    tcs = j.search(CONFIG["jql"] + " ORDER BY key ASC", ["summary", "issuelinks", "status", "assignee", "updated"])
+    tcs = j.search(CONFIG["jql"] + " ORDER BY key ASC", ["summary", "issuelinks", "status", "assignee", "updated", CAT_FIELD])
     linked = [i["key"] for i in j.search(CONFIG["jql"] + " AND issueLinkType IS NOT EMPTY", ["summary"])]
     srs = j.search(f"project = {CONFIG['srs_project']} ORDER BY key ASC", ["summary", "issuetype", "parent", "status"])
-    wip = j.search(CONFIG["wip_jql"] + " ORDER BY key ASC", ["summary", "status", "issuelinks"]) \
+    wip = j.search(CONFIG["wip_jql"] + " ORDER BY key ASC", ["summary", "status", "issuelinks", CAT_FIELD]) \
         if CONFIG.get("wip_jql") else []
     integ = j.search(CONFIG["integ_jql"] + " ORDER BY key ASC", ["summary", "status", "assignee", "updated"]) \
         if CONFIG.get("integ_jql") else []
