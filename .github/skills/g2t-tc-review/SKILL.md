@@ -43,7 +43,7 @@ description: G2T Embedded 테스트케이스(Jira Xray)의 SRS 연결 여부와 
 ### 규칙 ③ Embedded Level1 Category
 - TC 필드 **Embedded Level1 Category** 값 = 제목 **대분류**
 - 비교 방법: 대소문자·띄어쓰기 **모두 무시** (`WebHMI` = `Web HMI`)
-- 축약어(`CMC` = `Cloud and Mobile Communication`)와 카테고리 대응 표기(예: `Cloud-Mobile Communication` = `Cloud and Mobile Communication`)는 같은 값으로 인정
+- 축약어(`CMC` = `Cloud and Mobile Communication`)는 같은 값으로 인정. Category 옵션 이름은 SRS Feature 이름과 동일하게 관리 (부득이하게 다르면 `category_alias`에 대응 표기 등록)
 - 값이 비어 있으면 불일치
 
 ## 3. 분류 기준
@@ -93,7 +93,7 @@ description: G2T Embedded 테스트케이스(Jira Xray)의 SRS 연결 여부와 
 | 수정하고 싶은 것 | 항목 | 예시 |
 |---|---|---|
 | 축약어 추가 | `feature_alias` | `{"Cloud and Mobile Communication": "CMC"}` |
-| 카테고리 대응 표기 추가 | `category_alias` (Category 값 → 정식 Feature 이름) | `{"Cloud-Mobile Communication": "Cloud and Mobile Communication"}` |
+| 카테고리 대응 표기 추가 (옵션 이름이 Feature와 다를 때만) | `category_alias` (Category 값 → 정식 Feature 이름) | `{"Real-Time Monitor": "Real-time monitor"}` |
 | Category 필드 | `category_field` | `"customfield_14100"` |
 | SRS 예외 대분류 추가 | `srs_exempt_features` | `["Performance And Stability"]` |
 | SRS 예외 중분류 추가 | `srs_exempt_epics` | `["Sanity Check"]` |
