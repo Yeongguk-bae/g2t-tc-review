@@ -32,7 +32,7 @@
 정상 매칭,G2T-47,[AC GEN2][Unified Edge Platform][Web Interface] 경로 순회 공격 방지,AGSRS-257,Unified Edge Platform,Unified Edge Platform,Web Interface,Web Interface,
 정상 매칭,G2T-49,[AC GEN2][Unified Edge Platform][Azure Communication] 서버 메시지 수신,AGSRS-226,Unified Edge Platform,Unified Edge Platform,Azure Communication,Azure communication,
 정상 매칭,G2T-50,[AC GEN2][Unified Edge Platform][Azure Communication] Message Queueing Logic,AGSRS-227,Unified Edge Platform,Unified Edge Platform,Azure Communication,Azure communication,
-C. 명칭 불일치,G2T-52,[AC GEN2][Cloud and Mobile Communication][Update the data from Cloud] ACR 인증 정보 수신 및 업데이트 데이터 전달,AGSRS-229,Cloud and Mobile Communication,CMC,Update the data from Cloud,Update the data from Cloud,대분류
+C. 명칭 불일치 / G. 카테고리 불일치,G2T-52,[AC GEN2][Cloud and Mobile Communication][Update the data from Cloud] ACR 인증 정보 수신 및 업데이트 데이터 전달,AGSRS-229,Cloud and Mobile Communication,CMC,Update the data from Cloud,Update the data from Cloud,대분류
 정상 매칭,G2T-53,[AC GEN2][Unified Edge Platform][Azure Communication] EST 서버 x.509 인증서 요청,AGSRS-230,Unified Edge Platform,Unified Edge Platform,Azure Communication,Azure communication,
 정상 매칭,G2T-54,[AC GEN2][Unified Edge Platform][Azure Communication] Device Provisioning 요청,AGSRS-231,Unified Edge Platform,Unified Edge Platform,Azure Communication,Azure communication,
 정상 매칭,G2T-55,[AC GEN2][Unified Edge Platform][Azure Communication] TLS 1.2 이상 지원,AGSRS-232,Unified Edge Platform,Unified Edge Platform,Azure Communication,Azure communication,
@@ -44,10 +44,10 @@ C. 명칭 불일치,G2T-52,[AC GEN2][Cloud and Mobile Communication][Update the 
 정상 매칭,G2T-62,[AC GEN2][Unified Edge Platform][DB Manager] DB 파일 관리,AGSRS-233,Unified Edge Platform,Unified Edge Platform,DB Manager,DB Manager,
 정상 매칭,G2T-63,[AC GEN2][Unified Edge Platform][DB Manager] System setting 테이블 생성,AGSRS-234,Unified Edge Platform,Unified Edge Platform,DB Manager,DB Manager,
 정상 매칭,G2T-64,[AC GEN2][Unified Edge Platform][DB Manager] Persistent state 테이블 생성,AGSRS-235,Unified Edge Platform,Unified Edge Platform,DB Manager,DB Manager,
-A. SRS 미연결,G2T-66,[AC GEN2][Unified Edge Platform][Telemetry Foundation] 누적값 계산,,,,,,링크 없음
-A. SRS 미연결,G2T-68,[AC GEN2][Unified Edge Platform][Telemetry Foundation] 전송 주기 조절,,,,,,Defect 등 다른 링크만 존재
-A. SRS 미연결,G2T-70,[AC GEN2][Unified Edge Platform][Telemetry Foundation] Azure IoT Hub 전송,,,,,,링크 없음
-A. SRS 미연결,G2T-71,[AC GEN2][Unified Edge Platform][Telemetry Foundation] Report 항목 필터링,,,,,,링크 없음
+A. SRS 미연결,G2T-66,[AC GEN2][Unified Edge Platform][Telemetry Foundation] 누적값 계산,,Unified Edge Platform,,,,링크 없음
+A. SRS 미연결,G2T-68,[AC GEN2][Unified Edge Platform][Telemetry Foundation] 전송 주기 조절,,Unified Edge Platform,,,,Defect 등 다른 링크만 존재
+A. SRS 미연결,G2T-70,[AC GEN2][Unified Edge Platform][Telemetry Foundation] Azure IoT Hub 전송,,Unified Edge Platform,,,,링크 없음
+A. SRS 미연결,G2T-71,[AC GEN2][Unified Edge Platform][Telemetry Foundation] Report 항목 필터링,,Unified Edge Platform,,,,링크 없음
 정상 매칭,G2T-72,[AC GEN2][Unified Edge Platform][Flexible Connectivity] JSON 기반 정보 Load,AGSRS-264,Unified Edge Platform,Unified Edge Platform,Flexible Connectivity,Flexible connectivity,
 정상 매칭,G2T-73,[AC GEN2][Unified Edge Platform][Flexible Connectivity] 코드 수정 없이 구성 변경 지원 검증,AGSRS-265,Unified Edge Platform,Unified Edge Platform,Flexible Connectivity,Flexible connectivity,
 B. 분류 오류,G2T-74,[AC GEN2][Unified Edge Platform][Remote Update] Docker Load 및 Pull 지원,AGSRS-277,Unified Edge Platform,Unified Edge Platform,Remote Update,UniEP Update Adapter & Installed-Criteria Handling,중분류
@@ -85,20 +85,20 @@ B. 분류 오류,G2T-74,[AC GEN2][Unified Edge Platform][Remote Update] Docker L
 정상 매칭,G2T-110,[AC GEN2][Unified Edge Platform][UniEP Update Adapter & Installed-Criteria Handling] OTA 업데이트 지원,AGSRS-289,Unified Edge Platform,Unified Edge Platform,UniEP Update Adapter & Installed-Criteria Handling,UniEP Update Adapter & Installed-Criteria Handling,
 정상 매칭,G2T-111,[AC GEN2][Unified Edge Platform][UniEP Update Adapter & Installed-Criteria Handling] Script Manifest 단계별 상태 검증,AGSRS-287,Unified Edge Platform,Unified Edge Platform,UniEP Update Adapter & Installed-Criteria Handling,UniEP Update Adapter & Installed-Criteria Handling,
 정상 매칭,G2T-112,[AC GEN2][Unified Edge Platform][UniEP Update Adapter & Installed-Criteria Handling] 업데이트 스크립트 재사용성 확보,AGSRS-288,Unified Edge Platform,Unified Edge Platform,UniEP Update Adapter & Installed-Criteria Handling,UniEP Update Adapter & Installed-Criteria Handling,
-A. SRS 미연결,G2T-136,[AC GEN2][Energy Control][TOU Support] 스케쥴 설정,,,,,,Defect 등 다른 링크만 존재
-A. SRS 미연결,G2T-139,[AC GEN2][Energy Control][TOU Support] Maximize_Self-Consumption 동작 확인,,,,,,Defect 등 다른 링크만 존재
-A. SRS 미연결,G2T-140,[AC GEN2][Energy Control][TOU Support] Limit Export 동작 확인,,,,,,링크 없음
-A. SRS 미연결,G2T-141,[AC GEN2][Energy Control][TOU Support] Maximize Export 동작 확인,,,,,,링크 없음
-A. SRS 미연결,G2T-142,[AC GEN2][Energy Control][TOU Support] Charge from Solar 동작 확인,,,,,,링크 없음
-A. SRS 미연결,G2T-147,[AC GEN2][Energy Control][VPP Operation & Status Reporting] VPP 상태 업로드,,,,,,링크 없음
-A. SRS 미연결,G2T-148,[AC GEN2][Energy Control][VPP Operation & Status Reporting] VPP Schedule Management,,,,,,링크 없음
-A. SRS 미연결,G2T-149,[AC GEN2][Energy Control][Storm Protect Operation Handling] Storm Protect Mode,,,,,,링크 없음
-A. SRS 미연결,G2T-150,[AC GEN2][Energy Control][Storm Protect Operation Handling] Storm Protect Operation,,,,,,링크 없음
-A. SRS 미연결,G2T-151,[AC GEN2][Energy Control][Basic Energy Policy Operation] Energy Control Mode Logic 지원,,,,,,링크 없음
+A. SRS 미연결,G2T-136,[AC GEN2][Energy Control][TOU Support] 스케쥴 설정,,Energy Control,,,,Defect 등 다른 링크만 존재
+A. SRS 미연결,G2T-139,[AC GEN2][Energy Control][TOU Support] Maximize_Self-Consumption 동작 확인,,Energy Control,,,,Defect 등 다른 링크만 존재
+A. SRS 미연결,G2T-140,[AC GEN2][Energy Control][TOU Support] Limit Export 동작 확인,,Energy Control,,,,링크 없음
+A. SRS 미연결,G2T-141,[AC GEN2][Energy Control][TOU Support] Maximize Export 동작 확인,,Energy Control,,,,링크 없음
+A. SRS 미연결,G2T-142,[AC GEN2][Energy Control][TOU Support] Charge from Solar 동작 확인,,Energy Control,,,,링크 없음
+A. SRS 미연결,G2T-147,[AC GEN2][Energy Control][VPP Operation & Status Reporting] VPP 상태 업로드,,Energy Control,,,,링크 없음
+A. SRS 미연결,G2T-148,[AC GEN2][Energy Control][VPP Operation & Status Reporting] VPP Schedule Management,,Energy Control,,,,링크 없음
+A. SRS 미연결,G2T-149,[AC GEN2][Energy Control][Storm Protect Operation Handling] Storm Protect Mode,,Energy Control,,,,링크 없음
+A. SRS 미연결,G2T-150,[AC GEN2][Energy Control][Storm Protect Operation Handling] Storm Protect Operation,,Energy Control,,,,링크 없음
+A. SRS 미연결,G2T-151,[AC GEN2][Energy Control][Basic Energy Policy Operation] Energy Control Mode Logic 지원,,Energy Control,,,,링크 없음
 정상 매칭,G2T-152,[AC GEN2][WebHMI][Configuration-Basic power control] Basic Energy Policy Operation 지원,AGSRS-508,WebHMI,WebHMI,Configuration-Basic power control,Configuration-Basic power control,
 정상 매칭,G2T-153,[AC GEN2][External Interface][MCU configuration/control/monitoring] MCU Initialize Sequence,AGSRS-349,External Interface,External Interface,MCU configuration/control/monitoring,MCU configuration/control/monitoring,
 정상 매칭,G2T-154,[AC GEN2][External Interface][PCS Configuration/Control/Monitoring] Add ESS monitoring Data to register map json,AGSRS-381,External Interface,External Interface,PCS Configuration/Control/Monitoring,PCS configuration/control/monitoring,
-A. SRS 미연결,G2T-155,[AC GEN2][Energy Control][Basic Energy Policy Operation] Support the Pre-PTO mode,,,,,,Defect 등 다른 링크만 존재
+A. SRS 미연결,G2T-155,[AC GEN2][Energy Control][Basic Energy Policy Operation] Support the Pre-PTO mode,,Energy Control,,,,Defect 등 다른 링크만 존재
 SRS 연결 예외,G2T-238,[AC GEN2][Web HMI][Sanity Check] Version 확인,,,,,,
 정상 매칭,G2T-239,[AC GEN2][WebHMI][Real-time device monitoring] Product Info 확인,AGSRS-507,WebHMI,WebHMI,Real-time device monitoring,Real-time device monitoring,
 SRS 연결 예외,G2T-240,[AC GEN2][Web HMI][Sanity Check] swu 파일 업데이트 확인,,,,,,
@@ -125,8 +125,8 @@ B. 분류 오류,G2T-346,"[AC GEN2][Software Update Lifecycle, Recovery & Audit 
 정상 매칭,G2T-372,"[AC Gen2][Software Update Lifecycle, Recovery & Audit Management][MCU, MI & CBOX Firmware Update] Timing & Delay Control",AGSRS-154,"Software Update Lifecycle, Recovery & Audit Management","Software Update Lifecycle, Recovery & Audit Management","MCU, MI & CBOX Firmware Update","MCU, MI & CBOX Firmware Update",
 정상 매칭,G2T-376,"[AC Gen2][Software Update Lifecycle, Recovery & Audit Management][MCU, MI & CBOX Firmware Update] Data Integrity & Verification",AGSRS-156,"Software Update Lifecycle, Recovery & Audit Management","Software Update Lifecycle, Recovery & Audit Management","MCU, MI & CBOX Firmware Update","MCU, MI & CBOX Firmware Update",
 정상 매칭,G2T-377,"[AC Gen2][Software Update Lifecycle, Recovery & Audit Management][MCU, MI & CBOX Firmware Update] MI Firmware Update",AGSRS-158,"Software Update Lifecycle, Recovery & Audit Management","Software Update Lifecycle, Recovery & Audit Management","MCU, MI & CBOX Firmware Update","MCU, MI & CBOX Firmware Update",
-A. SRS 미연결,G2T-380,[AC GEN2][Web HMI][Web HMI Update] SWU 업데이트 후 docker version 확인,,,,,,링크 없음
-정상 매칭,G2T-381,[AC GEN2][Unified Edge Platform][UniEP Update Adapter & Installed-Criteria Handling] docker pull SWU 업데이트 후 docker version 확인,AGSRS-277,Unified Edge Platform,Unified Edge Platform,UniEP Update Adapter & Installed-Criteria Handling,UniEP Update Adapter & Installed-Criteria Handling,
+A. SRS 미연결 / G. 카테고리 불일치,G2T-380,[AC GEN2][Web HMI][Web HMI Update] SWU 업데이트 후 docker version 확인,,Web HMI,,,,링크 없음
+G. 카테고리 불일치,G2T-381,[AC GEN2][Unified Edge Platform][UniEP Update Adapter & Installed-Criteria Handling] docker pull SWU 업데이트 후 docker version 확인,AGSRS-277,Unified Edge Platform,Unified Edge Platform,UniEP Update Adapter & Installed-Criteria Handling,UniEP Update Adapter & Installed-Criteria Handling,
 정상 매칭,G2T-382,[AC GEN2][System][System Service] Dual Bank,AGSRS-65,System,System,System Service,System Service,
 정상 매칭,G2T-383,[AC GEN2][System][System Service] Partition,AGSRS-64,System,System,System Service,System Service,
 정상 매칭,G2T-384,"[AC Gen2][Software Update Lifecycle, Recovery & Audit Management][MCU, MI & CBOX Firmware Update] MCU Firmware 6-Step SPI Update Process",AGSRS-155,"Software Update Lifecycle, Recovery & Audit Management","Software Update Lifecycle, Recovery & Audit Management","MCU, MI & CBOX Firmware Update","MCU, MI & CBOX Firmware Update",
@@ -137,27 +137,27 @@ A. SRS 미연결,G2T-380,[AC GEN2][Web HMI][Web HMI Update] SWU 업데이트 후
 정상 매칭,G2T-390,[AC GEN2][Interface][Communication Interface] CAN Driver,AGSRS-2,Interface,Interface,Communication Interface,Communication Interface,
 정상 매칭,G2T-391,[AC GEN2][System][Communication Service] Ethernet Service,AGSRS-40,System,System,Communication Service,Communication Service,
 정상 매칭,G2T-392,"[AC Gen2][Software Update Lifecycle, Recovery & Audit Management][MCU, MI & CBOX Firmware Update] MCU Firmware Apply Flow, Timeout & Retry Policy",AGSRS-329,"Software Update Lifecycle, Recovery & Audit Management","Software Update Lifecycle, Recovery & Audit Management","MCU, MI & CBOX Firmware Update","MCU, MI & CBOX Firmware Update",
-A. SRS 미연결,G2T-414,[AC GEN2][CMC][Upload the Monitoring Data to Cloud] periodic real-time monitoring data,,,,,,링크 없음
-A. SRS 미연결,G2T-415,[AC GEN2][CMC][Mobile Communication Management] on-demand real-time monitoring data,,,,,,링크 없음
+A. SRS 미연결,G2T-414,[AC GEN2][CMC][Upload the Monitoring Data to Cloud] periodic real-time monitoring data,,CMC,,,,링크 없음
+A. SRS 미연결,G2T-415,[AC GEN2][CMC][Mobile Communication Management] on-demand real-time monitoring data,,CMC,,,,링크 없음
 정상 매칭,G2T-416,[AC GEN2][System][System Service] Read only Rootfs,AGSRS-492,System,System,System Service,System Service,
 C. 명칭 불일치,G2T-417,"[AC Gen2][Software Update Lifecycle, Recovery & Audit Management][USB Offline, Secure Rescue Update] 업데이트 시 Internal LED 표시 (공통, 장치)",AGSRS-171,"Software Update Lifecycle, Recovery & Audit Management","Software Update Lifecycle, Recovery & Audit Management","USB Offline, Secure Rescue Update","USB, Offline & Secure Rescue Update",중분류
-A. SRS 미연결,G2T-418,[AC GEN2][External Interface][PCS Configuration/Control/Monitoring] Backup SoC clear for JA12,,,,,,링크 없음
+A. SRS 미연결,G2T-418,[AC GEN2][External Interface][PCS Configuration/Control/Monitoring] Backup SoC clear for JA12,,External Interface,,,,링크 없음
 C. 명칭 불일치,G2T-442,"[AC Gen2][Software Update Lifecycle, Recovery & Audit Management][USB Offline, Secure Rescue Update] Field USB 업데이트 지원",AGSRS-379,"Software Update Lifecycle, Recovery & Audit Management","Software Update Lifecycle, Recovery & Audit Management","USB Offline, Secure Rescue Update","USB, Offline & Secure Rescue Update",중분류
-C. 명칭 불일치,G2T-443,"[AC Gen2][Software Update Lifecycle, Recovery & Audit Management][USB Offline, Secure Rescue Update] Factory USB 업데이트 지원",AGSRS-378,"Software Update Lifecycle, Recovery & Audit Management","Software Update Lifecycle, Recovery & Audit Management","USB Offline, Secure Rescue Update","USB, Offline & Secure Rescue Update",중분류
+C. 명칭 불일치 / G. 카테고리 불일치,G2T-443,"[AC Gen2][Software Update Lifecycle, Recovery & Audit Management][USB Offline, Secure Rescue Update] Factory USB 업데이트 지원",AGSRS-378,"Software Update Lifecycle, Recovery & Audit Management","Software Update Lifecycle, Recovery & Audit Management","USB Offline, Secure Rescue Update","USB, Offline & Secure Rescue Update",중분류
 정상 매칭,G2T-457,"[AC GEN2][Software Update Lifecycle, Recovery & Audit Management][PCS/BMS/BPU/CBOX Update, Backup & Recovery] BMS 업데이트 지원",AGSRS-167,"Software Update Lifecycle, Recovery & Audit Management","Software Update Lifecycle, Recovery & Audit Management","PCS/BMS/BPU/CBOX Update, Backup & Recovery","PCS/BMS/BPU/CBOX Update, Backup & Recovery",
 정상 매칭,G2T-531,"[AC Gen2][Software Update Lifecycle, Recovery & Audit Management][Site Update Orchestration, State & Recovery Process] 복구용 펌웨어 이미지 저장",AGSRS-164,"Software Update Lifecycle, Recovery & Audit Management","Software Update Lifecycle, Recovery & Audit Management","Site Update Orchestration, State & Recovery Process","Site Update Orchestration, State & Recovery Process",
 정상 매칭,G2T-545,"[AC Gen2][Software Update Lifecycle, Recovery & Audit Management][EMS/MPU Software, Container & Boot Update] Safe Reboot Control After Update",AGSRS-465,"Software Update Lifecycle, Recovery & Audit Management","Software Update Lifecycle, Recovery & Audit Management","EMS/MPU Software, Container & Boot Update","EMS/MPU Software, Container & Boot Update",
 C. 명칭 불일치,G2T-728,"[AC Gen2][Software Update Lifecycle, Recovery & Audit Management][USB Offline, Secure Rescue Update] USB 인식 및 마운트",AGSRS-178,"Software Update Lifecycle, Recovery & Audit Management","Software Update Lifecycle, Recovery & Audit Management","USB Offline, Secure Rescue Update","USB, Offline & Secure Rescue Update",중분류
 C. 명칭 불일치,G2T-729,"[AC Gen2][Software Update Lifecycle, Recovery & Audit Management][USB Offline, Secure Rescue Update] USB 자동 업데이트 실행 (장치)",AGSRS-174,"Software Update Lifecycle, Recovery & Audit Management","Software Update Lifecycle, Recovery & Audit Management","USB Offline, Secure Rescue Update","USB, Offline & Secure Rescue Update",중분류
 C. 명칭 불일치,G2T-730,"[AC Gen2][Software Update Lifecycle, Recovery & Audit Management][USB Offline, Secure Rescue Update] 런타임 USB 감지 및 재부팅 (장치)",AGSRS-173,"Software Update Lifecycle, Recovery & Audit Management","Software Update Lifecycle, Recovery & Audit Management","USB Offline, Secure Rescue Update","USB, Offline & Secure Rescue Update",중분류
-정상 매칭,G2T-731,"[AC GEN2][Software Update Lifecycle, Recovery & Audit Management][Update Client Interface & Event Mapping] 진행률 표시",AGSRS-183,"Software Update Lifecycle, Recovery & Audit Management","Software Update Lifecycle, Recovery & Audit Management",Update Client Interface & Event Mapping,Update Client Interface & Event Mapping,
-정상 매칭,G2T-732,"[AC GEN2][Software Update Lifecycle, Recovery & Audit Management][Update Client Interface & Event Mapping] SWU 업로드·사전검증",AGSRS-184,"Software Update Lifecycle, Recovery & Audit Management","Software Update Lifecycle, Recovery & Audit Management",Update Client Interface & Event Mapping,Update Client Interface & Event Mapping,
+G. 카테고리 불일치,G2T-731,"[AC GEN2][Software Update Lifecycle, Recovery & Audit Management][Update Client Interface & Event Mapping] 진행률 표시",AGSRS-183,"Software Update Lifecycle, Recovery & Audit Management","Software Update Lifecycle, Recovery & Audit Management",Update Client Interface & Event Mapping,Update Client Interface & Event Mapping,
+G. 카테고리 불일치,G2T-732,"[AC GEN2][Software Update Lifecycle, Recovery & Audit Management][Update Client Interface & Event Mapping] SWU 업로드·사전검증",AGSRS-184,"Software Update Lifecycle, Recovery & Audit Management","Software Update Lifecycle, Recovery & Audit Management",Update Client Interface & Event Mapping,Update Client Interface & Event Mapping,
 SRS 연결 예외,G2T-736,[AC GEN2][WebHMI][Sanity Check] System LED 상태 값 확인,,,,,,
 C. 명칭 불일치,G2T-889,"[AC Gen2][Software Update Lifecycle, Recovery & Audit Management][USB Offline, Secure Rescue Update] Field USB 업데이트 지원",AGSRS-177,"Software Update Lifecycle, Recovery & Audit Management","Software Update Lifecycle, Recovery & Audit Management","USB Offline, Secure Rescue Update","USB, Offline & Secure Rescue Update",중분류
 C. 명칭 불일치,G2T-890,"[AC Gen2][Software Update Lifecycle, Recovery & Audit Management][USB Offline, Secure Rescue Update] Field USB 업데이트 지원 (업데이트 실패 Case)",AGSRS-177,"Software Update Lifecycle, Recovery & Audit Management","Software Update Lifecycle, Recovery & Audit Management","USB Offline, Secure Rescue Update","USB, Offline & Secure Rescue Update",중분류
 정상 매칭,G2T-891,[AC GEN2][Performance and Stability][Software Update Performance & Time Budget] Software Update Speed,AGSRS-530,Performance and Stability,Performance and Stability,Software Update Performance & Time Budget,Software Update Performance & Time Budget,
 정상 매칭,G2T-892,"[AC Gen2][Software Update Lifecycle, Recovery & Audit Management][Common Update Logging, Result, History & Diagnostics Sink] Update History 누적 생성 검증",AGSRS-362,"Software Update Lifecycle, Recovery & Audit Management","Software Update Lifecycle, Recovery & Audit Management","Common Update Logging, Result, History & Diagnostics Sink","Common Update Logging, Result, History & Diagnostics Sink",
-정상 매칭,G2T-893,"[AC Gen2][Software Update Lifecycle, Recovery & Audit Management][Common Update Logging, Result, History & Diagnostics Sink] A/B 파티션 이력 기록 검증",AGSRS-362,"Software Update Lifecycle, Recovery & Audit Management","Software Update Lifecycle, Recovery & Audit Management","Common Update Logging, Result, History & Diagnostics Sink","Common Update Logging, Result, History & Diagnostics Sink",
+G. 카테고리 불일치,G2T-893,"[AC Gen2][Software Update Lifecycle, Recovery & Audit Management][Common Update Logging, Result, History & Diagnostics Sink] A/B 파티션 이력 기록 검증",AGSRS-362,"Software Update Lifecycle, Recovery & Audit Management","Software Update Lifecycle, Recovery & Audit Management","Common Update Logging, Result, History & Diagnostics Sink","Common Update Logging, Result, History & Diagnostics Sink",
 정상 매칭,G2T-906,"[AC Gen2][Software Update Lifecycle, Recovery & Audit Management][Common Update Logging, Result, History & Diagnostics Sink] Update History 생성 및 관리",AGSRS-362,"Software Update Lifecycle, Recovery & Audit Management","Software Update Lifecycle, Recovery & Audit Management","Common Update Logging, Result, History & Diagnostics Sink","Common Update Logging, Result, History & Diagnostics Sink",
 정상 매칭,G2T-907,"[AC Gen2][Software Update Lifecycle, Recovery & Audit Management][Common Update Logging, Result, History & Diagnostics Sink] last_update.info 생성 및 관리",AGSRS-361,"Software Update Lifecycle, Recovery & Audit Management","Software Update Lifecycle, Recovery & Audit Management","Common Update Logging, Result, History & Diagnostics Sink","Common Update Logging, Result, History & Diagnostics Sink",
 정상 매칭,G2T-916,"[AC Gen2][Software Update Lifecycle, Recovery & Audit Management][Common Update Logging, Result, History & Diagnostics Sink] 정상 배치 업데이트 결과 기록 검증",AGSRS-361,"Software Update Lifecycle, Recovery & Audit Management","Software Update Lifecycle, Recovery & Audit Management","Common Update Logging, Result, History & Diagnostics Sink","Common Update Logging, Result, History & Diagnostics Sink",
@@ -176,8 +176,8 @@ C. 명칭 불일치,G2T-1446,[AC GEN2][Web HMI][Grid Profile Management] Grid Pr
 정상 매칭,G2T-1450,[AC GEN2][Log][Mass Production Feature] EOL 로그 생성,AGSRS-516,Log,Log,Mass Production Feature,Mass Production Feature,
 정상 매칭,G2T-1451,[AC GEN2][Log][System Monitoring & Reporting] 웹 강제 업로드,AGSRS-515,Log,Log,System Monitoring & Reporting,System monitoring & reporting,
 정상 매칭,G2T-1455,[AC GEN2][CMC][Setting From Cloud] 서버 간 Configuration & RegisterMap 송/수신 처리,AGSRS-496,CMC,CMC,Setting From Cloud,Setting from Cloud,
-정상 매칭,G2T-1456,[AC GEN2][Diagnosis][Diagnostic Monitor] Generate the Error Code,AGSRS-517,Diagnosis,Diagnosis,Diagnostic Monitor,Diagnostic Monitor,
-정상 매칭,G2T-1457,[AC GEN2][Diagnosis][Diagnostic Monitor] Error Code Cloud 전송,AGSRS-517,Diagnosis,Diagnosis,Diagnostic Monitor,Diagnostic Monitor,
+G. 카테고리 불일치,G2T-1456,[AC GEN2][Diagnosis][Diagnostic Monitor] Generate the Error Code,AGSRS-517,Diagnosis,Diagnosis,Diagnostic Monitor,Diagnostic Monitor,
+G. 카테고리 불일치,G2T-1457,[AC GEN2][Diagnosis][Diagnostic Monitor] Error Code Cloud 전송,AGSRS-517,Diagnosis,Diagnosis,Diagnostic Monitor,Diagnostic Monitor,
 정상 매칭,G2T-1458,[AC GEN2][CMC][Site Control From Cloud] PCS Protection 해제 명령 수신 및 실행,AGSRS-77,CMC,CMC,Site Control From Cloud,Site Control From Cloud,
 정상 매칭,G2T-1459,[AC GEN2][CMC][Site Control From Cloud] BMS Protection 해제 명령 수신 및 실행,AGSRS-76,CMC,CMC,Site Control From Cloud,Site Control From Cloud,
 정상 매칭,G2T-1460,[AC GEN2][CMC][Site Control From Cloud]  IRD Clear 명령 수신 및 실행,AGSRS-455,CMC,CMC,Site Control From Cloud,Site Control From Cloud,
@@ -189,7 +189,7 @@ C. 명칭 불일치,G2T-1446,[AC GEN2][Web HMI][Grid Profile Management] Grid Pr
 정상 매칭,G2T-1821,"[AC Gen2][Software Update Lifecycle, Recovery & Audit Management][Site Update Orchestration, State & Recovery Process] 일괄 SWU 업데이트 순서 및 Continue-on-fail",AGSRS-557,"Software Update Lifecycle, Recovery & Audit Management","Software Update Lifecycle, Recovery & Audit Management","Site Update Orchestration, State & Recovery Process","Site Update Orchestration, State & Recovery Process",
 정상 매칭,G2T-1822,"[AC GEN2][Software Update Lifecycle, Recovery & Audit Management][Site Update Orchestration, State & Recovery Process] Update History Record, Session Metadata & Restart Recovery Policy",AGSRS-558,"Software Update Lifecycle, Recovery & Audit Management","Software Update Lifecycle, Recovery & Audit Management","Site Update Orchestration, State & Recovery Process","Site Update Orchestration, State & Recovery Process",
 정상 매칭,G2T-1952,[AC GEN2][CMC][Site Control From Cloud] 서버 재부팅 명령 수신 후 안전 종료 및 재시작,AGSRS-78,CMC,CMC,Site Control From Cloud,Site Control From Cloud,
-C. 명칭 불일치,G2T-1953,[AC GEN2][Cloud and Mobile][Setting from Cloud] 서버를 통한 Setting 동작 처리,AGSRS-476,Cloud and Mobile,CMC,Setting from Cloud,Setting from Cloud,대분류
+C. 명칭 불일치 / G. 카테고리 불일치,G2T-1953,[AC GEN2][Cloud and Mobile][Setting from Cloud] 서버를 통한 Setting 동작 처리,AGSRS-476,Cloud and Mobile,CMC,Setting from Cloud,Setting from Cloud,대분류
 정상 매칭,G2T-1955,[AC GEN2][System][Wireless Service] WiFi Station Service,AGSRS-41,System,System,Wireless Service,Wireless Service,
 정상 매칭,G2T-1956,[AC GEN2][System][Wireless Service] WiFi AP Service,AGSRS-42,System,System,Wireless Service,Wireless Service,
 정상 매칭,G2T-1957,[AC GEN2][External Interface][PCS Configuration/Control/Monitoring] 외부 LED 기능 지원,AGSRS-59,External Interface,External Interface,PCS Configuration/Control/Monitoring,PCS configuration/control/monitoring,
@@ -258,38 +258,38 @@ C. 명칭 불일치,G2T-2388,[AC GEN2][Web HMI][Advanced Monitoring & Dashboard]
 정상 매칭,G2T-2400,"[AC Gen2][Software Update Lifecycle, Recovery & Audit Management][Firmware Backup, Recovery & Rollback Policy]  Recovery Flag Directory & Atomic State",AGSRS-577,"Software Update Lifecycle, Recovery & Audit Management","Software Update Lifecycle, Recovery & Audit Management","Firmware Backup, Recovery & Rollback Policy","Firmware Backup, Recovery & Rollback Policy",
 정상 매칭,G2T-2401,[AC GEN2][Log][External Device Log Data Collection] 디바이스 데이터 자동 수집 및 로그 생성,AGSRS-509,Log,Log,External Device Log Data Collection,External device log data collection,
 정상 매칭,G2T-2402,"[AC Gen2][Software Update Lifecycle, Recovery & Audit Management][READY_TO_INSTALL & Maintenance-Gated Install] Maintenance Window & Install Gate",AGSRS-574,"Software Update Lifecycle, Recovery & Audit Management","Software Update Lifecycle, Recovery & Audit Management",READY_TO_INSTALL & Maintenance-Gated Install,READY_TO_INSTALL & Maintenance-Gated Install,
-A. SRS 미연결,G2T-2403,[AC GEN2][Energy Control][Integration Of Energy Schedule in DB] Integration of Energy Schedule in DB,,,,,,링크 없음
+A. SRS 미연결,G2T-2403,[AC GEN2][Energy Control][Integration Of Energy Schedule in DB] Integration of Energy Schedule in DB,,Energy Control,,,,링크 없음
 정상 매칭,G2T-2404,[AC GEN2][WebHMI][SW Update feature] Web-HMI Update Execution & Status Integration,AGSRS-474,WebHMI,WebHMI,SW Update feature,SW Update feature,
 정상 매칭,G2T-2405,[AC GEN2][WebHMI][SW Update feature] Web-HMI Software Update Progress & Result Display,AGSRS-526,WebHMI,WebHMI,SW Update feature,SW Update feature,
 정상 매칭,G2T-2406,[AC GEN2][Log][Automatic File Deletion] 2.5GB 상한 시의 system log file 생성 가드,AGSRS-664,Log,Log,Automatic File Deletion,Automatic file deletion,
-A. SRS 미연결,G2T-2407,[AC GEN2][Energy Control][TOU Support] TOU Seasonal 날짜 설정 방식 개선,,,,,,권한 밖 링크만 존재
+A. SRS 미연결 / G. 카테고리 불일치,G2T-2407,[AC GEN2][Energy Control][TOU Support] TOU Seasonal 날짜 설정 방식 개선,,Energy Control,,,,권한 밖 링크만 존재
 정상 매칭,G2T-2408,[AC GEN2][Unified Edge Platform][System Log] OLD ID의 journal 폴더 삭제 기능 추가,AGSRS-319,Unified Edge Platform,Unified Edge Platform,System Log,System Log,
-A. SRS 미연결,G2T-2409,[AC GEN2][Energy Control][Storm Protect Operation Handling] Storm Protect Start/End Time Gating 기능 추가,,,,,,권한 밖 링크만 존재
-C. 명칭 불일치,G2T-2410,[AC GEN2][Web HMI][System Management] PCS Reboot 이후 Opertaion Mode 유지 기능 추가,AGSRS-525,Web HMI,WebHMI,System Management,System management,대분류
+A. SRS 미연결,G2T-2409,[AC GEN2][Energy Control][Storm Protect Operation Handling] Storm Protect Start/End Time Gating 기능 추가,,Energy Control,,,,권한 밖 링크만 존재
+C. 명칭 불일치 / G. 카테고리 불일치,G2T-2410,[AC GEN2][Web HMI][System Management] PCS Reboot 이후 Opertaion Mode 유지 기능 추가,AGSRS-525,Web HMI,WebHMI,System Management,System management,대분류
 정상 매칭,G2T-2411,[AC GEN2][System][Wireless Service] USB Power on시 모뎀 인식시간 20초 추가,AGSRS-373,System,System,Wireless Service,Wireless Service,
 정상 매칭,G2T-2412,[AC GEN2][System][Wireless Service] LTE Activation 로직 개선 추가,AGSRS-373,System,System,Wireless Service,Wireless Service,
 정상 매칭,G2T-2413,[AC GEN2][CMC][Site Control From Cloud] Reverse SSH를 통한 WebHMI Page 접속 기능 추가,AGSRS-79,CMC,CMC,Site Control From Cloud,Site Control From Cloud,
 정상 매칭,G2T-2414,[AC GEN2][Unified Edge Platform][Host Service] Wi-Fi SSID 공백,AGSRS-299,Unified Edge Platform,Unified Edge Platform,Host Service,Host Service,
 정상 매칭,G2T-2416,[AC GEN2][Unified Edge Platform][Host Service] eMMC Health 모니터링,AGSRS-303,Unified Edge Platform,Unified Edge Platform,Host Service,Host Service,
 정상 매칭,G2T-2417,[AC GEN2][Unified Edge Platform][Host Service] Cellular 비활성화시 wwan0 오복구 방지 기능 / USB OC 자동 복구 기능,AGSRS-301,Unified Edge Platform,Unified Edge Platform,Host Service,Host Service,
-A. SRS 미연결,G2T-2418,[AC GEN2][Energy Control][Storm Protect Operation Handling] Storm Protect 유효성 검증 기능,,,,,,권한 밖 링크만 존재
-A. SRS 미연결,G2T-2419,[AC GEN2][Unified Edge Platform][Telemetry Foundation] ACCUM Data 저장 방식 변경,,,,,,권한 밖 링크만 존재
+A. SRS 미연결,G2T-2418,[AC GEN2][Energy Control][Storm Protect Operation Handling] Storm Protect 유효성 검증 기능,,Energy Control,,,,권한 밖 링크만 존재
+A. SRS 미연결 / G. 카테고리 불일치,G2T-2419,[AC GEN2][Unified Edge Platform][Telemetry Foundation] ACCUM Data 저장 방식 변경,,Unified Edge Platform,,,,권한 밖 링크만 존재
 정상 매칭,G2T-2422,[AC GEN2][Unified Edge Platform][Web Interface] SHUTDOWN APPLICATION 중에 API 호출 거절 확인,AGSRS-663,Unified Edge Platform,Unified Edge Platform,Web Interface,Web Interface,
 C. 명칭 불일치,G2T-2423,[AC GEN2][Web HMI][Real-time Device Monitoring] System Health 확인,AGSRS-507,Web HMI,WebHMI,Real-time Device Monitoring,Real-time device monitoring,대분류
-C. 명칭 불일치,G2T-2424,[AC GEN2][Web HMI][System Management] WebHMI DB records page에 Configuration / Register Map export 기능 확인,AGSRS-525,Web HMI,WebHMI,System Management,System management,대분류
+C. 명칭 불일치 / G. 카테고리 불일치,G2T-2424,[AC GEN2][Web HMI][System Management] WebHMI DB records page에 Configuration / Register Map export 기능 확인,AGSRS-525,Web HMI,WebHMI,System Management,System management,대분류
 C. 명칭 불일치,G2T-2425,"[AC GEN2][Web HMI][System Management]  CBOX S/N Write, Relay동작, Calibration UI 확인",AGSRS-525,Web HMI,WebHMI,System Management,System management,대분류
 C. 명칭 불일치,G2T-2426,[AC GEN2][Web HMI][Real-time Device Monitoring] MPU Monitoring 확인,AGSRS-507,Web HMI,WebHMI,Real-time Device Monitoring,Real-time device monitoring,대분류
 C. 명칭 불일치,G2T-2427,[AC GEN2][Web HMI][System Management] Configuration 정보 History 추가 확인,AGSRS-525,Web HMI,WebHMI,System Management,System management,대분류
 C. 명칭 불일치,G2T-2428,[AC GEN2][Web HMI][System Management] Product Serial Number 변경 시 Reboot 요청 팝업 확인,AGSRS-525,Web HMI,WebHMI,System Management,System management,대분류
-C. 명칭 불일치,G2T-2429,[AC GEN2][Web HMI][System Management] SSH Enable/Disable 기능,AGSRS-525,Web HMI,WebHMI,System Management,System management,대분류
+C. 명칭 불일치 / G. 카테고리 불일치,G2T-2429,[AC GEN2][Web HMI][System Management] SSH Enable/Disable 기능,AGSRS-525,Web HMI,WebHMI,System Management,System management,대분류
 정상 매칭,G2T-2430,"[AC Gen2][Software Update Lifecycle, Recovery & Audit Management][OTA Download Session & Artifact Cache] Artifact Identity Model & Validation_검증 실패 시 처리",AGSRS-570,"Software Update Lifecycle, Recovery & Audit Management","Software Update Lifecycle, Recovery & Audit Management",OTA Download Session & Artifact Cache,OTA Download Session & Artifact Cache,
 정상 매칭,G2T-2431,"[AC Gen2][Software Update Lifecycle, Recovery & Audit Management][OTA Download Session & Artifact Cache] SAS Token Refresh & Same-Offset Resume Loop_실패 시 중단",AGSRS-571,"Software Update Lifecycle, Recovery & Audit Management","Software Update Lifecycle, Recovery & Audit Management",OTA Download Session & Artifact Cache,OTA Download Session & Artifact Cache,
 정상 매칭,G2T-2432,"[AC Gen2][Software Update Lifecycle, Recovery & Audit Management][OTA Download Session & Artifact Cache] Persistent Download State & .part File Management_persistent 경로에서 중단 후 이어받기",AGSRS-569,"Software Update Lifecycle, Recovery & Audit Management","Software Update Lifecycle, Recovery & Audit Management",OTA Download Session & Artifact Cache,OTA Download Session & Artifact Cache,
-A. SRS 미연결,G2T-2446,[AC GEN2][Energy Control][Integration Of Energy Schedule in DB] Integration of Energy Schedule in DB_VPP,,,,,,링크 없음
+A. SRS 미연결,G2T-2446,[AC GEN2][Energy Control][Integration Of Energy Schedule in DB] Integration of Energy Schedule in DB_VPP,,Energy Control,,,,링크 없음
 정상 매칭,G2T-2513,[AC GEN2][Log][Automatic File Deletion] device_log 로그 용량 3.5 GiB 상한 확인,AGSRS-661,Log,Log,Automatic File Deletion,Automatic file deletion,
 C. 명칭 불일치,G2T-2517,[AC GEN2][Web HMI][Advanced Monitoring & Dashboard] Protocol Version Info 확인,AGSRS-522,Web HMI,WebHMI,Advanced Monitoring & Dashboard,Advanced monitoring & dashboard,대분류
 C. 명칭 불일치,G2T-2540,[AC GEN2][Web HMI][System Management] SPI Read 동작 및 Metric 값 조회 확인,AGSRS-525,Web HMI,WebHMI,System Management,System management,대분류
-C. 명칭 불일치,G2T-2541,[AC GEN2][Web HMI][System Management] SPI Write 동작 및 쓰기 값 반영 확인,AGSRS-525,Web HMI,WebHMI,System Management,System management,대분류
+C. 명칭 불일치 / G. 카테고리 불일치,G2T-2541,[AC GEN2][Web HMI][System Management] SPI Write 동작 및 쓰기 값 반영 확인,AGSRS-525,Web HMI,WebHMI,System Management,System management,대분류
 C. 명칭 불일치,G2T-2542,[AC GEN2][Web HMI][System Management] CAN Read Metric 조회,AGSRS-525,Web HMI,WebHMI,System Management,System management,대분류
 C. 명칭 불일치,G2T-2543,[AC GEN2][Web HMI][System Management] CAN Write 명령 수행 및 쓰기 결과 확인,AGSRS-525,Web HMI,WebHMI,System Management,System management,대분류
 C. 명칭 불일치,G2T-2548,[AC GEN2][Web HMI][System Management] MCU Memory에 정상 주소 쓰기 확인,AGSRS-525,Web HMI,WebHMI,System Management,System management,대분류
@@ -327,15 +327,15 @@ C. 명칭 불일치,G2T-2583,[AC GEN2][Web HMI][Login] 로그인 실패 조건�
 C. 명칭 불일치,G2T-2584,[AC GEN2][Web HMI][Login] 로그인 실패 횟수 기반 계정 잠금 및 잠금 해제 정책 검증,AGSRS-521,Web HMI,WebHMI,Login,Login,대분류
 C. 명칭 불일치,G2T-2585,[AC GEN2][Web HMI][Login] 로그인 세션 유지 및 만료 정책 검증,AGSRS-521,Web HMI,WebHMI,Login,Login,대분류
 C. 명칭 불일치,G2T-2586,[AC GEN2][Web HMI][Login] 로그아웃 및 로그아웃 확인 동작 검증,AGSRS-521,Web HMI,WebHMI,Login,Login,대분류
-A. SRS 미연결,G2T-2591,[AC GEN2][Energy Control][TOU Support] Add Schedule 중복 확인,,,,,,링크 없음
-A. SRS 미연결,G2T-2593,[AC GEN2][Energy Control][Power Control] MANUAL(Inverter)] Manual 충전 (Inverter 제어),,,,,,링크 없음
-A. SRS 미연결,G2T-2594,[AC GEN2][Energy Control][Power Control] MANUAL(Battery)] Manual 충전 (PV < Battery),,,,,,링크 없음
-A. SRS 미연결,G2T-2595,[AC GEN2][Energy Control][Power Control] Manual 방전 (PV < Battery),,,,,,링크 없음
-A. SRS 미연결,G2T-2596,[AC GEN2][Energy Control][Power Control] MANUAL(Battery)] Manual 방전 (PV > Battery),,,,,,링크 없음
+A. SRS 미연결 / G. 카테고리 불일치,G2T-2591,[AC GEN2][Energy Control][TOU Support] Add Schedule 중복 확인,,Energy Control,,,,링크 없음
+A. SRS 미연결,G2T-2593,[AC GEN2][Energy Control][Power Control] MANUAL(Inverter)] Manual 충전 (Inverter 제어),,Energy Control,,,,링크 없음
+A. SRS 미연결,G2T-2594,[AC GEN2][Energy Control][Power Control] MANUAL(Battery)] Manual 충전 (PV < Battery),,Energy Control,,,,링크 없음
+A. SRS 미연결,G2T-2595,[AC GEN2][Energy Control][Power Control] Manual 방전 (PV < Battery),,Energy Control,,,,링크 없음
+A. SRS 미연결,G2T-2596,[AC GEN2][Energy Control][Power Control] MANUAL(Battery)] Manual 방전 (PV > Battery),,Energy Control,,,,링크 없음
 C. 명칭 불일치,G2T-2597,[AC GEN2][Web HMI][System Management] Installer Reset 동작 확인,AGSRS-525,Web HMI,WebHMI,System Management,System management,대분류
-정상 매칭,G2T-2599,[AC GEN2][Unified Edge Platform][DB Manager] Site setting 값 확인,AGSRS-240,Unified Edge Platform,Unified Edge Platform,DB Manager,DB Manager,
-정상 매칭,G2T-2601,"[AC GEN2][Software Update Lifecycle, Recovery & Audit Management][PCS/BMS/BPU/CBOX Update, Backup & Recovery] BMS Firmware Update Error",AGSRS-167,"Software Update Lifecycle, Recovery & Audit Management","Software Update Lifecycle, Recovery & Audit Management","PCS/BMS/BPU/CBOX Update, Backup & Recovery","PCS/BMS/BPU/CBOX Update, Backup & Recovery",
-정상 매칭,G2T-2602,"[AC GEN2][Software Update Lifecycle, Recovery & Audit Management][PCS/BMS/BPU/CBOX Update, Backup & Recovery] PCS Firmware Update Error",AGSRS-169,"Software Update Lifecycle, Recovery & Audit Management","Software Update Lifecycle, Recovery & Audit Management","PCS/BMS/BPU/CBOX Update, Backup & Recovery","PCS/BMS/BPU/CBOX Update, Backup & Recovery",
+G. 카테고리 불일치,G2T-2599,[AC GEN2][Unified Edge Platform][DB Manager] Site setting 값 확인,AGSRS-240,Unified Edge Platform,Unified Edge Platform,DB Manager,DB Manager,
+G. 카테고리 불일치,G2T-2601,"[AC GEN2][Software Update Lifecycle, Recovery & Audit Management][PCS/BMS/BPU/CBOX Update, Backup & Recovery] BMS Firmware Update Error",AGSRS-167,"Software Update Lifecycle, Recovery & Audit Management","Software Update Lifecycle, Recovery & Audit Management","PCS/BMS/BPU/CBOX Update, Backup & Recovery","PCS/BMS/BPU/CBOX Update, Backup & Recovery",
+G. 카테고리 불일치,G2T-2602,"[AC GEN2][Software Update Lifecycle, Recovery & Audit Management][PCS/BMS/BPU/CBOX Update, Backup & Recovery] PCS Firmware Update Error",AGSRS-169,"Software Update Lifecycle, Recovery & Audit Management","Software Update Lifecycle, Recovery & Audit Management","PCS/BMS/BPU/CBOX Update, Backup & Recovery","PCS/BMS/BPU/CBOX Update, Backup & Recovery",
 정상 매칭,G2T-2603,"[AC Gen2][Software Update Lifecycle, Recovery & Audit Management][EMS/MPU Software, Container & Boot Update] SWUpdate-Based MPU Update Error",AGSRS-457,"Software Update Lifecycle, Recovery & Audit Management","Software Update Lifecycle, Recovery & Audit Management","EMS/MPU Software, Container & Boot Update","EMS/MPU Software, Container & Boot Update",
 C. 명칭 불일치,G2T-2609,[AC GEN2][Web HMI][Real-time Device Monitoring] MicroInverter Monitoring 확인,AGSRS-507,Web HMI,WebHMI,Real-time Device Monitoring,Real-time device monitoring,대분류
 C. 명칭 불일치,G2T-2610,[AC GEN2][Web HMI][Real-time Device Monitoring] PCS Monitoring 확인,AGSRS-507,Web HMI,WebHMI,Real-time Device Monitoring,Real-time device monitoring,대분류
@@ -343,12 +343,12 @@ C. 명칭 불일치,G2T-2611,[AC GEN2][Web HMI][Real-time Device Monitoring] JF2
 C. 명칭 불일치,G2T-2613,[AC GEN2][Web HMI][Real-time Device Monitoring] MPU Info 확인,AGSRS-507,Web HMI,WebHMI,Real-time Device Monitoring,Real-time device monitoring,대분류
 C. 명칭 불일치,G2T-2614,[AC GEN2][Web HMI][Real-time Device Monitoring] MCU Info 확인,AGSRS-507,Web HMI,WebHMI,Real-time Device Monitoring,Real-time device monitoring,대분류
 C. 명칭 불일치,G2T-2630,[AC GEN2][Web HMI][Real-time Device Monitoring] Protocol Compatibility 확인,AGSRS-507,Web HMI,WebHMI,Real-time Device Monitoring,Real-time device monitoring,대분류
-A. SRS 미연결,G2T-2631,[AC GEN2][Energy Control][Power Control] Operation Self Consumption 동작 확인,,,,,,링크 없음
-A. SRS 미연결,G2T-2632,[AC GEN2][Energy Control][Power Control] Operation Standby 동작 확인,,,,,,링크 없음
-A. SRS 미연결,G2T-2633,[AC GEN2][Energy Control][Power Control] Operation] MANUAL_CHARGE 동작 확인,,,,,,링크 없음
-A. SRS 미연결,G2T-2634,[AC GEN2][Energy Control][Power Control] Operation] MANUAL_DISCHARGE 동작 확인,,,,,,링크 없음
-A. SRS 미연결,G2T-2635,[AC GEN2][Energy Control][Power Control] Operation] CHARGE_FROM_SOLAR 동작 확인,,,,,,링크 없음
-A. SRS 미연결,G2T-2636,[AC GEN2][Energy Control][Power Control] Operation CHARGE_FROM_SOLAR_AND_GRID 동작 확인,,,,,,링크 없음
+A. SRS 미연결,G2T-2631,[AC GEN2][Energy Control][Power Control] Operation Self Consumption 동작 확인,,Energy Control,,,,링크 없음
+A. SRS 미연결,G2T-2632,[AC GEN2][Energy Control][Power Control] Operation Standby 동작 확인,,Energy Control,,,,링크 없음
+A. SRS 미연결,G2T-2633,[AC GEN2][Energy Control][Power Control] Operation] MANUAL_CHARGE 동작 확인,,Energy Control,,,,링크 없음
+A. SRS 미연결,G2T-2634,[AC GEN2][Energy Control][Power Control] Operation] MANUAL_DISCHARGE 동작 확인,,Energy Control,,,,링크 없음
+A. SRS 미연결,G2T-2635,[AC GEN2][Energy Control][Power Control] Operation] CHARGE_FROM_SOLAR 동작 확인,,Energy Control,,,,링크 없음
+A. SRS 미연결,G2T-2636,[AC GEN2][Energy Control][Power Control] Operation CHARGE_FROM_SOLAR_AND_GRID 동작 확인,,Energy Control,,,,링크 없음
 C. 명칭 불일치,G2T-2637,[AC GEN2][Web HMI][Real-time Device Monitoring] Device Versions 확인,AGSRS-507,Web HMI,WebHMI,Real-time Device Monitoring,Real-time device monitoring,대분류
 정상 매칭,G2T-2638,[AC GEN2][Log][External device log data collection] BMS Operation 로그 관리 정책 확인,AGSRS-509,Log,Log,External device log data collection,External device log data collection,
 정상 매칭,G2T-2639,[AC GEN2][Log][External device log data collection] BMS Fault 로그 관리 정책 확인,AGSRS-509,Log,Log,External device log data collection,External device log data collection,

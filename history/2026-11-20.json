@@ -1,6 +1,6 @@
 {
  "date": "2026-11-20",
- "generated_at": "2026-11-20T15:11:52.482944+09:00",
+ "generated_at": "2026-11-20T15:15:44.451417+09:00",
  "counts": {
   "1": 36,
   "A": 3,
@@ -8,9 +8,10 @@
   "C": 0,
   "F": 0,
   "M": 0,
+  "G": 20,
   "X": 12,
-  "OK": 261,
-  "problem_tcs": 118,
+  "OK": 252,
+  "problem_tcs": 127,
   "total": 391,
   "wip": 22,
   "integ": 41
@@ -250,7 +251,8 @@
   "G2T-52": {
    "cat": "B",
    "cats": [
-    "B"
+    "B",
+    "G"
    ],
    "title": "[AC GEN2][Cloud and Mobile Communication][Update the data from Cloud] ACR 인증 정보 수신 및 업데이트 데이터 전달"
   },
@@ -901,14 +903,15 @@
   "G2T-380": {
    "cat": "1",
    "cats": [
-    "1"
+    "1",
+    "G"
    ],
    "title": "[AC GEN2][Web HMI][Web HMI Update] SWU 업데이트 후 docker version 확인"
   },
   "G2T-381": {
-   "cat": "OK",
+   "cat": "G",
    "cats": [
-    "OK"
+    "G"
    ],
    "title": "[AC GEN2][Unified Edge Platform][UniEP Update Adapter & Installed-Criteria Handling] docker pull SWU 업데이트 후 docker version 확인"
   },
@@ -1027,7 +1030,8 @@
   "G2T-443": {
    "cat": "B",
    "cats": [
-    "B"
+    "B",
+    "G"
    ],
    "title": "[AC Gen2][Software Update Lifecycle, Recovery & Audit Management][USB Offline, Secure Rescue Update] Factory USB 업데이트 지원"
   },
@@ -1074,16 +1078,16 @@
    "title": "[AC Gen2][Software Update Lifecycle, Recovery & Audit Management][USB Offline, Secure Rescue Update] 런타임 USB 감지 및 재부팅 (장치)"
   },
   "G2T-731": {
-   "cat": "OK",
+   "cat": "G",
    "cats": [
-    "OK"
+    "G"
    ],
    "title": "[AC GEN2][Software Update Lifecycle, Recovery & Audit Management][Update Client Interface & Event Mapping] 진행률 표시"
   },
   "G2T-732": {
-   "cat": "OK",
+   "cat": "G",
    "cats": [
-    "OK"
+    "G"
    ],
    "title": "[AC GEN2][Software Update Lifecycle, Recovery & Audit Management][Update Client Interface & Event Mapping] SWU 업로드·사전검증"
   },
@@ -1123,9 +1127,9 @@
    "title": "[AC Gen2][Software Update Lifecycle, Recovery & Audit Management][Common Update Logging, Result, History & Diagnostics Sink] Update History 누적 생성 검증"
   },
   "G2T-893": {
-   "cat": "OK",
+   "cat": "G",
    "cats": [
-    "OK"
+    "G"
    ],
    "title": "[AC Gen2][Software Update Lifecycle, Recovery & Audit Management][Common Update Logging, Result, History & Diagnostics Sink] A/B 파티션 이력 기록 검증"
   },
@@ -1256,16 +1260,16 @@
    "title": "[AC GEN2][CMC][Setting From Cloud] 서버 간 Configuration & RegisterMap 송/수신 처리"
   },
   "G2T-1456": {
-   "cat": "OK",
+   "cat": "G",
    "cats": [
-    "OK"
+    "G"
    ],
    "title": "[AC GEN2][Diagnosis][Diagnostic Monitor] Generate the Error Code"
   },
   "G2T-1457": {
-   "cat": "OK",
+   "cat": "G",
    "cats": [
-    "OK"
+    "G"
    ],
    "title": "[AC GEN2][Diagnosis][Diagnostic Monitor] Error Code Cloud 전송"
   },
@@ -1349,7 +1353,8 @@
   "G2T-1953": {
    "cat": "B",
    "cats": [
-    "B"
+    "B",
+    "G"
    ],
    "title": "[AC GEN2][Cloud and Mobile][Setting from Cloud] 서버를 통한 Setting 동작 처리"
   },
@@ -1860,7 +1865,8 @@
   "G2T-2407": {
    "cat": "1",
    "cats": [
-    "1"
+    "1",
+    "G"
    ],
    "title": "[AC GEN2][Energy Control][TOU Support] TOU Seasonal 날짜 설정 방식 개선"
   },
@@ -1881,7 +1887,8 @@
   "G2T-2410": {
    "cat": "B",
    "cats": [
-    "B"
+    "B",
+    "G"
    ],
    "title": "[AC GEN2][Web HMI][System Management] PCS Reboot 이후 Opertaion Mode 유지 기능 추가"
   },
@@ -1937,7 +1944,8 @@
   "G2T-2419": {
    "cat": "1",
    "cats": [
-    "1"
+    "1",
+    "G"
    ],
    "title": "[AC GEN2][Unified Edge Platform][Telemetry Foundation] ACCUM Data 저장 방식 변경"
   },
@@ -1958,7 +1966,8 @@
   "G2T-2424": {
    "cat": "B",
    "cats": [
-    "B"
+    "B",
+    "G"
    ],
    "title": "[AC GEN2][Web HMI][System Management] WebHMI DB records page에 Configuration / Register Map export 기능 확인"
   },
@@ -1993,7 +2002,8 @@
   "G2T-2429": {
    "cat": "B",
    "cats": [
-    "B"
+    "B",
+    "G"
    ],
    "title": "[AC GEN2][Web HMI][System Management] SSH Enable/Disable 기능"
   },
@@ -2049,7 +2059,8 @@
   "G2T-2541": {
    "cat": "B",
    "cats": [
-    "B"
+    "B",
+    "G"
    ],
    "title": "[AC GEN2][Web HMI][System Management] SPI Write 동작 및 쓰기 값 반영 확인"
   },
@@ -2315,7 +2326,8 @@
   "G2T-2591": {
    "cat": "1",
    "cats": [
-    "1"
+    "1",
+    "G"
    ],
    "title": "[AC GEN2][Energy Control][TOU Support] Add Schedule 중복 확인"
   },
@@ -2355,23 +2367,23 @@
    "title": "[AC GEN2][Web HMI][System Management] Installer Reset 동작 확인"
   },
   "G2T-2599": {
-   "cat": "OK",
+   "cat": "G",
    "cats": [
-    "OK"
+    "G"
    ],
    "title": "[AC GEN2][Unified Edge Platform][DB Manager] Site setting 값 확인"
   },
   "G2T-2601": {
-   "cat": "OK",
+   "cat": "G",
    "cats": [
-    "OK"
+    "G"
    ],
    "title": "[AC GEN2][Software Update Lifecycle, Recovery & Audit Management][PCS/BMS/BPU/CBOX Update, Backup & Recovery] BMS Firmware Update Error"
   },
   "G2T-2602": {
-   "cat": "OK",
+   "cat": "G",
    "cats": [
-    "OK"
+    "G"
    ],
    "title": "[AC GEN2][Software Update Lifecycle, Recovery & Audit Management][PCS/BMS/BPU/CBOX Update, Backup & Recovery] PCS Firmware Update Error"
   },
