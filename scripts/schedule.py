@@ -42,9 +42,12 @@ def main():
     ap.add_argument("--event", default="schedule")
     ap.add_argument("--weekly", default="false")
     ap.add_argument("--date", help="테스트용 기준일 YYYY-MM-DD")
+    ap.add_argument("--no-weekly", default="false", help="true면 주간 리포트 없이 데일리만 (임시 테스트 예약용)")
     a = ap.parse_args()
     today = dt.date.fromisoformat(a.date) if a.date else dt.datetime.now(KST).date()
     run, weekly, reason = decide(today, a.event == "workflow_dispatch", a.weekly == "true")
+    if a.no_weekly == "true" and weekly:
+        weekly, reason = False, reason + " · 테스트 예약 → 주간 리포트 생략"
     print(f"{today} run={run} weekly={weekly} ({reason})")
     if os.environ.get("GITHUB_OUTPUT"):
         with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as f:
