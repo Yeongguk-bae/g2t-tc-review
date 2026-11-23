@@ -287,13 +287,13 @@ A. SRS 미연결,G2T-2419,[AC GEN2][Unified Edge Platform][Telemetry Foundation]
 정상 매칭,G2T-2432,"[AC GEN2][Software Update Lifecycle, Recovery & Audit Management][OTA Download Session & Artifact Cache] Persistent Download State & .part File Management_persistent 경로에서 중단 후 이어받기",AGSRS-569,"Software Update Lifecycle, Recovery & Audit Management","Software Update Lifecycle, Recovery & Audit Management",OTA Download Session & Artifact Cache,OTA Download Session & Artifact Cache,
 A. SRS 미연결,G2T-2446,[AC GEN2][Energy Control][Integration Of Energy Schedule in DB] Integration of Energy Schedule in DB_VPP,,Energy Control,,,,링크 없음
 정상 매칭,G2T-2513,[AC GEN2][Log][Automatic File Deletion] device_log 로그 용량 3.5 GiB 상한 확인,AGSRS-661,Log,Log,Automatic File Deletion,Automatic file deletion,
-C. 명칭 불일치,G2T-2517,[AC GEN2][Web HMI][Advanced Monitoring & Dashboard] Protocol Version Info 확인,AGSRS-522,Web HMI,WebHMI,Advanced Monitoring & Dashboard,Advanced monitoring & dashboard,대분류
+정상 매칭,G2T-2517,[AC GEN2][WebHMI][Advanced Monitoring & Dashboard] Protocol Version Info 확인,AGSRS-522,WebHMI,WebHMI,Advanced Monitoring & Dashboard,Advanced monitoring & dashboard,
 정상 매칭,G2T-2540,[AC GEN2][WebHMI][System Management] SPI Read 동작 및 Metric 값 조회 확인,AGSRS-525,WebHMI,WebHMI,System Management,System management,
 정상 매칭,G2T-2541,[AC GEN2][WebHMI][System Management] SPI Write 동작 및 쓰기 값 반영 확인,AGSRS-525,WebHMI,WebHMI,System Management,System management,
 정상 매칭,G2T-2542,[AC GEN2][WebHMI][System Management] CAN Read Metric 조회,AGSRS-525,WebHMI,WebHMI,System Management,System management,
 정상 매칭,G2T-2543,[AC GEN2][WebHMI][System Management] CAN Write 명령 수행 및 쓰기 결과 확인,AGSRS-525,WebHMI,WebHMI,System Management,System management,
 정상 매칭,G2T-2548,[AC GEN2][WebHMI][System Management] MCU Memory에 정상 주소 쓰기 확인,AGSRS-525,WebHMI,WebHMI,System Management,System management,
-C. 명칭 불일치,G2T-2549,[AC GEN2][Web HMI][System Management] MI Scan & Multi & Monitoring,AGSRS-525,Web HMI,WebHMI,System Management,System management,대분류
+정상 매칭,G2T-2549,[AC GEN2][WebHMI][System Management] MI Scan & Multi & Monitoring,AGSRS-525,WebHMI,WebHMI,System Management,System management,
 정상 매칭,G2T-2551,[AC GEN2][WebHMI][System Management] Error code bit 확인,AGSRS-525,WebHMI,WebHMI,System Management,System management,
 정상 매칭,G2T-2552,[AC GEN2][WebHMI][System Management] TEST Mode OFF test,AGSRS-525,WebHMI,WebHMI,System Management,System management,
 정상 매칭,G2T-2556,[AC GEN2][WebHMI][System Management] Product SN 및 Cbox SN 입력값 유효성 검증,AGSRS-525,WebHMI,WebHMI,System Management,System management,
@@ -307,15 +307,15 @@ C. 명칭 불일치,G2T-2549,[AC GEN2][Web HMI][System Management] MI Scan & Mul
 정상 매칭,G2T-2564,[AC GEN2][WebHMI][System Management] Network - Cellular 탭 확인,AGSRS-525,WebHMI,WebHMI,System Management,System management,
 정상 매칭,G2T-2565,[AC GEN2][WebHMI][System Management] Servicve -NTP 비활성화 상태에서 Date Time 및 Time Zone 설정 저장 검증,AGSRS-525,WebHMI,WebHMI,System Management,System management,
 정상 매칭,G2T-2566,[AC GEN2][WebHMI][System Management] Force Update 토글 버튼 확인,AGSRS-525,WebHMI,WebHMI,System Management,System management,
-C. 명칭 불일치,G2T-2567,[AC GEN2][Web HMI][System Management] Export System Log 동작 확인,AGSRS-525,Web HMI,WebHMI,System Management,System management,대분류
+정상 매칭,G2T-2567,[AC GEN2][WebHMI][System Management] Export System Log 동작 확인,AGSRS-525,WebHMI,WebHMI,System Management,System management,
 정상 매칭,G2T-2568,[AC GEN2][WebHMI][System Management] Simulation Mode 범위값 초과 테스트,AGSRS-525,WebHMI,WebHMI,System Management,System management,
 정상 매칭,G2T-2569,[AC GEN2][WebHMI][System Management] SSH Access 동작 확인,AGSRS-525,WebHMI,WebHMI,System Management,System management,
 정상 매칭,G2T-2570,[AC GEN2][WebHMI][System Management] Command - MPU Rebooting CMD,AGSRS-525,WebHMI,WebHMI,System Management,System management,
 정상 매칭,G2T-2571,[AC GEN2][WebHMI][System Management] Command - MCU Rebooting CMD,AGSRS-525,WebHMI,WebHMI,System Management,System management,
-C. 명칭 불일치,G2T-2572,[AC GEN2][Web HMI][System Management] Command - EMS (MPU + MCU) Rebooting CMD,AGSRS-525,Web HMI,WebHMI,System Management,System management,대분류
-C. 명칭 불일치,G2T-2573,[AC GEN2][Web HMI][System Management] Command - All PCS Rebooting CMD,AGSRS-525,Web HMI,WebHMI,System Management,System management,대분류
+정상 매칭,G2T-2572,[AC GEN2][WebHMI][System Management] Command - EMS (MPU + MCU) Rebooting CMD,AGSRS-525,WebHMI,WebHMI,System Management,System management,
+정상 매칭,G2T-2573,[AC GEN2][WebHMI][System Management] Command - All PCS Rebooting CMD,AGSRS-525,WebHMI,WebHMI,System Management,System management,
 정상 매칭,G2T-2574,[AC GEN2][WebHMI][System Management] Command - BPU Rebooting CMD,AGSRS-525,WebHMI,WebHMI,System Management,System management,
-C. 명칭 불일치,G2T-2575,[AC GEN2][Web HMI][System Management] DB Records - All Records 메뉴 값 변경 확인,AGSRS-525,Web HMI,WebHMI,System Management,System management,대분류
+정상 매칭,G2T-2575,[AC GEN2][WebHMI][System Management] DB Records - All Records 메뉴 값 변경 확인,AGSRS-525,WebHMI,WebHMI,System Management,System management,
 정상 매칭,G2T-2576,[AC GEN2][WebHMI][System Management] Configuration JSON 편집 및 변경사항 적용 검증,AGSRS-525,WebHMI,WebHMI,System Management,System management,
 정상 매칭,G2T-2577,[AC GEN2][WebHMI][System Management] DB Records Export & Export Schema 실행,AGSRS-525,WebHMI,WebHMI,System Management,System management,
 정상 매칭,G2T-2578,[AC GEN2][WebHMI][System Management] Configuration History 동작 확인,AGSRS-525,WebHMI,WebHMI,System Management,System management,

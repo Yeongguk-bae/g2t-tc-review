@@ -1,17 +1,17 @@
 {
  "date": "2026-11-24",
- "generated_at": "2026-11-24T07:45:35.548932+09:00",
+ "generated_at": "2026-11-24T08:07:00.526565+09:00",
  "counts": {
   "1": 36,
   "A": 0,
-  "B": 6,
+  "B": 0,
   "C": 0,
   "F": 0,
   "M": 0,
   "G": 0,
   "X": 12,
-  "OK": 337,
-  "problem_tcs": 42,
+  "OK": 343,
+  "problem_tcs": 36,
   "total": 391,
   "wip": 25,
   "integ": 41
@@ -2034,11 +2034,11 @@
    "title": "[AC GEN2][Log][Automatic File Deletion] device_log 로그 용량 3.5 GiB 상한 확인"
   },
   "G2T-2517": {
-   "cat": "B",
+   "cat": "OK",
    "cats": [
-    "B"
+    "OK"
    ],
-   "title": "[AC GEN2][Web HMI][Advanced Monitoring & Dashboard] Protocol Version Info 확인"
+   "title": "[AC GEN2][WebHMI][Advanced Monitoring & Dashboard] Protocol Version Info 확인"
   },
   "G2T-2540": {
    "cat": "OK",
@@ -2076,11 +2076,11 @@
    "title": "[AC GEN2][WebHMI][System Management] MCU Memory에 정상 주소 쓰기 확인"
   },
   "G2T-2549": {
-   "cat": "B",
+   "cat": "OK",
    "cats": [
-    "B"
+    "OK"
    ],
-   "title": "[AC GEN2][Web HMI][System Management] MI Scan & Multi & Monitoring"
+   "title": "[AC GEN2][WebHMI][System Management] MI Scan & Multi & Monitoring"
   },
   "G2T-2551": {
    "cat": "OK",
@@ -2174,11 +2174,11 @@
    "title": "[AC GEN2][WebHMI][System Management] Force Update 토글 버튼 확인"
   },
   "G2T-2567": {
-   "cat": "B",
+   "cat": "OK",
    "cats": [
-    "B"
+    "OK"
    ],
-   "title": "[AC GEN2][Web HMI][System Management] Export System Log 동작 확인"
+   "title": "[AC GEN2][WebHMI][System Management] Export System Log 동작 확인"
   },
   "G2T-2568": {
    "cat": "OK",
@@ -2209,18 +2209,18 @@
    "title": "[AC GEN2][WebHMI][System Management] Command - MCU Rebooting CMD"
   },
   "G2T-2572": {
-   "cat": "B",
+   "cat": "OK",
    "cats": [
-    "B"
+    "OK"
    ],
-   "title": "[AC GEN2][Web HMI][System Management] Command - EMS (MPU + MCU) Rebooting CMD"
+   "title": "[AC GEN2][WebHMI][System Management] Command - EMS (MPU + MCU) Rebooting CMD"
   },
   "G2T-2573": {
-   "cat": "B",
+   "cat": "OK",
    "cats": [
-    "B"
+    "OK"
    ],
-   "title": "[AC GEN2][Web HMI][System Management] Command - All PCS Rebooting CMD"
+   "title": "[AC GEN2][WebHMI][System Management] Command - All PCS Rebooting CMD"
   },
   "G2T-2574": {
    "cat": "OK",
@@ -2230,11 +2230,11 @@
    "title": "[AC GEN2][WebHMI][System Management] Command - BPU Rebooting CMD"
   },
   "G2T-2575": {
-   "cat": "B",
+   "cat": "OK",
    "cats": [
-    "B"
+    "OK"
    ],
-   "title": "[AC GEN2][Web HMI][System Management] DB Records - All Records 메뉴 값 변경 확인"
+   "title": "[AC GEN2][WebHMI][System Management] DB Records - All Records 메뉴 값 변경 확인"
   },
   "G2T-2576": {
    "cat": "OK",
