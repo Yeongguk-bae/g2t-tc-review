@@ -117,4 +117,10 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           MSG: "${{ job.status }} · ${{ steps.mode.outputs.reason || '판정 전 실패' }} · ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
-        run: gh issue close "${{ github.event.issue.number }}" --reason completed --comment "$MSG"
+        run: |
+          gh issue close "${{ github.event.issue.number }}" --reason completed --comment "$MSG"
+          # Automation 실행 때마다 남는 빈 copilot/task-* 브랜치 정리 (main 대비 고유 커밋이 없는 것만)
+          for b in $(gh api "repos/${{ github.repository }}/branches?per_page=100" -q '.[].name | select(startswith("copilot/task-"))'); do
+            ahead=$(gh api "repos/${{ github.repository }}/compare/main...$b" -q .ahead_by)
+            if [ "$ahead" = "0" ]; then gh api -X DELETE "repos/${{ github.repository }}/git/refs/heads/$b" && echo "deleted $b"; fi
+          done
