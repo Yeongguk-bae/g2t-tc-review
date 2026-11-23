@@ -27,6 +27,8 @@ jobs:
       TZ: Asia/Seoul
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}  # Re-run 시에도 옛 커밋이 아닌 최신 브랜치 기준으로 비교·push
 
       - uses: actions/setup-python@v5
         with:
