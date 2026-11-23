@@ -665,14 +665,15 @@ def write_xlsx(items, notes, path, run_at, diff="", last=None, wip=(), integ=())
     finish(ws)
 
 
-    ws = sheet(CATS["G"][1], ["No.", "G2T No.", "제목", "추천 제목", "제목 대분류", "Embedded Level1 Category", "연결 SRS"],
-               [6, 12, 70, 70, 30, 30, 12])
+    # G는 카테고리 필드만 고친다 (제목 오류는 다른 시트에서 잡으므로 추천 제목 없음)
+    ws = sheet(CATS["G"][1], ["No.", "G2T No.", "제목", "제목 대분류", "Embedded Level1 Category", "연결 SRS"],
+               [6, 12, 70, 30, 30, 12])
     for n, i in enumerate(by["G"], 1):
-        ws.append([n, None, *titles(i), i["t1"], i["catv"] or "(값 없음)", None])
+        ws.append([n, None, i["title"], i["t1"], i["catv"] or "(값 없음)", None])
         r = ws.max_row
         link(ws.cell(r, 2), i["k"])
-        link(ws.cell(r, 7), i.get("srs"))
-        ws.cell(r, 6).fill = RED
+        link(ws.cell(r, 6), i.get("srs"))
+        ws.cell(r, 5).fill = RED
     finish(ws)
 
     ws = sheet(WIP_SHEET, ["No.", "G2T No.", "제목", "상태", "연결 SRS"], [6, 12, 70, 14, 16])
