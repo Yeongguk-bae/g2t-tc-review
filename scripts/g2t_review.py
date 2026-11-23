@@ -16,6 +16,7 @@ ROOT = Path(__file__).resolve().parent.parent
 CONFIG = json.loads((ROOT / "config.json").read_text(encoding="utf-8"))
 KST = dt.timezone(dt.timedelta(hours=9))
 CAT_FIELD = CONFIG.get("category_field", "customfield_14100")  # Embedded Level1 Category
+PREFIX = CONFIG.get("title_prefix", "[AC GEN2]")
 
 CATS = {  # 내부 code(이력 호환용): (label, sheet, is_problem) — 화면 표기는 A~F
     "1": ("A. SRS 미연결", "A. SRS 미연결", True),
@@ -180,6 +181,7 @@ def analyze(raw):
                 sub, note = "링크 없음", ""
             items.append({**base, "cat": "1", "cats": ["1"], "sub": sub, "note": note})
             check_category(items[-1], tc["fields"])
+            check_prefix(items[-1])
             continue
         best = None
         for _, key in srs_links:
@@ -193,6 +195,7 @@ def analyze(raw):
             best["srs_all"] = ", ".join(srs_keys)
         items.append({**base, **best})
         check_category(items[-1], tc["fields"])
+        check_prefix(items[-1])
     items.sort(key=lambda i: int(i["k"].split("-")[1]))
     return items, notes
 
@@ -221,6 +224,14 @@ def check_category(item, fields):
         item["cat"] = item["cats"][0]
 
 
+def check_prefix(item):
+    """제목 접두는 대소문자까지 일치해야 함 (예: [AC Gen2] → D. 형식 오류)."""
+    if not item["title"].lstrip().startswith(PREFIX):
+        item["cats"] = sorted(set(item["cats"]) - {"OK"} | {"C"}, key=SEVERITY.index)
+        item["cat"] = item["cats"][0]
+        item["bad"] = "/".join(x for x in ("접두", item.get("bad")) if x)
+
+
 def score(r):
     return sum(WEIGHT.get(c, 0) for c in r["cats"])
 
@@ -239,7 +250,7 @@ def evaluate(title, key, srs):
     cats, t1, t2, body = [], None, None, title
     if m := TITLE2.match(title):
         t1, t2, body = m.groups()
-    elif m := TITLE1.match(title):  # [AC Gen2][xxxx] 분류 1개도 형식 오류
+    elif m := TITLE1.match(title):  # [AC GEN2][xxxx] 분류 1개도 형식 오류
         cats.append("C")
         t1, body = m.groups()
     else:
@@ -251,7 +262,7 @@ def evaluate(title, key, srs):
     t1, t2 = (t1 or "").strip(), (t2 or "").strip()
     r.update(t1=t1, t2=t2, ok1=tag_eq(t1, r["F"], is_alias), ok2=tag_eq(t2, r["E"]))
     if ep and fe:  # 규칙대로 고친 제목
-        r["rec"] = f"[AC Gen2][{r['F']}][{r['E']}] {re.sub(r'\s+', ' ', body or '').strip()}"
+        r["rec"] = f"{PREFIX}[{r['F']}][{r['E']}] {re.sub(r'\s+', ' ', body or '').strip()}"
 
     if t1:
         if not (ep and fe):
@@ -461,9 +472,9 @@ def summary_sheet(S, items, by, n_problem, notes, run_at, diff, last, wip=(), in
     rules = [
         "검토 대상: TC_READY FOR EXECUTION 상태의 Embedded TestCase",
         "SRS 연결: TC는 SRS 1개에만 연결 (SRS 하나에 여러 TC는 허용)",
-        "제목 형식: [AC Gen2][대분류][중분류] Summary  —  대분류 = 연결 SRS의 상위 Feature, 중분류 = 상위 Epic "
+        f"제목 형식: {PREFIX}[대분류][중분류] Summary  —  대분류 = 연결 SRS의 상위 Feature, 중분류 = 상위 Epic "
         "([SysRS][SIDxxxx] 접두어 제외)",
-        "비교 방식: 대소문자는 무시, 띄어쓰기·문자·기호 차이는 오류  (예: Web HMI ≠ WebHMI)",
+        f"비교 방식: 대소문자는 무시, 띄어쓰기·문자·기호 차이는 오류  (예: Web HMI ≠ WebHMI). 단 접두 {PREFIX}는 대소문자까지 일치",
         "축약어: '축약어' 시트에 등록된 Feature는 축약어로만 표기, 대소문자까지 일치 (예: CMC)",
         "카테고리: Embedded Level1 Category = 제목 대분류 (대소문자·띄어쓰기 무시, 축약어·'축약어' 시트의 카테고리 대응 표기는 같은 값)",
         "한 TC에 오류가 여러 개면 해당 분류마다 집계 → 분류별 건수 합계와 검토 필요 합계는 다를 수 있음",
@@ -561,10 +572,10 @@ def write_xlsx(items, notes, path, run_at, diff="", last=None, wip=(), integ=())
         ws = sheet(CATS[code][1], ["No.", "G2T No.", "제목", "추천 제목", "제목 대분류", "제목 중분류",
                                    "연결 SRS"], [6, 12, 70, 70, 30, 38, 12])
         for n, i in enumerate(by[code], 1):
-            ws.append([n, None, i["title"], i.get("rec", ""), i["t1"], i["t2"], None])
+            ws.append([n, None, i["title"], i.get("rec", ""), i.get("t1", ""), i.get("t2", ""), None])
             r = ws.max_row
             link(ws.cell(r, 2), i["k"])
-            link(ws.cell(r, 7), i["srs"])
+            link(ws.cell(r, 7), i.get("srs"))
             if i.get("rec"):
                 for col, cur, exp, ok in ((5, i["t1"], i["F"], i["ok1"]), (6, i["t2"], i["E"], i["ok2"])):
                     if not ok:  # 틀린 분류만 색상 표시
