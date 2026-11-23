@@ -1,17 +1,17 @@
 {
  "date": "2026-11-23",
- "generated_at": "2026-11-23T08:16:40.824591+09:00",
+ "generated_at": "2026-11-23T11:01:14.134214+09:00",
  "counts": {
   "1": 36,
   "A": 3,
   "B": 79,
-  "C": 0,
+  "C": 45,
   "F": 0,
   "M": 0,
   "G": 11,
   "X": 12,
-  "OK": 258,
-  "problem_tcs": 121,
+  "OK": 221,
+  "problem_tcs": 158,
   "total": 391,
   "wip": 22,
   "integ": 41
@@ -796,37 +796,37 @@
    "title": "[AC GEN2][WebHMI][Sanity Check] FND 상태 값 확인"
   },
   "G2T-341": {
-   "cat": "OK",
+   "cat": "C",
    "cats": [
-    "OK"
+    "C"
    ],
    "title": "[AC Gen2][Software Update Lifecycle, Recovery & Audit Management][EMS/MPU Software, Container & Boot Update] Precheck & Exceptional Case Handling"
   },
   "G2T-342": {
-   "cat": "OK",
+   "cat": "C",
    "cats": [
-    "OK"
+    "C"
    ],
    "title": "[AC Gen2][Software Update Lifecycle, Recovery & Audit Management][EMS/MPU Software, Container & Boot Update] USB-Based MPU Update"
   },
   "G2T-343": {
-   "cat": "OK",
+   "cat": "C",
    "cats": [
-    "OK"
+    "C"
    ],
    "title": "[AC Gen2][Software Update Lifecycle, Recovery & Audit Management][EMS/MPU Software, Container & Boot Update] Update Status Indication (LED Control)"
   },
   "G2T-344": {
-   "cat": "OK",
+   "cat": "C",
    "cats": [
-    "OK"
+    "C"
    ],
    "title": "[AC Gen2][Software Update Lifecycle, Recovery & Audit Management][EMS/MPU Software, Container & Boot Update] Update Progress Visibility"
   },
   "G2T-345": {
-   "cat": "OK",
+   "cat": "C",
    "cats": [
-    "OK"
+    "C"
    ],
    "title": "[AC Gen2][Software Update Lifecycle, Recovery & Audit Management][EMS/MPU Software, Container & Boot Update] SWUpdate-Based MPU Update Error"
   },
@@ -852,9 +852,9 @@
    "title": "[AC GEN2][CMC][Site Control From Cloud] 서버 기반 에너지 운영 모드 변경 명령 처리"
   },
   "G2T-368": {
-   "cat": "OK",
+   "cat": "C",
    "cats": [
-    "OK"
+    "C"
    ],
    "title": "[AC Gen2][Software Update Lifecycle, Recovery & Audit Management][MCU, MI & CBOX Firmware Update] Firmware File Management"
   },
@@ -873,30 +873,30 @@
    "title": "[AC GEN2][Software Update Lifecycle, Recovery & Audit Management][PCS/BMS/BPU/CBOX Update, Backup & Recovery] BPU 업데이트 지원"
   },
   "G2T-371": {
-   "cat": "OK",
+   "cat": "C",
    "cats": [
-    "OK"
+    "C"
    ],
    "title": "[AC Gen2][Software Update Lifecycle, Recovery & Audit Management][MCU, MI & CBOX Firmware Update] High-Speed Data Transfer Performance"
   },
   "G2T-372": {
-   "cat": "OK",
+   "cat": "C",
    "cats": [
-    "OK"
+    "C"
    ],
    "title": "[AC Gen2][Software Update Lifecycle, Recovery & Audit Management][MCU, MI & CBOX Firmware Update] Timing & Delay Control"
   },
   "G2T-376": {
-   "cat": "OK",
+   "cat": "C",
    "cats": [
-    "OK"
+    "C"
    ],
    "title": "[AC Gen2][Software Update Lifecycle, Recovery & Audit Management][MCU, MI & CBOX Firmware Update] Data Integrity & Verification"
   },
   "G2T-377": {
-   "cat": "OK",
+   "cat": "C",
    "cats": [
-    "OK"
+    "C"
    ],
    "title": "[AC Gen2][Software Update Lifecycle, Recovery & Audit Management][MCU, MI & CBOX Firmware Update] MI Firmware Update"
   },
@@ -930,16 +930,16 @@
    "title": "[AC GEN2][System][System Service] Partition"
   },
   "G2T-384": {
-   "cat": "OK",
+   "cat": "C",
    "cats": [
-    "OK"
+    "C"
    ],
    "title": "[AC Gen2][Software Update Lifecycle, Recovery & Audit Management][MCU, MI & CBOX Firmware Update] MCU Firmware 6-Step SPI Update Process"
   },
   "G2T-385": {
-   "cat": "OK",
+   "cat": "C",
    "cats": [
-    "OK"
+    "C"
    ],
    "title": "[AC Gen2][Software Update Lifecycle, Recovery & Audit Management][MCU, MI & CBOX Firmware Update] SPI Communication Protocol"
   },
@@ -951,9 +951,9 @@
    "title": "[AC GEN2][Security][Secure Data Protection] 보안 데이터 저장"
   },
   "G2T-387": {
-   "cat": "OK",
+   "cat": "C",
    "cats": [
-    "OK"
+    "C"
    ],
    "title": "[AC Gen2][Software Update Lifecycle, Recovery & Audit Management][EMS/MPU Software, Container & Boot Update] Update Boot Stability & Boot Loop Prevention"
   },
@@ -979,9 +979,9 @@
    "title": "[AC GEN2][System][Communication Service] Ethernet Service"
   },
   "G2T-392": {
-   "cat": "OK",
+   "cat": "C",
    "cats": [
-    "OK"
+    "C"
    ],
    "title": "[AC Gen2][Software Update Lifecycle, Recovery & Audit Management][MCU, MI & CBOX Firmware Update] MCU Firmware Apply Flow, Timeout & Retry Policy"
   },
@@ -1007,8 +1007,9 @@
    "title": "[AC GEN2][System][System Service] Read only Rootfs"
   },
   "G2T-417": {
-   "cat": "B",
+   "cat": "C",
    "cats": [
+    "C",
     "B"
    ],
    "title": "[AC Gen2][Software Update Lifecycle, Recovery & Audit Management][USB Offline, Secure Rescue Update] 업데이트 시 Internal LED 표시 (공통, 장치)"
@@ -1021,15 +1022,17 @@
    "title": "[AC GEN2][External Interface][PCS Configuration/Control/Monitoring] Backup SoC clear for JA12"
   },
   "G2T-442": {
-   "cat": "B",
+   "cat": "C",
    "cats": [
+    "C",
     "B"
    ],
    "title": "[AC Gen2][Software Update Lifecycle, Recovery & Audit Management][USB Offline, Secure Rescue Update] Field USB 업데이트 지원"
   },
   "G2T-443": {
-   "cat": "B",
+   "cat": "C",
    "cats": [
+    "C",
     "B"
    ],
    "title": "[AC Gen2][Software Update Lifecycle, Recovery & Audit Management][USB Offline, Secure Rescue Update] Factory USB 업데이트 지원"
@@ -1042,36 +1045,39 @@
    "title": "[AC GEN2][Software Update Lifecycle, Recovery & Audit Management][PCS/BMS/BPU/CBOX Update, Backup & Recovery] BMS 업데이트 지원"
   },
   "G2T-531": {
-   "cat": "OK",
+   "cat": "C",
    "cats": [
-    "OK"
+    "C"
    ],
    "title": "[AC Gen2][Software Update Lifecycle, Recovery & Audit Management][Site Update Orchestration, State & Recovery Process] 복구용 펌웨어 이미지 저장"
   },
   "G2T-545": {
-   "cat": "OK",
+   "cat": "C",
    "cats": [
-    "OK"
+    "C"
    ],
    "title": "[AC Gen2][Software Update Lifecycle, Recovery & Audit Management][EMS/MPU Software, Container & Boot Update] Safe Reboot Control After Update"
   },
   "G2T-728": {
-   "cat": "B",
+   "cat": "C",
    "cats": [
+    "C",
     "B"
    ],
    "title": "[AC Gen2][Software Update Lifecycle, Recovery & Audit Management][USB Offline, Secure Rescue Update] USB 인식 및 마운트"
   },
   "G2T-729": {
-   "cat": "B",
+   "cat": "C",
    "cats": [
+    "C",
     "B"
    ],
    "title": "[AC Gen2][Software Update Lifecycle, Recovery & Audit Management][USB Offline, Secure Rescue Update] USB 자동 업데이트 실행 (장치)"
   },
   "G2T-730": {
-   "cat": "B",
+   "cat": "C",
    "cats": [
+    "C",
     "B"
    ],
    "title": "[AC Gen2][Software Update Lifecycle, Recovery & Audit Management][USB Offline, Secure Rescue Update] 런타임 USB 감지 및 재부팅 (장치)"
@@ -1098,15 +1104,17 @@
    "title": "[AC GEN2][WebHMI][Sanity Check] System LED 상태 값 확인"
   },
   "G2T-889": {
-   "cat": "B",
+   "cat": "C",
    "cats": [
+    "C",
     "B"
    ],
    "title": "[AC Gen2][Software Update Lifecycle, Recovery & Audit Management][USB Offline, Secure Rescue Update] Field USB 업데이트 지원"
   },
   "G2T-890": {
-   "cat": "B",
+   "cat": "C",
    "cats": [
+    "C",
     "B"
    ],
    "title": "[AC Gen2][Software Update Lifecycle, Recovery & Audit Management][USB Offline, Secure Rescue Update] Field USB 업데이트 지원 (업데이트 실패 Case)"
@@ -1119,44 +1127,44 @@
    "title": "[AC GEN2][Performance and Stability][Software Update Performance & Time Budget] Software Update Speed"
   },
   "G2T-892": {
-   "cat": "OK",
+   "cat": "C",
    "cats": [
-    "OK"
+    "C"
    ],
    "title": "[AC Gen2][Software Update Lifecycle, Recovery & Audit Management][Common Update Logging, Result, History & Diagnostics Sink] Update History 누적 생성 검증"
   },
   "G2T-893": {
-   "cat": "OK",
+   "cat": "C",
    "cats": [
-    "OK"
+    "C"
    ],
    "title": "[AC Gen2][Software Update Lifecycle, Recovery & Audit Management][Common Update Logging, Result, History & Diagnostics Sink] A/B 파티션 이력 기록 검증"
   },
   "G2T-906": {
-   "cat": "OK",
+   "cat": "C",
    "cats": [
-    "OK"
+    "C"
    ],
    "title": "[AC Gen2][Software Update Lifecycle, Recovery & Audit Management][Common Update Logging, Result, History & Diagnostics Sink] Update History 생성 및 관리"
   },
   "G2T-907": {
-   "cat": "OK",
+   "cat": "C",
    "cats": [
-    "OK"
+    "C"
    ],
    "title": "[AC Gen2][Software Update Lifecycle, Recovery & Audit Management][Common Update Logging, Result, History & Diagnostics Sink] last_update.info 생성 및 관리"
   },
   "G2T-916": {
-   "cat": "OK",
+   "cat": "C",
    "cats": [
-    "OK"
+    "C"
    ],
    "title": "[AC Gen2][Software Update Lifecycle, Recovery & Audit Management][Common Update Logging, Result, History & Diagnostics Sink] 정상 배치 업데이트 결과 기록 검증"
   },
   "G2T-917": {
-   "cat": "OK",
+   "cat": "C",
    "cats": [
-    "OK"
+    "C"
    ],
    "title": "[AC Gen2][Software Update Lifecycle, Recovery & Audit Management][Common Update Logging, Result, History & Diagnostics Sink] 부분 실패 결과 기록 검증"
   },
@@ -1301,23 +1309,23 @@
    "title": "[AC GEN2][Log][Cloud upload and deletion] 다수의 로그 업로드"
   },
   "G2T-1817": {
-   "cat": "OK",
+   "cat": "C",
    "cats": [
-    "OK"
+    "C"
    ],
    "title": "[AC Gen2][Software Update Lifecycle, Recovery & Audit Management][Site Update Trigger & Request Contract] ADU Site Update Trigger Payload 계약"
   },
   "G2T-1818": {
-   "cat": "OK",
+   "cat": "C",
    "cats": [
-    "OK"
+    "C"
    ],
    "title": "[AC Gen2][Software Update Lifecycle, Recovery & Audit Management][Site Update Trigger & Request Contract] ADU Trigger 중복/재시도 처리"
   },
   "G2T-1819": {
-   "cat": "OK",
+   "cat": "C",
    "cats": [
-    "OK"
+    "C"
    ],
    "title": "[AC Gen2][Software Update Lifecycle, Recovery & Audit Management][Site Update Orchestration, State & Recovery Process] Download, Batch & Device Update State Model Definition"
   },
@@ -1329,9 +1337,9 @@
    "title": "[AC GEN2][Software Update Lifecycle, Recovery & Audit Management][Site Update Trigger & Request Contract] Swu 파일 업데이트 확인"
   },
   "G2T-1821": {
-   "cat": "OK",
+   "cat": "C",
    "cats": [
-    "OK"
+    "C"
    ],
    "title": "[AC Gen2][Software Update Lifecycle, Recovery & Audit Management][Site Update Orchestration, State & Recovery Process] 일괄 SWU 업데이트 순서 및 Continue-on-fail"
   },
@@ -1673,9 +1681,9 @@
    "title": "[AC GEN2][Log][Cloud Upload and Deletion] 네트워크 끊김 시 미업로드"
   },
   "G2T-2375": {
-   "cat": "OK",
+   "cat": "C",
    "cats": [
-    "OK"
+    "C"
    ],
    "title": "[AC Gen2][Software Update Lifecycle, Recovery & Audit Management][Firmware Backup, Recovery & Rollback Policy] Manual Rollback API & Scope"
   },
@@ -1778,30 +1786,30 @@
    "title": "[AC GEN2][CMC][Update The Data from Cloud] UTC / Timezone 처리"
   },
   "G2T-2395": {
-   "cat": "OK",
+   "cat": "C",
    "cats": [
-    "OK"
+    "C"
    ],
    "title": "[AC Gen2][Software Update Lifecycle, Recovery & Audit Management][OTA Download Session & Artifact Cache] Persistent Download State & .part File Management"
   },
   "G2T-2396": {
-   "cat": "OK",
+   "cat": "C",
    "cats": [
-    "OK"
+    "C"
    ],
    "title": "[AC Gen2][Software Update Lifecycle, Recovery & Audit Management][OTA Download Session & Artifact Cache] Artifact Identity Model & Validation"
   },
   "G2T-2397": {
-   "cat": "OK",
+   "cat": "C",
    "cats": [
-    "OK"
+    "C"
    ],
    "title": "[AC Gen2][Software Update Lifecycle, Recovery & Audit Management][OTA Download Session & Artifact Cache] SAS Token Refresh & Same-Offset Resume Loop"
   },
   "G2T-2398": {
-   "cat": "OK",
+   "cat": "C",
    "cats": [
-    "OK"
+    "C"
    ],
    "title": "[AC Gen2][Software Update Lifecycle, Recovery & Audit Management][Firmware Backup, Recovery & Rollback Policy] Next-boot Recovery Dispatch"
   },
@@ -1813,9 +1821,9 @@
    "title": "[AC GEN2][Log][Handling Network Disruption] 로컬 파일 업로드 재시도"
   },
   "G2T-2400": {
-   "cat": "OK",
+   "cat": "C",
    "cats": [
-    "OK"
+    "C"
    ],
    "title": "[AC Gen2][Software Update Lifecycle, Recovery & Audit Management][Firmware Backup, Recovery & Rollback Policy]  Recovery Flag Directory & Atomic State"
   },
@@ -1827,9 +1835,9 @@
    "title": "[AC GEN2][Log][External Device Log Data Collection] 디바이스 데이터 자동 수집 및 로그 생성"
   },
   "G2T-2402": {
-   "cat": "OK",
+   "cat": "C",
    "cats": [
-    "OK"
+    "C"
    ],
    "title": "[AC Gen2][Software Update Lifecycle, Recovery & Audit Management][READY_TO_INSTALL & Maintenance-Gated Install] Maintenance Window & Install Gate"
   },
@@ -2006,23 +2014,23 @@
    "title": "[AC GEN2][Web HMI][System Management] SSH Enable/Disable 기능"
   },
   "G2T-2430": {
-   "cat": "OK",
+   "cat": "C",
    "cats": [
-    "OK"
+    "C"
    ],
    "title": "[AC Gen2][Software Update Lifecycle, Recovery & Audit Management][OTA Download Session & Artifact Cache] Artifact Identity Model & Validation_검증 실패 시 처리"
   },
   "G2T-2431": {
-   "cat": "OK",
+   "cat": "C",
    "cats": [
-    "OK"
+    "C"
    ],
    "title": "[AC Gen2][Software Update Lifecycle, Recovery & Audit Management][OTA Download Session & Artifact Cache] SAS Token Refresh & Same-Offset Resume Loop_실패 시 중단"
   },
   "G2T-2432": {
-   "cat": "OK",
+   "cat": "C",
    "cats": [
-    "OK"
+    "C"
    ],
    "title": "[AC Gen2][Software Update Lifecycle, Recovery & Audit Management][OTA Download Session & Artifact Cache] Persistent Download State & .part File Management_persistent 경로에서 중단 후 이어받기"
   },
@@ -2385,9 +2393,9 @@
    "title": "[AC GEN2][Software Update Lifecycle, Recovery & Audit Management][PCS/BMS/BPU/CBOX Update, Backup & Recovery] PCS Firmware Update Error"
   },
   "G2T-2603": {
-   "cat": "OK",
+   "cat": "C",
    "cats": [
-    "OK"
+    "C"
    ],
    "title": "[AC Gen2][Software Update Lifecycle, Recovery & Audit Management][EMS/MPU Software, Container & Boot Update] SWUpdate-Based MPU Update Error"
   },
