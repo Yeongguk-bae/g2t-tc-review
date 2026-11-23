@@ -224,6 +224,13 @@ def _whole_tags(parts):
     """[태그] 안에서 절반 이상 바뀌면 태그 전체를 바뀐 것으로 표시 (단어가 띄엄띄엄 빨개지지 않게)."""
     text = "".join(t for t, _ in parts)
     marks = [c for t, c in parts for _ in t]
+    pos = 0
+    for t, c in parts:  # 지워지기만 한 자리("", True)는 양옆 글자를 표시 (예: Web HMI → WebHMI의 "bH")
+        if c and not t:
+            for k in (pos - 1, pos):
+                if 0 <= k < len(text):
+                    marks[k] = True
+        pos += len(t)
     for m in re.finditer(r"\[([^\[\]]*)\]", text):
         idx = [k for k in range(m.start(1), m.end(1)) if not text[k].isspace()]
         if idx and sum(marks[k] for k in idx) / len(idx) >= 0.5:
