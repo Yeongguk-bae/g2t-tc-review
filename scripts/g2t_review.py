@@ -575,6 +575,12 @@ def write_xlsx(items, notes, path, run_at, diff="", last=None, wip=(), integ=())
     from openpyxl.cell.text import InlineFont
     from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
     from openpyxl.utils import get_column_letter
+    import openpyxl.cell.rich_text as _rt
+
+    def _keep_space(node):  # openpyxl은 공백만 있는 조각에 xml:space를 안 붙여 엑셀이 공백을 지움
+        if node.text and node.text != node.text.strip():
+            node.set("{http://www.w3.org/XML/1998/namespace}space", "preserve")
+    _rt.whitespace = _keep_space
 
     wb = Workbook()
     RF, RFU = InlineFont(color="C00000", b=True), InlineFont(color="C00000", b=True, u="single")
