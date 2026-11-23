@@ -196,8 +196,45 @@ def analyze(raw):
         items.append({**base, **best})
         check_category(items[-1], tc["fields"])
         check_prefix(items[-1])
+    for i in items:
+        i["rec"] = i.get("rec") or fix_prefix(i["title"])
     items.sort(key=lambda i: int(i["k"].split("-")[1]))
     return items, notes
+
+
+TOK = re.compile(r"\s+|[0-9A-Za-z가-힣]+|.")
+
+
+def diff_marks(src, dst):
+    """src → dst에서 바뀌는 부분 표시: ([(text, changed)] for src, [...] for dst). 비슷한 단어는 글자 단위로 비교."""
+    a, b, out_a, out_b = TOK.findall(src), TOK.findall(dst), [], []
+    for op, i1, i2, j1, j2 in difflib.SequenceMatcher(None, a, b, autojunk=False).get_opcodes():
+        sa, sb = "".join(a[i1:i2]), "".join(b[j1:j2])
+        if op == "equal":
+            out_a.append((sa, False)), out_b.append((sb, False))
+        elif op == "replace" and difflib.SequenceMatcher(None, sa.lower(), sb.lower()).ratio() >= 0.6:
+            for o, x1, x2, y1, y2 in difflib.SequenceMatcher(None, sa, sb, autojunk=False).get_opcodes():
+                out_a.append((sa[x1:x2], o != "equal")), out_b.append((sb[y1:y2], o != "equal"))
+        else:
+            out_a.append((sa, True)), out_b.append((sb, True))
+    return _whole_tags(out_a), _whole_tags(out_b)
+
+
+def _whole_tags(parts):
+    """[태그] 안에서 절반 이상 바뀌면 태그 전체를 바뀐 것으로 표시 (단어가 띄엄띄엄 빨개지지 않게)."""
+    text = "".join(t for t, _ in parts)
+    marks = [c for t, c in parts for _ in t]
+    for m in re.finditer(r"\[([^\[\]]*)\]", text):
+        idx = [k for k in range(m.start(1), m.end(1)) if not text[k].isspace()]
+        if idx and sum(marks[k] for k in idx) / len(idx) >= 0.5:
+            marks[m.start(1):m.end(1)] = [True] * (m.end(1) - m.start(1))
+    out = []
+    for ch, c in zip(text, marks):
+        if out and out[-1][1] == c:
+            out[-1][0] += ch
+        else:
+            out.append([ch, c])
+    return [tuple(x) for x in out]
 
 
 def title_t1(title):
@@ -232,6 +269,13 @@ def check_prefix(item):
         item["bad"] = "/".join(x for x in ("접두", item.get("bad")) if x)
 
 
+def fix_prefix(title):
+    """SRS 기준 추천이 없을 때: 접두만 규칙대로 고친 제목."""
+    t = title.strip()
+    m = re.match(r"^\[?\s*AC\s*GEN\s*2\s*\]?\s*", t, re.I)
+    return PREFIX + (t[m.end():] if m else t)
+
+
 def score(r):
     return sum(WEIGHT.get(c, 0) for c in r["cats"])
 
@@ -262,7 +306,8 @@ def evaluate(title, key, srs):
     t1, t2 = (t1 or "").strip(), (t2 or "").strip()
     r.update(t1=t1, t2=t2, ok1=tag_eq(t1, r["F"], is_alias), ok2=tag_eq(t2, r["E"]))
     if ep and fe:  # 규칙대로 고친 제목
-        r["rec"] = f"{PREFIX}[{r['F']}][{r['E']}] {re.sub(r'\s+', ' ', body or '').strip()}"
+        r["rec"] = (f"{PREFIX}[{t1 if r['ok1'] else r['F']}][{t2 if r['ok2'] else r['E']}] "
+                    f"{re.sub(r'\s+', ' ', body or '').strip()}")
 
     if t1:
         if not (ep and fe):
@@ -519,10 +564,32 @@ def kst_date(ts):  # "2026-11-18T17:58:06.973-0800" -> "2026-11-19"
 
 def write_xlsx(items, notes, path, run_at, diff="", last=None, wip=(), integ=()):
     from openpyxl import Workbook
+    from openpyxl.cell.rich_text import CellRichText, TextBlock
+    from openpyxl.cell.text import InlineFont
     from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
     from openpyxl.utils import get_column_letter
 
     wb = Workbook()
+    RF, RFU = InlineFont(color="C00000", b=True), InlineFont(color="C00000", b=True, u="single")
+
+    def rich(parts):  # 바뀌는 글자만 빨간색 (공백은 밑줄로 보이게)
+        if not any(c for t, c in parts if t):
+            return "".join(t for t, _ in parts)
+        merged = []
+        for t, c in parts:
+            if not t:
+                continue
+            if merged and merged[-1][1] == c:
+                merged[-1][0] += t
+            else:
+                merged.append([t, c])
+        return CellRichText([TextBlock(RFU if t.isspace() else RF, t) if c else t for t, c in merged])
+
+    def titles(i):  # (제목, 추천 제목) — 고칠 곳이 없으면 추천 제목은 "-"
+        if i["rec"] == i["title"]:
+            return i["title"], "-"
+        a, b = diff_marks(i["title"], i["rec"])
+        return rich(a), rich(b)
     HF, HFILL = Font(bold=True, color="FFFFFF"), PatternFill("solid", fgColor="305496")
     LF = Font(color="0563C1", underline="single")
     RED, YEL = PatternFill("solid", fgColor="F8CBAD"), PatternFill("solid", fgColor="FFF2CC")
@@ -562,9 +629,9 @@ def write_xlsx(items, notes, path, run_at, diff="", last=None, wip=(), integ=())
     S.title = "요약"
     summary_sheet(S, items, by, n_problem, notes, run_at, diff, last, wip, integ)
 
-    ws = sheet(CATS["1"][1], ["No.", "G2T No.", "제목", "구분", "비고"], [6, 12, 80, 24, 40])
+    ws = sheet(CATS["1"][1], ["No.", "G2T No.", "제목", "추천 제목", "구분", "비고"], [6, 12, 70, 70, 24, 40])
     for n, i in enumerate(by["1"], 1):
-        ws.append([n, None, i["title"], i["sub"], i["note"]])
+        ws.append([n, None, *titles(i), i["sub"], i["note"]])
         link(ws.cell(ws.max_row, 2), i["k"])
     finish(ws)
 
@@ -572,33 +639,33 @@ def write_xlsx(items, notes, path, run_at, diff="", last=None, wip=(), integ=())
         ws = sheet(CATS[code][1], ["No.", "G2T No.", "제목", "추천 제목", "제목 대분류", "제목 중분류",
                                    "연결 SRS"], [6, 12, 70, 70, 30, 38, 12])
         for n, i in enumerate(by[code], 1):
-            ws.append([n, None, i["title"], i.get("rec", ""), i.get("t1", ""), i.get("t2", ""), None])
+            ws.append([n, None, *titles(i), i.get("t1", ""), i.get("t2", ""), None])
             r = ws.max_row
             link(ws.cell(r, 2), i["k"])
             link(ws.cell(r, 7), i.get("srs"))
-            if i.get("rec"):
+            if i.get("srs") and i.get("F") and i.get("E"):  # SRS 기준 추천이 있을 때만
                 for col, cur, exp, ok in ((5, i["t1"], i["F"], i["ok1"]), (6, i["t2"], i["E"], i["ok2"])):
                     if not ok:  # 틀린 분류만 색상 표시
                         ws.cell(r, col).fill = RED
         finish(ws)
 
-    ws = sheet(CATS["M"][1], ["No.", "G2T No.", "제목", "연결 SRS", "제목 검사에 사용한 SRS", "다른 오류"],
-               [6, 12, 80, 30, 16, 14])
+    ws = sheet(CATS["M"][1], ["No.", "G2T No.", "제목", "추천 제목", "연결 SRS", "제목 검사에 사용한 SRS", "다른 오류"],
+               [6, 12, 70, 70, 30, 16, 14])
     for n, i in enumerate(by["M"], 1):
-        ws.append([n, None, i["title"], i["srs_all"], None, labels([c for c in i["cats"] if c != "M"])])
+        ws.append([n, None, *titles(i), i["srs_all"], None, labels([c for c in i["cats"] if c != "M"])])
         link(ws.cell(ws.max_row, 2), i["k"])
-        link(ws.cell(ws.max_row, 5), i["srs"])
+        link(ws.cell(ws.max_row, 6), i["srs"])
     finish(ws)
 
 
-    ws = sheet(CATS["G"][1], ["No.", "G2T No.", "제목", "제목 대분류", "Embedded Level1 Category", "연결 SRS"],
-               [6, 12, 80, 30, 30, 12])
+    ws = sheet(CATS["G"][1], ["No.", "G2T No.", "제목", "추천 제목", "제목 대분류", "Embedded Level1 Category", "연결 SRS"],
+               [6, 12, 70, 70, 30, 30, 12])
     for n, i in enumerate(by["G"], 1):
-        ws.append([n, None, i["title"], i["t1"], i["catv"] or "(값 없음)", None])
+        ws.append([n, None, *titles(i), i["t1"], i["catv"] or "(값 없음)", None])
         r = ws.max_row
         link(ws.cell(r, 2), i["k"])
-        link(ws.cell(r, 6), i.get("srs"))
-        ws.cell(r, 5).fill = RED
+        link(ws.cell(r, 7), i.get("srs"))
+        ws.cell(r, 6).fill = RED
     finish(ws)
 
     ws = sheet(WIP_SHEET, ["No.", "G2T No.", "제목", "상태", "연결 SRS"], [6, 12, 70, 14, 16])
