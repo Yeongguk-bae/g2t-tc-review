@@ -390,3 +390,6 @@ A. SRS 미연결,G2T-2636,[AC GEN2][Energy Control][Power Control] Operation CHA
 정상 매칭,G2T-2813,[AC GEN2][Energy Control][Energy Policy Operation] Engineer Manual Control,AGSRS-681,Energy Control,Energy Control,Energy Policy Operation,Energy Policy Operation,
 정상 매칭,G2T-2816,[AC GEN2][Energy Control][TOU Support] TOU Schedule Execution,AGSRS-685,Energy Control,Energy Control,TOU Support,TOU Support,
 정상 매칭,G2T-2817,[AC GEN2][Energy Control][Energy Policy Operation] Installer Reset of Energy Settings,AGSRS-684,Energy Control,Energy Control,Energy Policy Operation,Energy Policy Operation,
+정상 매칭,G2T-2858,[AC GEN2][Performance and Stability][Storage Device Reliability] Storage Device Validation Feature,AGSRS-397,Performance and Stability,Performance and Stability,Storage Device Reliability,Storage Device Reliability,
+정상 매칭,G2T-2859,[AC GEN2][Performance and Stability][System Stability] System Stability Validation Feature,AGSRS-396,Performance and Stability,Performance and Stability,System Stability,System Stability,
+정상 매칭,G2T-2871,[AC GEN2][Energy Control][Force Charge/Discharge] Force Charge/Discharge Control,AGSRS-686,Energy Control,Energy Control,Force Charge/Discharge,Force Charge/Discharge,
