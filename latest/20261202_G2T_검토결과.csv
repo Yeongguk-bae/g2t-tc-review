@@ -85,11 +85,11 @@ A. SRS 미연결,G2T-71,[AC GEN2][Unified Edge Platform][Telemetry Foundation] R
 정상 매칭,G2T-110,[AC GEN2][Unified Edge Platform][UniEP Update Adapter & Installed-Criteria Handling] OTA 업데이트 지원,AGSRS-289,Unified Edge Platform,Unified Edge Platform,UniEP Update Adapter & Installed-Criteria Handling,UniEP Update Adapter & Installed-Criteria Handling,
 정상 매칭,G2T-111,[AC GEN2][Unified Edge Platform][UniEP Update Adapter & Installed-Criteria Handling] Script Manifest 단계별 상태 검증,AGSRS-287,Unified Edge Platform,Unified Edge Platform,UniEP Update Adapter & Installed-Criteria Handling,UniEP Update Adapter & Installed-Criteria Handling,
 정상 매칭,G2T-112,[AC GEN2][Unified Edge Platform][UniEP Update Adapter & Installed-Criteria Handling] 업데이트 스크립트 재사용성 확보,AGSRS-288,Unified Edge Platform,Unified Edge Platform,UniEP Update Adapter & Installed-Criteria Handling,UniEP Update Adapter & Installed-Criteria Handling,
-A. SRS 미연결,G2T-136,[AC GEN2][Energy Control][TOU Support] 스케쥴 설정,,Energy Control,,,,Defect 등 다른 링크만 존재
-A. SRS 미연결,G2T-139,[AC GEN2][Energy Control][TOU Support] Maximize_Self-Consumption 동작 확인,,Energy Control,,,,Defect 등 다른 링크만 존재
-A. SRS 미연결,G2T-140,[AC GEN2][Energy Control][TOU Support] Limit Export 동작 확인,,Energy Control,,,,링크 없음
-A. SRS 미연결,G2T-141,[AC GEN2][Energy Control][TOU Support] Maximize Export 동작 확인,,Energy Control,,,,링크 없음
-A. SRS 미연결,G2T-142,[AC GEN2][Energy Control][TOU Support] Charge from Solar 동작 확인,,Energy Control,,,,링크 없음
+E. SRS 자체 오류,G2T-136,[AC GEN2][Energy Control][TOU Support] 스케쥴 설정,AGSRS-123,Energy Control,,TOU Support,Energy Control,
+E. SRS 자체 오류,G2T-139,[AC GEN2][Energy Control][TOU Support] Maximize_Self-Consumption 동작 확인,AGSRS-123,Energy Control,,TOU Support,Energy Control,
+E. SRS 자체 오류,G2T-140,[AC GEN2][Energy Control][TOU Support] Limit Export 동작 확인,AGSRS-123,Energy Control,,TOU Support,Energy Control,
+E. SRS 자체 오류,G2T-141,[AC GEN2][Energy Control][TOU Support] Maximize Export 동작 확인,AGSRS-123,Energy Control,,TOU Support,Energy Control,
+E. SRS 자체 오류,G2T-142,[AC GEN2][Energy Control][TOU Support] Charge from Solar 동작 확인,AGSRS-123,Energy Control,,TOU Support,Energy Control,
 A. SRS 미연결,G2T-147,[AC GEN2][Energy Control][VPP Operation & Status Reporting] VPP 상태 업로드,,Energy Control,,,,링크 없음
 A. SRS 미연결,G2T-148,[AC GEN2][Energy Control][VPP Operation & Status Reporting] VPP Schedule Management,,Energy Control,,,,링크 없음
 A. SRS 미연결,G2T-149,[AC GEN2][Energy Control][Storm Protect Operation Handling] Storm Protect Mode,,Energy Control,,,,링크 없음
