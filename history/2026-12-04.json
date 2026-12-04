@@ -1,18 +1,18 @@
 {
  "date": "2026-12-04",
- "generated_at": "2026-12-04T06:44:06.700125+09:00",
+ "generated_at": "2026-12-04T09:49:33.576875+09:00",
  "counts": {
-  "1": 31,
+  "1": 1,
   "A": 0,
   "B": 0,
   "C": 0,
-  "F": 5,
+  "F": 0,
   "M": 0,
   "G": 0,
   "X": 12,
   "OK": 374,
-  "problem_tcs": 36,
-  "total": 422,
+  "problem_tcs": 1,
+  "total": 387,
   "wip": 4,
   "integ": 41
  },
@@ -332,34 +332,6 @@
    ],
    "title": "[AC GEN2][Unified Edge Platform][DB Manager] Persistent state 테이블 생성"
   },
-  "G2T-66": {
-   "cat": "1",
-   "cats": [
-    "1"
-   ],
-   "title": "[AC GEN2][Unified Edge Platform][Telemetry Foundation] 누적값 계산"
-  },
-  "G2T-68": {
-   "cat": "1",
-   "cats": [
-    "1"
-   ],
-   "title": "[AC GEN2][Unified Edge Platform][Telemetry Foundation] 전송 주기 조절"
-  },
-  "G2T-70": {
-   "cat": "1",
-   "cats": [
-    "1"
-   ],
-   "title": "[AC GEN2][Unified Edge Platform][Telemetry Foundation] Azure IoT Hub 전송"
-  },
-  "G2T-71": {
-   "cat": "1",
-   "cats": [
-    "1"
-   ],
-   "title": "[AC GEN2][Unified Edge Platform][Telemetry Foundation] Report 항목 필터링"
-  },
   "G2T-72": {
    "cat": "OK",
    "cats": [
@@ -619,75 +591,12 @@
    ],
    "title": "[AC GEN2][Unified Edge Platform][UniEP Update Adapter & Installed-Criteria Handling] 업데이트 스크립트 재사용성 확보"
   },
-  "G2T-136": {
-   "cat": "F",
-   "cats": [
-    "F"
-   ],
-   "title": "[AC GEN2][Energy Control][TOU Support] 스케쥴 설정"
-  },
-  "G2T-139": {
-   "cat": "F",
-   "cats": [
-    "F"
-   ],
-   "title": "[AC GEN2][Energy Control][TOU Support] Maximize_Self-Consumption 동작 확인"
-  },
-  "G2T-140": {
-   "cat": "F",
-   "cats": [
-    "F"
-   ],
-   "title": "[AC GEN2][Energy Control][TOU Support] Limit Export 동작 확인"
-  },
-  "G2T-141": {
-   "cat": "F",
-   "cats": [
-    "F"
-   ],
-   "title": "[AC GEN2][Energy Control][TOU Support] Maximize Export 동작 확인"
-  },
-  "G2T-142": {
-   "cat": "F",
-   "cats": [
-    "F"
-   ],
-   "title": "[AC GEN2][Energy Control][TOU Support] Charge from Solar 동작 확인"
-  },
   "G2T-147": {
    "cat": "1",
    "cats": [
     "1"
    ],
    "title": "[AC GEN2][Energy Control][VPP Operation & Status Reporting] VPP 상태 업로드"
-  },
-  "G2T-148": {
-   "cat": "1",
-   "cats": [
-    "1"
-   ],
-   "title": "[AC GEN2][Energy Control][VPP Operation & Status Reporting] VPP Schedule Management"
-  },
-  "G2T-149": {
-   "cat": "1",
-   "cats": [
-    "1"
-   ],
-   "title": "[AC GEN2][Energy Control][Storm Protect Operation Handling] Storm Protect Mode"
-  },
-  "G2T-150": {
-   "cat": "1",
-   "cats": [
-    "1"
-   ],
-   "title": "[AC GEN2][Energy Control][Storm Protect Operation Handling] Storm Protect Operation"
-  },
-  "G2T-151": {
-   "cat": "1",
-   "cats": [
-    "1"
-   ],
-   "title": "[AC GEN2][Energy Control][Basic Energy Policy Operation] Energy Control Mode Logic 지원"
   },
   "G2T-152": {
    "cat": "OK",
@@ -709,13 +618,6 @@
     "OK"
    ],
    "title": "[AC GEN2][External Interface][PCS Configuration/Control/Monitoring] Add ESS monitoring Data to register map json"
-  },
-  "G2T-155": {
-   "cat": "1",
-   "cats": [
-    "1"
-   ],
-   "title": "[AC GEN2][Energy Control][Basic Energy Policy Operation] Support the Pre-PTO mode"
   },
   "G2T-238": {
    "cat": "X",
@@ -899,13 +801,6 @@
    ],
    "title": "[AC GEN2][Software Update Lifecycle, Recovery & Audit Management][MCU, MI & CBOX Firmware Update] MI Firmware Update"
   },
-  "G2T-380": {
-   "cat": "1",
-   "cats": [
-    "1"
-   ],
-   "title": "[AC GEN2][Web HMI][Web HMI Update] SWU 업데이트 후 docker version 확인"
-  },
   "G2T-381": {
    "cat": "OK",
    "cats": [
@@ -983,20 +878,6 @@
    ],
    "title": "[AC GEN2][Software Update Lifecycle, Recovery & Audit Management][MCU, MI & CBOX Firmware Update] MCU Firmware Apply Flow, Timeout & Retry Policy"
   },
-  "G2T-414": {
-   "cat": "1",
-   "cats": [
-    "1"
-   ],
-   "title": "[AC GEN2][CMC][Upload the Monitoring Data to Cloud] periodic real-time monitoring data"
-  },
-  "G2T-415": {
-   "cat": "1",
-   "cats": [
-    "1"
-   ],
-   "title": "[AC GEN2][CMC][Mobile Communication Management] on-demand real-time monitoring data"
-  },
   "G2T-416": {
    "cat": "OK",
    "cats": [
@@ -1010,13 +891,6 @@
     "OK"
    ],
    "title": "[AC GEN2][Software Update Lifecycle, Recovery & Audit Management][USB, Offline & Secure Rescue Update] 업데이트 시 Internal LED 표시 (공통, 장치)"
-  },
-  "G2T-418": {
-   "cat": "1",
-   "cats": [
-    "1"
-   ],
-   "title": "[AC GEN2][External Interface][PCS Configuration/Control/Monitoring] Backup SoC clear for JA12"
   },
   "G2T-442": {
    "cat": "OK",
@@ -1830,13 +1704,6 @@
    ],
    "title": "[AC GEN2][Software Update Lifecycle, Recovery & Audit Management][READY_TO_INSTALL & Maintenance-Gated Install] Maintenance Window & Install Gate"
   },
-  "G2T-2403": {
-   "cat": "1",
-   "cats": [
-    "1"
-   ],
-   "title": "[AC GEN2][Energy Control][Integration Of Energy Schedule in DB] Integration of Energy Schedule in DB"
-  },
   "G2T-2404": {
    "cat": "OK",
    "cats": [
@@ -1858,26 +1725,12 @@
    ],
    "title": "[AC GEN2][Log][Automatic File Deletion] 2.5GB 상한 시의 system log file 생성 가드"
   },
-  "G2T-2407": {
-   "cat": "1",
-   "cats": [
-    "1"
-   ],
-   "title": "[AC GEN2][Energy Control][TOU Support] TOU Seasonal 날짜 설정 방식 개선"
-  },
   "G2T-2408": {
    "cat": "OK",
    "cats": [
     "OK"
    ],
    "title": "[AC GEN2][Unified Edge Platform][System Log] OLD ID의 journal 폴더 삭제 기능 추가"
-  },
-  "G2T-2409": {
-   "cat": "1",
-   "cats": [
-    "1"
-   ],
-   "title": "[AC GEN2][Energy Control][Storm Protect Operation Handling] Storm Protect Start/End Time Gating 기능 추가"
   },
   "G2T-2410": {
    "cat": "OK",
@@ -1927,20 +1780,6 @@
     "OK"
    ],
    "title": "[AC GEN2][Unified Edge Platform][Host Service] Cellular 비활성화시 wwan0 오복구 방지 기능 / USB OC 자동 복구 기능"
-  },
-  "G2T-2418": {
-   "cat": "1",
-   "cats": [
-    "1"
-   ],
-   "title": "[AC GEN2][Energy Control][Storm Protect Operation Handling] Storm Protect 유효성 검증 기능"
-  },
-  "G2T-2419": {
-   "cat": "1",
-   "cats": [
-    "1"
-   ],
-   "title": "[AC GEN2][Unified Edge Platform][Telemetry Foundation] ACCUM Data 저장 방식 변경"
   },
   "G2T-2422": {
    "cat": "OK",
@@ -2018,13 +1857,6 @@
     "OK"
    ],
    "title": "[AC GEN2][Software Update Lifecycle, Recovery & Audit Management][OTA Download Session & Artifact Cache] Persistent Download State & .part File Management_persistent 경로에서 중단 후 이어받기"
-  },
-  "G2T-2446": {
-   "cat": "1",
-   "cats": [
-    "1"
-   ],
-   "title": "[AC GEN2][Energy Control][Integration Of Energy Schedule in DB] Integration of Energy Schedule in DB_VPP"
   },
   "G2T-2513": {
    "cat": "OK",
@@ -2313,41 +2145,6 @@
    ],
    "title": "[AC GEN2][WebHMI][Login] 로그아웃 및 로그아웃 확인 동작 검증"
   },
-  "G2T-2591": {
-   "cat": "1",
-   "cats": [
-    "1"
-   ],
-   "title": "[AC GEN2][Energy Control][TOU Support] Add Schedule 중복 확인"
-  },
-  "G2T-2593": {
-   "cat": "1",
-   "cats": [
-    "1"
-   ],
-   "title": "[AC GEN2][Energy Control][Power Control] MANUAL(Inverter)] Manual 충전 (Inverter 제어)"
-  },
-  "G2T-2594": {
-   "cat": "1",
-   "cats": [
-    "1"
-   ],
-   "title": "[AC GEN2][Energy Control][Power Control] MANUAL(Battery)] Manual 충전 (PV < Battery)"
-  },
-  "G2T-2595": {
-   "cat": "1",
-   "cats": [
-    "1"
-   ],
-   "title": "[AC GEN2][Energy Control][Power Control] Manual 방전 (PV < Battery)"
-  },
-  "G2T-2596": {
-   "cat": "1",
-   "cats": [
-    "1"
-   ],
-   "title": "[AC GEN2][Energy Control][Power Control] MANUAL(Battery)] Manual 방전 (PV > Battery)"
-  },
   "G2T-2597": {
    "cat": "OK",
    "cats": [
@@ -2424,48 +2221,6 @@
     "OK"
    ],
    "title": "[AC GEN2][WebHMI][Real-time Device Monitoring] Protocol Compatibility 확인"
-  },
-  "G2T-2631": {
-   "cat": "1",
-   "cats": [
-    "1"
-   ],
-   "title": "[AC GEN2][Energy Control][Power Control] Operation Self Consumption 동작 확인"
-  },
-  "G2T-2632": {
-   "cat": "1",
-   "cats": [
-    "1"
-   ],
-   "title": "[AC GEN2][Energy Control][Power Control] Operation Standby 동작 확인"
-  },
-  "G2T-2633": {
-   "cat": "1",
-   "cats": [
-    "1"
-   ],
-   "title": "[AC GEN2][Energy Control][Power Control] Operation] MANUAL_CHARGE 동작 확인"
-  },
-  "G2T-2634": {
-   "cat": "1",
-   "cats": [
-    "1"
-   ],
-   "title": "[AC GEN2][Energy Control][Power Control] Operation] MANUAL_DISCHARGE 동작 확인"
-  },
-  "G2T-2635": {
-   "cat": "1",
-   "cats": [
-    "1"
-   ],
-   "title": "[AC GEN2][Energy Control][Power Control] Operation] CHARGE_FROM_SOLAR 동작 확인"
-  },
-  "G2T-2636": {
-   "cat": "1",
-   "cats": [
-    "1"
-   ],
-   "title": "[AC GEN2][Energy Control][Power Control] Operation CHARGE_FROM_SOLAR_AND_GRID 동작 확인"
   },
   "G2T-2637": {
    "cat": "OK",
