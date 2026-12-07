@@ -384,4 +384,3 @@ SRS 연결 예외,G2T-2049,[AC GEN2][Performance And Stability][Long Term] EMS+ 
 정상 매칭,G2T-2883,[AC GEN2][Unified Edge Platform][Telemetry foundation] 현지 자정 일 누적 초기화 확인,AGSRS-693,Unified Edge Platform,Unified Edge Platform,Telemetry foundation,Telemetry foundation,
 정상 매칭,G2T-2884,[AC GEN2][Unified Edge Platform][Telemetry foundation] oem 설정 변경 후 다음 보고 반영 확인,AGSRS-694,Unified Edge Platform,Unified Edge Platform,Telemetry foundation,Telemetry foundation,
 정상 매칭,G2T-2885,[AC GEN2][Unified Edge Platform][Telemetry foundation] Configuration 변경 후 재시작 없이 새 지표 보고 확인,AGSRS-694,Unified Edge Platform,Unified Edge Platform,Telemetry foundation,Telemetry foundation,
-정상 매칭,G2T-2886,[AC GEN2][Unified Edge Platform][Telemetry foundation] 시간대 변경 후 새 시간대 자정 일 누적 초기화 확인,AGSRS-694,Unified Edge Platform,Unified Edge Platform,Telemetry foundation,Telemetry foundation,

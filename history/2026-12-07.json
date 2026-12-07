@@ -1,6 +1,6 @@
 {
  "date": "2026-12-07",
- "generated_at": "2026-12-07T07:34:48.425186+09:00",
+ "generated_at": "2026-12-07T12:45:15.831875+09:00",
  "counts": {
   "1": 0,
   "A": 0,
@@ -10,10 +10,10 @@
   "M": 0,
   "G": 0,
   "X": 12,
-  "OK": 374,
+  "OK": 373,
   "problem_tcs": 0,
-  "total": 386,
-  "wip": 17,
+  "total": 385,
+  "wip": 18,
   "integ": 41
  },
  "items": {
@@ -2711,13 +2711,6 @@
     "OK"
    ],
    "title": "[AC GEN2][Unified Edge Platform][Telemetry foundation] Configuration 변경 후 재시작 없이 새 지표 보고 확인"
-  },
-  "G2T-2886": {
-   "cat": "OK",
-   "cats": [
-    "OK"
-   ],
-   "title": "[AC GEN2][Unified Edge Platform][Telemetry foundation] 시간대 변경 후 새 시간대 자정 일 누적 초기화 확인"
   }
  }
 }
