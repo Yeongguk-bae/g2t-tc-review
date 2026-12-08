@@ -1,10 +1,8 @@
 name: G2T TC Review
 
 on:
-  schedule:
-    - cron: "30 22 * * 0-4"  # 백업: 월~금 07:30 KST. Actions cron은 수 시간 지연·누락이 잦아 주 트리거는 아래 issues
   issues:
-    types: [opened]  # 주 트리거: Copilot Automation이 매일 07:30 KST에 "[G2T 자동실행]" Issue를 엶
+    types: [opened]  # 주 트리거: Copilot Automation이 매일 07:30 KST에 "[G2T 자동실행]" Issue를 엶 (schedule 백업은 Actions 분 절약을 위해 제거)
   workflow_dispatch:
     inputs:
       weekly:
